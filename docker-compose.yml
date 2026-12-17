@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:16-alpine
@@ -15,7 +16,7 @@ services:
       timeout: 5s
       retries: 10
 
-  web:
+  odoo:
     image: odoo:19.0
     container_name: peopleflow-odoo
     restart: unless-stopped
