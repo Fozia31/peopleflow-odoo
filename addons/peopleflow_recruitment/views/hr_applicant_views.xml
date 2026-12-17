@@ -7,16 +7,16 @@
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button name="action_peopleflow_hire_employee"
-                    string="Hire &amp; Create Employee"
+                    string="Hire Employee"
                     type="object"
                     class="btn-primary"
                     groups="peopleflow_employee.group_peopleflow_hr_officer,peopleflow_recruitment.group_peopleflow_recruiter"
                     invisible="employee_id or not active"/>
-                <button name="action_send_acknowledgement" string="Send Acknowledgement" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
-                <button name="action_send_interview_invite" string="Invite Interview" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_send_acknowledgement" string="Acknowledge" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_send_interview_invite" string="Invite" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
                 <button name="action_request_documents" string="Request Docs" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
-                <button name="action_send_selection_notice" string="Notify Selected" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
-                <button name="action_send_rejection_notice" string="Notify Rejected" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_send_selection_notice" string="Offer Notice" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_send_rejection_notice" string="Reject Notice" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
             </xpath>
             <xpath expr="//sheet" position="inside">
                 <notebook>

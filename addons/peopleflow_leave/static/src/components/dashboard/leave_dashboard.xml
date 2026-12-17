@@ -5,8 +5,8 @@
             <!-- Topbar -->
             <div class="pf-topbar">
                 <div>
-                    <h1 class="pf-topbar-title">Leave Management</h1>
-                    <p class="pf-topbar-sub">Leave balances, team availability, approvals, and utilization insights</p>
+                    <h1 class="pf-topbar-title">Leave</h1>
+                    <p class="pf-topbar-sub">Requests, balances, and approvals</p>
                 </div>
                 <div class="pf-topbar-actions">
                     <select t-if="(state.data.is_officer or state.data.is_dept_mgr) and state.data.departments.length"
@@ -20,7 +20,7 @@
                         </t>
                     </select>
                     <button type="button" class="pf-btn pf-btn-primary" t-on-click="openNewLeave">
-                        <i class="fa fa-plus"/> New Leave Request
+                        <i class="fa fa-plus"/> Request Leave
                     </button>
                     <button type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.loadData()">
                         <i class="fa fa-refresh"/> Refresh

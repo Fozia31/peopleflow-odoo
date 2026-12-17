@@ -5,9 +5,9 @@
             <!-- Executive Header -->
             <div class="pf-topbar">
                 <div>
-                    <h1 class="pf-topbar-title">Welcome back, <t t-esc="state.data.user_name"/></h1>
+                    <h1 class="pf-topbar-title">Welcome, <t t-esc="state.data.user_name"/></h1>
                     <p class="pf-topbar-sub">
-                        <t t-esc="state.data.company_name"/> · <t t-esc="state.data.today_str"/> · Simplifying People. Empowering Organizations.
+                        <t t-esc="state.data.company_name"/> · <t t-esc="state.data.today_str"/>
                     </p>
                 </div>
                 <div class="pf-topbar-actions">

@@ -5,8 +5,8 @@
             <!-- Topbar -->
             <div class="pf-topbar">
                 <div>
-                    <h1 class="pf-topbar-title">Recruitment &amp; Talent</h1>
-                    <p class="pf-topbar-sub">Hiring pipeline, interview velocity, conversion rate, and candidate insights</p>
+                    <h1 class="pf-topbar-title">Recruitment</h1>
+                    <p class="pf-topbar-sub">Vacancies, pipeline, and interviews</p>
                 </div>
                 <div class="pf-topbar-actions">
                     <select class="pf-select" aria-label="Filter by Department" t-att-value="state.departmentId" t-on-change="onDepartmentChange">
@@ -22,7 +22,7 @@
                         </t>
                     </select>
                     <button type="button" class="pf-btn pf-btn-primary" t-on-click="() => this.openPipeline('Applications Pipeline', state.data.domains.all)">
-                        <i class="fa fa-columns"/> Open Pipeline
+                        <i class="fa fa-columns"/> Pipeline
                     </button>
                     <button type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.loadData()">
                         <i class="fa fa-refresh"/> Refresh
