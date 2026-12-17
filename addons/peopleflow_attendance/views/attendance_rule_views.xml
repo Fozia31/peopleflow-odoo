@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_peopleflow_attendance_rule_list" model="ir.ui.view">
+        <field name="name">peopleflow.attendance.rule.list</field>
+        <field name="model">peopleflow.attendance.rule</field>
+        <field name="arch" type="xml">
+            <list string="Attendance Rules">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="grace_period_minutes"/>
+                <field name="early_departure_tolerance_minutes"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_peopleflow_attendance_rule_form" model="ir.ui.view">
+        <field name="name">peopleflow.attendance.rule.form</field>
+        <field name="model">peopleflow.attendance.rule</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="grace_period_minutes"/>
+                            <field name="early_departure_tolerance_minutes"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_peopleflow_attendance_rules" model="ir.actions.act_window">
+        <field name="name">Attendance Rules</field>
+        <field name="res_model">peopleflow.attendance.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

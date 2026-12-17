@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Daily Attendance Report -->
+    <record id="action_peopleflow_report_daily" model="ir.actions.act_window">
+        <field name="name">Daily Attendance Report</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{'search_default_check_in_filter': 1, 'group_by': ['attendance_date:day', 'department_id']}</field>
+    </record>
+
+    <!-- Weekly Attendance Report -->
+    <record id="action_peopleflow_report_weekly" model="ir.actions.act_window">
+        <field name="name">Weekly Attendance Report</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'group_by': ['attendance_date:week', 'employee_id']}</field>
+    </record>
+
+    <!-- Monthly Attendance Report -->
+    <record id="action_peopleflow_report_monthly" model="ir.actions.act_window">
+        <field name="name">Monthly Attendance Report</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'group_by': ['attendance_date:month', 'department_id']}</field>
+    </record>
+
+    <!-- Employee Attendance Summary -->
+    <record id="action_peopleflow_report_employee_summary" model="ir.actions.act_window">
+        <field name="name">Employee Attendance Summary</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'group_by': ['employee_id']}</field>
+    </record>
+
+    <!-- Department Attendance Summary -->
+    <record id="action_peopleflow_report_department_summary" model="ir.actions.act_window">
+        <field name="name">Department Attendance Summary</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'group_by': ['department_id']}</field>
+    </record>
+
+    <!-- Late Arrival Report -->
+    <record id="action_peopleflow_report_late" model="ir.actions.act_window">
+        <field name="name">Late Arrivals Report</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="domain">[('is_late', '=', True)]</field>
+        <field name="context">{'group_by': ['department_id', 'employee_id']}</field>
+    </record>
+
+    <!-- Early Departure Report -->
+    <record id="action_peopleflow_report_early" model="ir.actions.act_window">
+        <field name="name">Early Departures Report</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="domain">[('is_early_departure', '=', True)]</field>
+        <field name="context">{'group_by': ['department_id', 'employee_id']}</field>
+    </record>
+</odoo>

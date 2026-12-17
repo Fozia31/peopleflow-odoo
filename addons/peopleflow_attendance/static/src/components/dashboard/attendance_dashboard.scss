@@ -1,0 +1,348 @@
+// Scoped PeopleFlow Attendance Dashboard styles
+.pf-dashboard {
+    padding: 1.5rem 2rem;
+    background-color: #f8fafc;
+    min-height: 100%;
+    color: #0f172a;
+    font-family: inherit;
+
+    .pf-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .pf-title {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+    }
+
+    .pf-subtitle {
+        margin: 0.2rem 0 0;
+        font-size: 0.875rem;
+        color: #64748b;
+    }
+
+    .pf-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    .pf-seg-group {
+        display: inline-flex;
+        background: #e2e8f0;
+        padding: 3px;
+        border-radius: 8px;
+    }
+
+    .pf-seg-btn {
+        border: none;
+        background: transparent;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #475569;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+
+        &.is-active {
+            background: #ffffff;
+            color: #4f46e5;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+    }
+
+    .pf-select {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.84rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #0f172a;
+    }
+
+    .pf-btn-primary,
+    .pf-btn-danger,
+    .pf-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.48rem 0.95rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .pf-btn-primary {
+        border: 1px solid #4f46e5;
+        background: #4f46e5;
+        color: #ffffff;
+        &:hover:not(:disabled) { background: #4338ca; }
+    }
+
+    .pf-btn-danger {
+        border: 1px solid #dc2626;
+        background: #dc2626;
+        color: #ffffff;
+        &:hover:not(:disabled) { background: #b91c1c; }
+    }
+
+    .pf-btn-outline {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        &:hover { background: #f1f5f9; }
+    }
+
+    .pf-hero-card {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #4f46e5;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .pf-hero-info {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    .pf-status-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        &.is-in { background: #10b981; box-shadow: 0 0 0 4px #d1fae5; }
+        &.is-out { background: #94a3b8; box-shadow: 0 0 0 4px #e2e8f0; }
+    }
+
+    .pf-hero-name {
+        font-size: 1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .pf-hero-meta {
+        font-size: 0.84rem;
+        color: #475569;
+        margin-top: 0.15rem;
+    }
+
+    .pf-hero-actions {
+        display: flex;
+        gap: 0.6rem;
+    }
+
+    .pf-code-chip {
+        display: inline-block;
+        padding: 0.1rem 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #4338ca;
+        background: #eef2ff;
+        border-radius: 4px;
+    }
+
+    .pf-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .pf-kpi-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        .pf-kpi-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+        }
+
+        .pf-kpi-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0.3rem 0 0.15rem;
+            color: #0f172a;
+        }
+
+        .pf-kpi-foot {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        &.is-emerald .pf-kpi-value { color: #059669; }
+        &.is-indigo .pf-kpi-value { color: #4f46e5; }
+        &.is-amber .pf-kpi-value { color: #d97706; }
+        &.is-rose .pf-kpi-value { color: #dc2626; }
+    }
+
+    .pf-content-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1rem;
+
+        @media (max-width: 992px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .pf-span-2 {
+        grid-column: 1 / -1;
+    }
+
+    .pf-panel {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.1rem 1.25rem;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .pf-panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.9rem;
+
+        h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+    }
+
+    .pf-panel-hint {
+        font-size: 0.78rem;
+        color: #64748b;
+    }
+
+    .pf-link-btn {
+        border: none;
+        background: transparent;
+        color: #4f46e5;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .pf-bar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .pf-bar-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        margin-bottom: 0.3rem;
+        .pf-bar-name { font-weight: 600; color: #1e293b; }
+        .pf-bar-count { color: #64748b; }
+    }
+
+    .pf-bar-track {
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .pf-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #4f46e5, #6366f1);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+    }
+
+    .pf-table-wrap {
+        overflow-x: auto;
+    }
+
+    .pf-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+
+        th {
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 0.65rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+    }
+
+    .pf-row-click {
+        cursor: pointer;
+        &:hover { background-color: #f8fafc; }
+    }
+
+    .pf-emp-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .pf-pill {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.74rem;
+        font-weight: 600;
+        border-radius: 999px;
+
+        &.is-ok { color: #059669; background: #ecfdf5; }
+        &.is-in { color: #0284c7; background: #f0f9ff; }
+        &.is-warn { color: #d97706; background: #fffbeb; }
+        &.is-late { color: #dc2626; background: #fef2f2; }
+    }
+
+    .pf-empty {
+        padding: 1.5rem 0;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 0.86rem;
+    }
+}

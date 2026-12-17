@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Attendance Section under PeopleFlow Root Menu -->
+    <menuitem
+        id="menu_peopleflow_attendance_root"
+        name="Attendance"
+        parent="peopleflow_employee.menu_peopleflow_root"
+        sequence="40"
+        groups="group_peopleflow_attendance_employee"
+    />
+
+    <menuitem
+        id="menu_peopleflow_attendance_dashboard"
+        name="Dashboard"
+        parent="menu_peopleflow_attendance_root"
+        action="action_peopleflow_attendance_owl_dashboard"
+        sequence="10"
+        groups="group_peopleflow_attendance_employee"
+    />
+
+    <menuitem
+        id="menu_peopleflow_attendance_records"
+        name="Attendance Records"
+        parent="menu_peopleflow_attendance_root"
+        action="hr_attendance.hr_attendance_action"
+        sequence="20"
+        groups="group_peopleflow_attendance_employee"
+    />
+
+    <!-- Reports Submenu -->
+    <menuitem
+        id="menu_peopleflow_attendance_reports"
+        name="Reports"
+        parent="menu_peopleflow_attendance_root"
+        sequence="30"
+        groups="group_peopleflow_attendance_officer"
+    />
+
+    <menuitem id="menu_pf_att_report_daily" name="Daily Report" parent="menu_peopleflow_attendance_reports" action="action_peopleflow_report_daily" sequence="10"/>
+    <menuitem id="menu_pf_att_report_weekly" name="Weekly Report" parent="menu_peopleflow_attendance_reports" action="action_peopleflow_report_weekly" sequence="20"/>
+    <menuitem id="menu_pf_att_report_monthly" name="Monthly Report" parent="menu_peopleflow_attendance_reports" action="action_peopleflow_report_monthly" sequence="30"/>
+    <menuitem id="menu_pf_att_report_emp" name="Employee Summary" parent="menu_peopleflow_attendance_reports" action="action_peopleflow_report_employee_summary" sequence="40"/>
+    <menuitem id="menu_pf_att_report_dept" name="Department Summary" parent="menu_peopleflow_attendance_reports" action="action_peopleflow_report_department_summary" sequence="50"/>
+    <menuitem id="menu_pf_att_report_late" name="Late Arrivals" parent="menu_peopleflow_attendance_reports" action="action_peopleflow_report_late" sequence="60"/>
+    <menuitem id="menu_pf_att_report_early" name="Early Departures" parent="menu_peopleflow_attendance_reports" action="action_peopleflow_report_early" sequence="70"/>
+
+    <!-- Configuration Submenu (Attendance Manager only) -->
+    <menuitem
+        id="menu_peopleflow_attendance_config"
+        name="Configuration"
+        parent="menu_peopleflow_attendance_root"
+        sequence="90"
+        groups="group_peopleflow_attendance_manager"
+    />
+
+    <menuitem
+        id="menu_peopleflow_attendance_rules"
+        name="Attendance Rules"
+        parent="menu_peopleflow_attendance_config"
+        action="action_peopleflow_attendance_rules"
+        sequence="10"
+        groups="group_peopleflow_attendance_manager"
+    />
+</odoo>

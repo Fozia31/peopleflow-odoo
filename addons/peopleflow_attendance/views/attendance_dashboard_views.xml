@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_peopleflow_attendance_dashboard_form" model="ir.ui.view">
+        <field name="name">peopleflow.attendance.dashboard.form</field>
+        <field name="model">peopleflow.attendance.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Dashboard" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_my_check_in"
+                        string="Check In"
+                        type="object"
+                        class="btn-primary"
+                        invisible="not my_employee_id or my_attendance_state == 'checked_in'"/>
+                    <button name="action_my_check_out"
+                        string="Check Out"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not my_employee_id or my_attendance_state != 'checked_in'"/>
+                    <button name="action_view_all_attendances"
+                        string="All Attendance Records"
+                        type="object"
+                        class="btn-light"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_all_attendances" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="total_employees" widget="statinfo" string="Total Employees"/>
+                        </button>
+                        <button name="action_view_checked_in" type="object" class="oe_stat_button" icon="fa-sign-in">
+                            <field name="checked_in_count" widget="statinfo" string="Checked In"/>
+                        </button>
+                        <button name="action_view_all_attendances" type="object" class="oe_stat_button" icon="fa-check-circle">
+                            <field name="present_count" widget="statinfo" string="Present Today"/>
+                        </button>
+                        <button name="action_view_all_attendances" type="object" class="oe_stat_button" icon="fa-user-times">
+                            <field name="absent_count" widget="statinfo" string="Absent Today"/>
+                        </button>
+                        <button name="action_view_late_arrivals" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="late_arrival_count" widget="statinfo" string="Late Arrivals"/>
+                        </button>
+                        <button name="action_view_incomplete" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="incomplete_count" widget="statinfo" string="Incomplete"/>
+                        </button>
+                    </div>
+                    <group string="My Attendance Status" invisible="not my_employee_id">
+                        <field name="my_employee_id" readonly="1"/>
+                        <field name="my_attendance_state" widget="badge" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Today's Attendance Summary">
+                            <field name="today_attendance_ids" readonly="1">
+                                <list>
+                                    <field name="employee_code"/>
+                                    <field name="employee_id"/>
+                                    <field name="department_id"/>
+                                    <field name="check_in"/>
+                                    <field name="check_out"/>
+                                    <field name="worked_hours" widget="float_time"/>
+                                    <field name="attendance_status" widget="badge"/>
+                                    <field name="is_late"/>
+                                    <field name="is_early_departure"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_peopleflow_attendance_owl_dashboard" model="ir.actions.client">
+        <field name="name">Attendance Dashboard</field>
+        <field name="tag">peopleflow_attendance.dashboard</field>
+    </record>
+</odoo>

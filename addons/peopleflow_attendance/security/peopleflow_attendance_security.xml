@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Role 1: PeopleFlow Attendance Employee (self-service) -->
+    <record id="group_peopleflow_attendance_employee" model="res.groups">
+        <field name="name">PeopleFlow Attendance Employee</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="hr_attendance.res_groups_privilege_attendances"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('peopleflow_employee.group_peopleflow_employee'), ref('hr_attendance.group_hr_attendance_own_reader')])]"/>
+        <field name="comment">Can check in/out for themselves and view their own attendance history.</field>
+    </record>
+
+    <!-- Role 2: PeopleFlow Attendance Officer -->
+    <record id="group_peopleflow_attendance_officer" model="res.groups">
+        <field name="name">PeopleFlow Attendance Officer</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="hr_attendance.res_groups_privilege_attendances"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('group_peopleflow_attendance_employee'), ref('hr_attendance.group_hr_attendance_user')])]"/>
+        <field name="comment">Can view and correct attendance records without deleting records or changing attendance rules.</field>
+    </record>
+
+    <!-- Role 3: PeopleFlow Attendance Manager -->
+    <record id="group_peopleflow_attendance_manager" model="res.groups">
+        <field name="name">PeopleFlow Attendance Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="hr_attendance.res_groups_privilege_attendances"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('group_peopleflow_attendance_officer'), ref('hr_attendance.group_hr_attendance_manager')])]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Full attendance management, rule configuration, and reporting access.</field>
+    </record>
+
+    <data noupdate="1">
+        <!-- Employee self-service: read own attendance only -->
+        <record id="rule_peopleflow_attendance_employee_self" model="ir.rule">
+            <field name="name">PeopleFlow Attendance Employee: Read Own Attendance</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_attendance_employee'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Attendance Officer: read/write/create all, cannot delete -->
+        <record id="rule_peopleflow_attendance_officer_manage" model="ir.rule">
+            <field name="name">PeopleFlow Attendance Officer: Manage All</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_attendance_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_peopleflow_attendance_officer_no_unlink" model="ir.rule">
+            <field name="name">PeopleFlow Attendance Officer: Prevent Delete</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_attendance_officer'))]"/>
+            <field name="domain_force">[(0, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Attendance Manager: full access -->
+        <record id="rule_peopleflow_attendance_manager_full" model="ir.rule">
+            <field name="name">PeopleFlow Attendance Manager: Full Access</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_attendance_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

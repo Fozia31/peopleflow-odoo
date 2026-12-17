@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="default_peopleflow_attendance_rule" model="peopleflow.attendance.rule">
+            <field name="name">Default Attendance Policy</field>
+            <field name="grace_period_minutes">15</field>
+            <field name="early_departure_tolerance_minutes">15</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

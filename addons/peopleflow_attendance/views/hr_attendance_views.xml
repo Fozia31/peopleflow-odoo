@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Attendance List View -->
+    <record id="view_attendance_tree_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.attendance.list.inherit.peopleflow</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='employee_id']" position="before">
+                <field name="employee_code" optional="show"/>
+            </xpath>
+            <xpath expr="//list/field[@name='check_in']" position="before">
+                <field name="attendance_date" optional="show"/>
+            </xpath>
+            <xpath expr="//list/field[@name='worked_hours']" position="after">
+                <field name="attendance_status" widget="badge"
+                    decoration-success="attendance_status == 'checked_out'"
+                    decoration-info="attendance_status == 'checked_in'"
+                    decoration-warning="attendance_status == 'incomplete'"
+                    optional="show"/>
+                <field name="is_late" optional="show"/>
+                <field name="late_minutes" optional="hide"/>
+                <field name="is_early_departure" optional="show"/>
+                <field name="early_departure_minutes" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Attendance Form View -->
+    <record id="hr_attendance_view_form_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.attendance.form.inherit.peopleflow</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group string="PeopleFlow Details &amp; Schedule Compliance">
+                    <group>
+                        <field name="employee_code"/>
+                        <field name="department_id"/>
+                        <field name="job_id"/>
+                        <field name="manager_id"/>
+                        <field name="attendance_date"/>
+                        <field name="attendance_status" widget="badge"/>
+                    </group>
+                    <group>
+                        <field name="expected_check_in"/>
+                        <field name="expected_check_out"/>
+                        <field name="expected_hours" widget="float_time"/>
+                        <field name="is_late"/>
+                        <field name="late_minutes" invisible="not is_late"/>
+                        <field name="is_early_departure"/>
+                        <field name="early_departure_minutes" invisible="not is_early_departure"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Attendance Search View -->
+    <record id="hr_attendance_view_filter_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.attendance.search.inherit.peopleflow</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='employee_id']" position="after">
+                <field name="employee_code"/>
+                <field name="manager_id"/>
+            </xpath>
+            <xpath expr="//search/filter[@name='nocheckout']" position="after">
+                <filter string="Late Arrivals" name="filter_late" domain="[('is_late', '=', True)]"/>
+                <filter string="Early Departures" name="filter_early" domain="[('is_early_departure', '=', True)]"/>
+                <filter string="Incomplete" name="filter_incomplete" domain="[('attendance_status', '=', 'incomplete')]"/>
+            </xpath>
+            <xpath expr="//search/group" position="inside">
+                <filter string="Employee" name="group_pf_employee" context="{'group_by': 'employee_id'}"/>
+                <filter string="Department" name="group_pf_department" context="{'group_by': 'department_id'}"/>
+                <filter string="Month" name="group_pf_month" context="{'group_by': 'attendance_date:month'}"/>
+                <filter string="Status" name="group_pf_status" context="{'group_by': 'attendance_status'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add Check-In / Check-Out buttons on Employee Form -->
+    <record id="view_employee_form_inherit_peopleflow_attendance" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.peopleflow.attendance</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_peopleflow_check_in"
+                    string="Check In"
+                    type="object"
+                    class="btn-primary"
+                    invisible="attendance_state == 'checked_in' or not id"
+                    groups="peopleflow_attendance.group_peopleflow_attendance_employee"/>
+                <button name="action_peopleflow_check_out"
+                    string="Check Out"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="attendance_state != 'checked_in' or not id"
+                    groups="peopleflow_attendance.group_peopleflow_attendance_employee"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
