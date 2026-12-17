@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_job_form_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.job.form.inherit.peopleflow</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_set_open" string="Open Vacancy" type="object" class="btn-primary" invisible="recruitment_status == 'open'"/>
+                    <button name="action_set_closed" string="Close Vacancy" type="object" invisible="recruitment_status == 'closed'"/>
+                    <button name="action_set_cancelled" string="Cancel" type="object" invisible="recruitment_status == 'cancelled'"/>
+                    <button name="action_set_draft" string="Reset to Draft" type="object" invisible="recruitment_status == 'draft'"/>
+                    <field name="recruitment_status" widget="statusbar" statusbar_visible="draft,open,closed"/>
+                </header>
+            </xpath>
+            <xpath expr="//page[@name='recruitment_page']" position="inside">
+                <group string="PeopleFlow Vacancy Details">
+                    <group>
+                        <field name="employment_type"/>
+                        <field name="experience_years"/>
+                        <field name="recruitment_deadline"/>
+                    </group>
+                    <group>
+                        <field name="required_skills"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

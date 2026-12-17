@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_applicant_view_form_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.peopleflow</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_peopleflow_hire_employee"
+                    string="Hire &amp; Create Employee"
+                    type="object"
+                    class="btn-primary"
+                    groups="peopleflow_employee.group_peopleflow_hr_officer,peopleflow_recruitment.group_peopleflow_recruiter"
+                    invisible="employee_id or not active"/>
+                <button name="action_send_acknowledgement" string="Send Acknowledgement" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_send_interview_invite" string="Invite Interview" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_request_documents" string="Request Docs" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_send_selection_notice" string="Notify Selected" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+                <button name="action_send_rejection_notice" string="Notify Rejected" type="object" groups="peopleflow_recruitment.group_peopleflow_recruiter"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Candidate Profile">
+                        <group>
+                            <group>
+                                <field name="location"/>
+                                <field name="application_date"/>
+                                <field name="time_to_hire_days" readonly="1"/>
+                                <field name="average_score" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="skills"/>
+                                <field name="education"/>
+                                <field name="work_experience"/>
+                            </group>
+                        </group>
+                        <group string="Cover Letter">
+                            <field name="cover_letter" nolabel="1"/>
+                        </group>
+                    </page>
+                    <page string="Interviews">
+                        <field name="interview_ids">
+                            <list>
+                                <field name="name"/>
+                                <field name="interview_type"/>
+                                <field name="interview_date"/>
+                                <field name="interviewer_ids" widget="many2many_tags"/>
+                                <field name="state" widget="badge"/>
+                                <field name="result" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Evaluations">
+                        <field name="evaluation_ids">
+                            <list>
+                                <field name="evaluator_id"/>
+                                <field name="interview_id"/>
+                                <field name="overall_score"/>
+                                <field name="recommendation" widget="badge"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

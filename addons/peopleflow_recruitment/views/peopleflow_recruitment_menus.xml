@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_pf_recruitment_jobs" model="ir.actions.act_window">
+        <field name="name">Job Vacancies</field>
+        <field name="res_model">hr.job</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="action_pf_recruitment_applicants" model="ir.actions.act_window">
+        <field name="name">Applications Pipeline</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph</field>
+    </record>
+
+    <!-- Recruitment Section under PeopleFlow Root Menu -->
+    <menuitem
+        id="menu_peopleflow_recruitment_root"
+        name="Recruitment"
+        parent="peopleflow_employee.menu_peopleflow_root"
+        sequence="60"
+        groups="group_peopleflow_recruitment_interviewer,group_peopleflow_recruitment_hr_manager"
+    />
+
+    <menuitem
+        id="menu_peopleflow_recruitment_dashboard"
+        name="Dashboard"
+        parent="menu_peopleflow_recruitment_root"
+        action="action_peopleflow_recruitment_owl_dashboard"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_peopleflow_recruitment_jobs"
+        name="Job Vacancies"
+        parent="menu_peopleflow_recruitment_root"
+        action="action_pf_recruitment_jobs"
+        sequence="20"
+        groups="group_peopleflow_recruiter,group_peopleflow_recruitment_hr_manager"
+    />
+
+    <menuitem
+        id="menu_peopleflow_recruitment_applicants"
+        name="Applications"
+        parent="menu_peopleflow_recruitment_root"
+        action="action_pf_recruitment_applicants"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_peopleflow_recruitment_interviews"
+        name="Interviews"
+        parent="menu_peopleflow_recruitment_root"
+        action="action_peopleflow_interviews"
+        sequence="40"
+    />
+
+    <menuitem
+        id="menu_peopleflow_recruitment_evaluations"
+        name="Evaluations"
+        parent="menu_peopleflow_recruitment_root"
+        action="action_peopleflow_evaluations"
+        sequence="50"
+    />
+
+    <!-- Reports Submenu -->
+    <menuitem
+        id="menu_peopleflow_recruitment_reports"
+        name="Reports"
+        parent="menu_peopleflow_recruitment_root"
+        sequence="60"
+        groups="group_peopleflow_recruiter,group_peopleflow_recruitment_hr_manager"
+    />
+
+    <menuitem id="menu_pf_rec_rep_pipeline" name="Pipeline" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_pipeline" sequence="10"/>
+    <menuitem id="menu_pf_rec_rep_job" name="By Job Position" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_by_job" sequence="20"/>
+    <menuitem id="menu_pf_rec_rep_dept" name="By Department" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_by_dept" sequence="30"/>
+    <menuitem id="menu_pf_rec_rep_int" name="Interview Performance" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_interviews" sequence="40"/>
+    <menuitem id="menu_pf_rec_rep_src" name="Recruitment Sources" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_source" sequence="50"/>
+    <menuitem id="menu_pf_rec_rep_conv" name="Hiring Conversion" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_conversion" sequence="60"/>
+    <menuitem id="menu_pf_rec_rep_tth" name="Time to Hire" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_time_to_hire" sequence="70"/>
+    <menuitem id="menu_pf_rec_rep_month" name="Monthly Summary" parent="menu_peopleflow_recruitment_reports" action="action_pf_rec_report_monthly" sequence="80"/>
+
+    <!-- Configuration Submenu -->
+    <menuitem
+        id="menu_peopleflow_recruitment_config"
+        name="Configuration"
+        parent="menu_peopleflow_recruitment_root"
+        sequence="90"
+        groups="group_peopleflow_recruitment_manager"
+    />
+
+    <menuitem
+        id="menu_peopleflow_recruitment_stages"
+        name="Pipeline Stages"
+        parent="menu_peopleflow_recruitment_config"
+        action="hr_recruitment.hr_recruitment_stage_act"
+        sequence="10"
+        groups="group_peopleflow_recruitment_manager"
+    />
+</odoo>

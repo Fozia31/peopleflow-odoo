@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Role 1: PeopleFlow Interviewer -->
+    <record id="group_peopleflow_recruitment_interviewer" model="res.groups">
+        <field name="name">PeopleFlow Interviewer</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="hr_recruitment.res_groups_privilege_recruitment"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('base.group_user'), ref('hr_recruitment.group_hr_recruitment_interviewer')])]"/>
+        <field name="comment">Can view assigned interviews and candidates, and submit interview feedback and evaluations.</field>
+    </record>
+
+    <!-- Role 2: PeopleFlow HR Manager (Recruitment Visibility) -->
+    <record id="group_peopleflow_recruitment_hr_manager" model="res.groups">
+        <field name="name">PeopleFlow Recruitment HR Viewer</field>
+        <field name="sequence">15</field>
+        <field name="privilege_id" ref="hr_recruitment.res_groups_privilege_recruitment"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('peopleflow_employee.group_peopleflow_hr_manager'), ref('hr_recruitment.group_hr_recruitment_user')])]"/>
+        <field name="comment">Allows HR Managers to view organization-wide recruitment metrics, reports, and hires.</field>
+    </record>
+
+    <!-- Role 3: PeopleFlow Recruiter -->
+    <record id="group_peopleflow_recruiter" model="res.groups">
+        <field name="name">PeopleFlow Recruiter</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="hr_recruitment.res_groups_privilege_recruitment"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('group_peopleflow_recruitment_interviewer'), ref('hr_recruitment.group_hr_recruitment_user')])]"/>
+        <field name="comment">Can manage vacancies, process applications, schedule interviews, and communicate with candidates.</field>
+    </record>
+
+    <!-- Role 4: PeopleFlow Recruitment Manager -->
+    <record id="group_peopleflow_recruitment_manager" model="res.groups">
+        <field name="name">PeopleFlow Recruitment Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="hr_recruitment.res_groups_privilege_recruitment"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('group_peopleflow_recruiter'), ref('hr_recruitment.group_hr_recruitment_manager')])]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Full recruitment management, pipeline stages, configuration, and reporting access.</field>
+    </record>
+
+    <data noupdate="1">
+        <!-- Interviewer: only assigned interviews -->
+        <record id="rule_peopleflow_interview_interviewer" model="ir.rule">
+            <field name="name">PeopleFlow Interviewer: Assigned Interviews</field>
+            <field name="model_id" ref="model_peopleflow_recruitment_interview"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_recruitment_interviewer'))]"/>
+            <field name="domain_force">[('interviewer_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_peopleflow_interview_recruiter" model="ir.rule">
+            <field name="name">PeopleFlow Recruiter: All Interviews</field>
+            <field name="model_id" ref="model_peopleflow_recruitment_interview"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_recruiter')), (4, ref('group_peopleflow_recruitment_hr_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_peopleflow_interview_manager" model="ir.rule">
+            <field name="name">PeopleFlow Recruitment Manager: Full Interviews</field>
+            <field name="model_id" ref="model_peopleflow_recruitment_interview"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_recruitment_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Evaluation: Interviewers see own evaluations or assigned interviews -->
+        <record id="rule_peopleflow_eval_interviewer" model="ir.rule">
+            <field name="name">PeopleFlow Interviewer: Own Evaluations</field>
+            <field name="model_id" ref="model_peopleflow_recruitment_evaluation"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_recruitment_interviewer'))]"/>
+            <field name="domain_force">['|', ('evaluator_id', '=', user.id), ('interview_id.interviewer_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_peopleflow_eval_recruiter" model="ir.rule">
+            <field name="name">PeopleFlow Recruiter: All Evaluations</field>
+            <field name="model_id" ref="model_peopleflow_recruitment_evaluation"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_recruiter')), (4, ref('group_peopleflow_recruitment_hr_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_peopleflow_eval_manager" model="ir.rule">
+            <field name="name">PeopleFlow Recruitment Manager: Full Evaluations</field>
+            <field name="model_id" ref="model_peopleflow_recruitment_evaluation"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_recruitment_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

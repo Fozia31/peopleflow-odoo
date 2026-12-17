@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="stage_pf_new" model="hr.recruitment.stage">
+            <field name="name">New Application</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="stage_pf_screening" model="hr.recruitment.stage">
+            <field name="name">Initial Screening</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="stage_pf_shortlisted" model="hr.recruitment.stage">
+            <field name="name">Shortlisted</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="stage_pf_interview" model="hr.recruitment.stage">
+            <field name="name">Interview</field>
+            <field name="sequence">4</field>
+        </record>
+        <record id="stage_pf_technical" model="hr.recruitment.stage">
+            <field name="name">Technical Assessment</field>
+            <field name="sequence">5</field>
+        </record>
+        <record id="stage_pf_final" model="hr.recruitment.stage">
+            <field name="name">Final Interview</field>
+            <field name="sequence">6</field>
+        </record>
+        <record id="stage_pf_selected" model="hr.recruitment.stage">
+            <field name="name">Selected</field>
+            <field name="sequence">7</field>
+        </record>
+        <record id="stage_pf_hired" model="hr.recruitment.stage">
+            <field name="name">Hired</field>
+            <field name="sequence">8</field>
+            <field name="hired_stage" eval="True"/>
+        </record>
+        <record id="stage_pf_rejected" model="hr.recruitment.stage">
+            <field name="name">Rejected</field>
+            <field name="sequence">9</field>
+            <field name="fold" eval="True"/>
+        </record>
+    </data>
+</odoo>
