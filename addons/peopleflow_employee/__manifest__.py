@@ -6,14 +6,25 @@
     'description': """
         PeopleFlow Employee Management
 
-        Extends Odoo's native HR employee
-        functionality with additional features.
+        Extends Odoo's native HR employee, department, and job position
+        functionality with automatic employee codes, strict validations,
+        role-based security, and audit tracking.
     """,
+    'author': 'PeopleFlow',
     'depends': ['hr'],
     'data': [
+        'security/peopleflow_security.xml',
+        'security/ir.model.access.csv',
         'data/employee_sequence.xml',
         'views/employee_views.xml',
+        'views/peopleflow_menus.xml',
+        'data/employee_backfill.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'peopleflow_employee/static/src/scss/peopleflow_employee.scss',
+        ],
+    },
     'installable': True,
     'application': True,
     'license': 'LGPL-3',

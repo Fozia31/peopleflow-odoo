@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-level PeopleFlow Application Menu -->
+    <menuitem
+        id="menu_peopleflow_root"
+        name="PeopleFlow"
+        sequence="75"
+        groups="group_peopleflow_employee"
+        web_icon="hr,static/description/icon.png"
+    />
+
+    <!-- Employees -->
+    <menuitem
+        id="menu_peopleflow_employees"
+        name="Employees"
+        parent="menu_peopleflow_root"
+        action="hr.open_view_employee_list_my"
+        sequence="10"
+        groups="group_peopleflow_employee"
+    />
+
+    <!-- Departments (reuses native hr.department views & hierarchy) -->
+    <menuitem
+        id="menu_peopleflow_departments"
+        name="Departments"
+        parent="menu_peopleflow_root"
+        action="hr.hr_department_tree_action"
+        sequence="20"
+        groups="group_peopleflow_employee"
+    />
+
+    <!-- Job Positions (reuses native hr.job views & employee counts) -->
+    <menuitem
+        id="menu_peopleflow_jobs"
+        name="Job Positions"
+        parent="menu_peopleflow_root"
+        action="hr.action_hr_job"
+        sequence="30"
+        groups="group_peopleflow_employee"
+    />
+</odoo>

@@ -1,15 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Inherit Employee Form View -->
     <record id="view_employee_form_inherit_peopleflow" model="ir.ui.view">
         <field name="name">hr.employee.form.inherit.peopleflow</field>
         <field name="model">hr.employee</field>
         <field name="inherit_id" ref="hr.view_employee_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[hasclass('oe_title')]/h1" position="after">
-                <h5 class="d-flex align-items-baseline mb-1">
-                    <i class="fa fa-id-badge fa-fw me-1 text-primary" title="Employee Code"/>
-                    <field name="employee_code" placeholder="Auto-generated (e.g. PF-0001)" class="w-100 w-sm-75"/>
-                </h5>
+                <div class="d-flex align-items-center gap-2 mb-2 mt-1">
+                    <span class="pf-emp-code-badge">
+                        <i class="fa fa-id-badge" title="Employee Code"/>
+                        <field name="employee_code" readonly="1" nolabel="1"/>
+                    </span>
+                    <span class="badge rounded-pill text-bg-success" invisible="not active">Active</span>
+                    <span class="badge rounded-pill text-bg-secondary" invisible="active">Archived</span>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="joining_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Employee Kanban View -->
+    <record id="view_employee_kanban_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.inherit.peopleflow</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/templates//main//field[@name='name']" position="before">
+                <div t-if="record.employee_code.raw_value">
+                    <span class="pf-emp-kanban-code">
+                        <field name="employee_code"/>
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Employee List View -->
+    <record id="view_employee_tree_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.employee.list.inherit.peopleflow</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name']" position="after">
+                <field name="employee_code" readonly="1" optional="show"/>
+            </xpath>
+            <xpath expr="//list/field[@name='work_email']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='active']" position="attributes">
+                <attribute name="column_invisible">False</attribute>
+                <attribute name="optional">show</attribute>
+                <attribute name="readonly">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Employee Search View -->
+    <record id="view_employee_filter_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.employee.search.inherit.peopleflow</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='name']" position="after">
+                <field name="employee_code"/>
+            </xpath>
+            <xpath expr="//search/filter[@name='inactive']" position="before">
+                <filter string="Active" name="active_employees" domain="[('active', '=', True)]"/>
             </xpath>
         </field>
     </record>

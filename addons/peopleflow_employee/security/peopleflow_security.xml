@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PeopleFlow HR Privilege -->
+    <record model="res.groups.privilege" id="privilege_peopleflow_hr">
+        <field name="name">PeopleFlow HR</field>
+        <field name="sequence">15</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <!-- Role 1: PeopleFlow Employee (self-service read-only) -->
+    <record id="group_peopleflow_employee" model="res.groups">
+        <field name="name">PeopleFlow Employee</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_peopleflow_hr"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+        <field name="comment">Can view their own permitted employee profile only.</field>
+    </record>
+
+    <!-- Role 2: PeopleFlow HR Officer -->
+    <record id="group_peopleflow_hr_officer" model="res.groups">
+        <field name="name">PeopleFlow HR Officer</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_peopleflow_hr"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('group_peopleflow_employee'), ref('hr.group_hr_user')])]"/>
+        <field name="comment">Can create and update employees, departments, and job positions without deleting records or changing HR security.</field>
+    </record>
+
+    <!-- Role 3: PeopleFlow HR Manager -->
+    <record id="group_peopleflow_hr_manager" model="res.groups">
+        <field name="name">PeopleFlow HR Manager</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="privilege_peopleflow_hr"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('group_peopleflow_hr_officer'), ref('hr.group_hr_manager')])]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Full employee, department, job position, and HR configuration access.</field>
+    </record>
+
+    <data noupdate="1">
+        <!-- Employee self-service rule: read only own employee record -->
+        <record id="rule_peopleflow_employee_self" model="ir.rule">
+            <field name="name">PeopleFlow Employee: Read Own Record</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_employee'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- HR Officer rule: manage all employees without hard delete -->
+        <record id="rule_peopleflow_employee_officer" model="ir.rule">
+            <field name="name">PeopleFlow HR Officer: Manage Employees (No Delete)</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- HR Officer unlink denial (overridden by HR Manager's allow-all rule) -->
+        <record id="rule_peopleflow_employee_officer_no_unlink" model="ir.rule">
+            <field name="name">PeopleFlow HR Officer: Prevent Hard Delete</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_hr_officer'))]"/>
+            <field name="domain_force">[(0, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- HR Manager rule: full access -->
+        <record id="rule_peopleflow_employee_manager" model="ir.rule">
+            <field name="name">PeopleFlow HR Manager: Full Employee Access</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('group_peopleflow_hr_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

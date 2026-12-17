@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_peopleflow_employee_self,peopleflow.employee.self,hr.model_hr_employee,group_peopleflow_employee,1,0,0,0
+access_peopleflow_employee_officer,peopleflow.employee.officer,hr.model_hr_employee,group_peopleflow_hr_officer,1,1,1,0
+access_peopleflow_employee_manager,peopleflow.employee.manager,hr.model_hr_employee,group_peopleflow_hr_manager,1,1,1,1
+access_peopleflow_department_employee,peopleflow.department.employee,hr.model_hr_department,group_peopleflow_employee,1,0,0,0
+access_peopleflow_department_officer,peopleflow.department.officer,hr.model_hr_department,group_peopleflow_hr_officer,1,1,1,0
+access_peopleflow_department_manager,peopleflow.department.manager,hr.model_hr_department,group_peopleflow_hr_manager,1,1,1,1
+access_peopleflow_job_employee,peopleflow.job.employee,hr.model_hr_job,group_peopleflow_employee,1,0,0,0
+access_peopleflow_job_officer,peopleflow.job.officer,hr.model_hr_job,group_peopleflow_hr_officer,1,1,1,0
+access_peopleflow_job_manager,peopleflow.job.manager,hr.model_hr_job,group_peopleflow_hr_manager,1,1,1,1
