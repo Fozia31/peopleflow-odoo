@@ -33,12 +33,17 @@
         'views/recruitment_dashboard_views.xml',
         'views/recruitment_reports.xml',
         'views/peopleflow_recruitment_menus.xml',
+        'views/landing_page_templates.xml',
     ],
     'assets': {
         'web.assets_backend': [
             'peopleflow_recruitment/static/src/components/dashboard/recruitment_dashboard.scss',
             'peopleflow_recruitment/static/src/components/dashboard/recruitment_dashboard.js',
             'peopleflow_recruitment/static/src/components/dashboard/recruitment_dashboard.xml',
+        ],
+        'web.assets_frontend': [
+            'peopleflow_recruitment/static/src/scss/peopleflow_landing.scss',
+            'peopleflow_recruitment/static/src/js/peopleflow_landing.js',
         ],
     },
     'installable': True,
