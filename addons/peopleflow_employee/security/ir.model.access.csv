@@ -1,4 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_peopleflow_exec_dash_emp,peopleflow.exec.dashboard.emp,model_peopleflow_executive_dashboard,group_peopleflow_employee,1,1,1,1
 access_peopleflow_employee_self,peopleflow.employee.self,hr.model_hr_employee,group_peopleflow_employee,1,0,0,0
 access_peopleflow_employee_officer,peopleflow.employee.officer,hr.model_hr_employee,group_peopleflow_hr_officer,1,1,1,0
 access_peopleflow_employee_manager,peopleflow.employee.manager,hr.model_hr_employee,group_peopleflow_hr_manager,1,1,1,1

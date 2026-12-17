@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="peopleflow_employee.ExecutiveDashboard">
+        <div class="pf-shell o_action">
+            <!-- Executive Header -->
+            <div class="pf-topbar">
+                <div>
+                    <h1 class="pf-topbar-title">Welcome back, <t t-esc="state.data.user_name"/></h1>
+                    <p class="pf-topbar-sub">
+                        <t t-esc="state.data.company_name"/> · <t t-esc="state.data.today_str"/> · Simplifying People. Empowering Organizations.
+                    </p>
+                </div>
+                <div class="pf-topbar-actions">
+                    <button type="button" class="pf-btn pf-btn-primary" t-on-click="() => this.openAction('hr.open_view_employee_list_my')">
+                        <i class="fa fa-users"/> Directory
+                    </button>
+                    <button t-if="state.data.modules.attendance" type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.openAction('peopleflow_attendance.action_peopleflow_attendance_owl_dashboard')">
+                        <i class="fa fa-clock-o"/> Attendance
+                    </button>
+                    <button t-if="state.data.modules.leave" type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.openAction('peopleflow_leave.action_peopleflow_leave_owl_dashboard')">
+                        <i class="fa fa-calendar"/> Leave
+                    </button>
+                    <button t-if="state.data.modules.recruitment" type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.openAction('peopleflow_recruitment.action_peopleflow_recruitment_owl_dashboard')">
+                        <i class="fa fa-briefcase"/> Recruitment
+                    </button>
+                    <button type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.loadData()">
+                        <i class="fa fa-refresh"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Executive KPI Grid -->
+            <div class="pf-kpi-grid">
+                <div class="pf-kpi-card" t-on-click="() => this.openAction('hr.open_view_employee_list_my')">
+                    <div class="pf-kpi-top">
+                        <span class="pf-kpi-label">Total Employees</span>
+                        <i class="fa fa-users pf-kpi-icon"/>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.total_employees"/>
+                    <div class="pf-kpi-foot">All workforce records</div>
+                </div>
+                <div class="pf-kpi-card is-success" t-on-click="() => this.openAction('hr.open_view_employee_list_my')">
+                    <div class="pf-kpi-top">
+                        <span class="pf-kpi-label">Active Employees</span>
+                        <i class="fa fa-check-circle pf-kpi-icon"/>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.active_employees"/>
+                    <div class="pf-kpi-foot">Currently active</div>
+                </div>
+                <div t-if="state.data.modules.attendance" class="pf-kpi-card is-success" t-on-click="() => this.openAction('peopleflow_attendance.action_peopleflow_attendance_owl_dashboard')">
+                    <div class="pf-kpi-top">
+                        <span class="pf-kpi-label">Present Today</span>
+                        <i class="fa fa-sign-in pf-kpi-icon"/>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.present_today"/>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.late_today"/> late arrival(s)</div>
+                </div>
+                <div t-if="state.data.modules.leave" class="pf-kpi-card is-warning" t-on-click="() => this.openAction('peopleflow_leave.action_peopleflow_leave_owl_dashboard')">
+                    <div class="pf-kpi-top">
+                        <span class="pf-kpi-label">On Leave Today</span>
+                        <i class="fa fa-plane pf-kpi-icon"/>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.on_leave_today"/>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.pending_leaves"/> pending approval</div>
+                </div>
+                <div t-if="state.data.modules.recruitment" class="pf-kpi-card is-info" t-on-click="() => this.openAction('peopleflow_recruitment.action_pf_recruitment_jobs')">
+                    <div class="pf-kpi-top">
+                        <span class="pf-kpi-label">Open Vacancies</span>
+                        <i class="fa fa-briefcase pf-kpi-icon"/>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.open_vacancies"/>
+                    <div class="pf-kpi-foot">Active job openings</div>
+                </div>
+                <div t-if="state.data.modules.recruitment" class="pf-kpi-card is-info" t-on-click="() => this.openAction('peopleflow_recruitment.action_pf_recruitment_applicants')">
+                    <div class="pf-kpi-top">
+                        <span class="pf-kpi-label">Active Applications</span>
+                        <i class="fa fa-address-card pf-kpi-icon"/>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.active_applications"/>
+                    <div class="pf-kpi-foot">In recruitment pipeline</div>
+                </div>
+            </div>
+
+            <!-- Analytics & Activity -->
+            <div class="pf-grid-2 mb-3">
+                <div class="pf-panel">
+                    <div class="pf-panel-head">
+                        <h2>Department Workforce Distribution</h2>
+                        <button type="button" class="pf-link-btn" t-on-click="() => this.openAction('hr.hr_department_tree_action')">
+                            Departments <i class="fa fa-arrow-right"/>
+                        </button>
+                    </div>
+                    <div t-if="!state.data.dept_distribution.length" class="pf-empty">
+                        No department assignments recorded yet.
+                    </div>
+                    <div t-else="" class="pf-bar-list">
+                        <t t-foreach="state.data.dept_distribution" t-as="d" t-key="d.id">
+                            <div>
+                                <div class="pf-bar-meta">
+                                    <span class="fw-semibold" t-esc="d.name"/>
+                                    <span class="text-muted"><t t-esc="d.count"/> (<t t-esc="d.pct"/>%)</span>
+                                </div>
+                                <div class="pf-bar-track">
+                                    <div class="pf-bar-fill" t-attf-style="width: {{ d.pct }}%;"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="pf-panel">
+                    <div class="pf-panel-head">
+                        <h2>Recruitment Pipeline Distribution</h2>
+                        <button t-if="state.data.modules.recruitment" type="button" class="pf-link-btn" t-on-click="() => this.openAction('peopleflow_recruitment.action_pf_recruitment_applicants')">
+                            Pipeline <i class="fa fa-arrow-right"/>
+                        </button>
+                    </div>
+                    <div t-if="!state.data.pipeline_dist.length" class="pf-empty">
+                        No active recruitment applications yet.
+                    </div>
+                    <div t-else="" class="pf-bar-list">
+                        <t t-foreach="state.data.pipeline_dist" t-as="st" t-key="st.name">
+                            <div>
+                                <div class="pf-bar-meta">
+                                    <span class="fw-semibold" t-esc="st.name"/>
+                                    <span class="text-muted"><t t-esc="st.count"/> (<t t-esc="st.pct"/>%)</span>
+                                </div>
+                                <div class="pf-bar-track">
+                                    <div class="pf-bar-fill" t-attf-style="width: {{ st.pct }}%;"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Cross-Module Activity -->
+            <div class="pf-grid-2">
+                <div t-if="state.data.is_hr_officer" class="pf-panel">
+                    <div class="pf-panel-head">
+                        <h2>Recently Added Employees</h2>
+                        <button type="button" class="pf-link-btn" t-on-click="() => this.openAction('hr.open_view_employee_list_my')">View all</button>
+                    </div>
+                    <div t-if="!state.data.recent_hires.length" class="pf-empty">No employees recorded yet.</div>
+                    <div t-else="" class="pf-table-wrap">
+                        <table class="pf-table">
+                            <thead>
+                                <tr><th>Employee</th><th>Department</th><th>Position</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.data.recent_hires" t-as="e" t-key="e.id">
+                                    <tr class="pf-row-click" t-on-click="() => this.openRecord('hr.employee', e.id)">
+                                        <td>
+                                            <span class="fw-semibold" t-esc="e.name"/>
+                                            <span t-if="e.code" class="pf-code-chip ms-1" t-esc="e.code"/>
+                                        </td>
+                                        <td t-esc="e.department"/>
+                                        <td t-esc="e.job"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div t-if="state.data.modules.leave" class="pf-panel">
+                    <div class="pf-panel-head">
+                        <h2>Recent Leave &amp; Upcoming Interviews</h2>
+                    </div>
+                    <div t-if="!state.data.recent_leaves.length and !state.data.upcoming_interviews.length" class="pf-empty">
+                        No recent leave requests or upcoming interviews.
+                    </div>
+                    <div t-else="" class="pf-mini-list">
+                        <t t-foreach="state.data.recent_leaves" t-as="lv" t-key="'lv-' + lv.id">
+                            <div class="pf-mini-row pf-row-click" t-on-click="() => this.openRecord('hr.leave', lv.id)">
+                                <span><strong t-esc="lv.employee"/> · <t t-esc="lv.type"/> (<t t-esc="lv.days"/>d)</span>
+                                <span t-attf-class="pf-badge {{ lv.state === 'validate' ? 'is-success' : (lv.state === 'refuse' ? 'is-danger' : 'is-warning') }}" t-esc="lv.state"/>
+                            </div>
+                        </t>
+                        <t t-foreach="state.data.upcoming_interviews" t-as="iv" t-key="'iv-' + iv.id">
+                            <div class="pf-mini-row pf-row-click" t-on-click="() => this.openRecord('peopleflow.recruitment.interview', iv.id)">
+                                <span><i class="fa fa-calendar-check-o text-muted me-1"/><strong t-esc="iv.candidate"/> · <t t-esc="iv.title"/></span>
+                                <span class="pf-badge is-info" t-esc="iv.date"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

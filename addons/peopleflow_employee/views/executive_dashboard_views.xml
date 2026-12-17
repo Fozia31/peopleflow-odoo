@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_peopleflow_executive_dashboard" model="ir.actions.client">
+        <field name="name">PeopleFlow Executive Dashboard</field>
+        <field name="tag">peopleflow_employee.executive_dashboard</field>
+    </record>
+</odoo>

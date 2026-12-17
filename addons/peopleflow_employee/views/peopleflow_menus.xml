@@ -9,7 +9,25 @@
         web_icon="hr,static/description/icon.png"
     />
 
-    <!-- Employees -->
+    <!-- OVERVIEW -->
+    <menuitem
+        id="menu_peopleflow_overview"
+        name="Overview"
+        parent="menu_peopleflow_root"
+        sequence="5"
+        groups="group_peopleflow_employee"
+    />
+
+    <menuitem
+        id="menu_peopleflow_executive_dashboard"
+        name="Executive Dashboard"
+        parent="menu_peopleflow_overview"
+        action="action_peopleflow_executive_dashboard"
+        sequence="10"
+        groups="group_peopleflow_employee"
+    />
+
+    <!-- PEOPLE -->
     <menuitem
         id="menu_peopleflow_employees"
         name="Employees"
@@ -19,7 +37,6 @@
         groups="group_peopleflow_employee"
     />
 
-    <!-- Departments (reuses native hr.department views & hierarchy) -->
     <menuitem
         id="menu_peopleflow_departments"
         name="Departments"
@@ -29,7 +46,6 @@
         groups="group_peopleflow_employee"
     />
 
-    <!-- Job Positions (reuses native hr.job views & employee counts) -->
     <menuitem
         id="menu_peopleflow_jobs"
         name="Job Positions"

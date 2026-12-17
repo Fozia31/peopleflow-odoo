@@ -1,0 +1,438 @@
+// ============================================================================
+// PeopleFlow Enterprise Design System (Odoo 19 Community)
+// Scoped to .pf-shell and .pf-emp-* classes — never pollutes global Odoo UI.
+// ============================================================================
+
+:root {
+    --pf-navy: #14243a;
+    --pf-navy-2: #1d3553;
+    --pf-emerald: #176b50;
+    --pf-emerald-hover: #12553f;
+    --pf-bg: #f7f9fc;
+    --pf-card: #ffffff;
+    --pf-text: #172033;
+    --pf-text-muted: #64748b;
+    --pf-border: #e7edf3;
+    --pf-success: #16845b;
+    --pf-warning: #d99a27;
+    --pf-danger: #d84c4c;
+    --pf-info: #3578c7;
+    --pf-radius: 8px;
+    --pf-radius-lg: 10px;
+}
+
+.pf-shell {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--pf-bg);
+    color: var(--pf-text);
+    padding: 1.5rem 2rem;
+    min-height: 100%;
+    font-size: 0.875rem;
+    line-height: 1.5;
+
+    @media (max-width: 768px) {
+        padding: 1rem;
+    }
+
+    // Top Header Bar
+    .pf-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        background-color: var(--pf-navy);
+        color: #ffffff;
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--pf-radius-lg);
+        margin-bottom: 1.25rem;
+        border-bottom: 3px solid var(--pf-emerald);
+    }
+
+    .pf-topbar-title {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+    }
+
+    .pf-topbar-sub {
+        margin: 0.2rem 0 0;
+        font-size: 0.82rem;
+        color: #cbd5e1;
+    }
+
+    .pf-topbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    // Controls & Buttons
+    .pf-select {
+        padding: 0.42rem 0.75rem;
+        font-size: 0.82rem;
+        border-radius: var(--pf-radius);
+        border: 1px solid #334e6f;
+        background-color: var(--pf-navy-2);
+        color: #ffffff;
+
+        &:focus-visible {
+            outline: 2px solid var(--pf-emerald);
+            outline-offset: 2px;
+        }
+    }
+
+    .pf-seg-group {
+        display: inline-flex;
+        background: var(--pf-navy-2);
+        padding: 3px;
+        border-radius: var(--pf-radius);
+        border: 1px solid #2b4668;
+    }
+
+    .pf-seg-btn {
+        border: none;
+        background: transparent;
+        padding: 0.32rem 0.7rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #cbd5e1;
+        border-radius: 6px;
+        cursor: pointer;
+
+        &.is-active {
+            background: var(--pf-emerald);
+            color: #ffffff;
+        }
+    }
+
+    .pf-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        border-radius: var(--pf-radius);
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &:focus-visible {
+            outline: 2px solid var(--pf-emerald);
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    .pf-btn-primary {
+        background-color: var(--pf-emerald);
+        border-color: var(--pf-emerald);
+        color: #ffffff;
+        &:hover:not(:disabled) { background-color: var(--pf-emerald-hover); }
+    }
+
+    .pf-btn-danger {
+        background-color: var(--pf-danger);
+        border-color: var(--pf-danger);
+        color: #ffffff;
+        &:hover:not(:disabled) { background-color: #b83b3b; }
+    }
+
+    .pf-btn-ghost {
+        background-color: transparent;
+        border-color: #3a5577;
+        color: #e2e8f0;
+        &:hover:not(:disabled) { background-color: var(--pf-navy-2); }
+    }
+
+    .pf-btn-outline {
+        background-color: var(--pf-card);
+        border-color: var(--pf-border);
+        color: var(--pf-text);
+        &:hover:not(:disabled) { background-color: #f1f5f9; }
+    }
+
+    .pf-link-btn {
+        border: none;
+        background: transparent;
+        color: var(--pf-emerald);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        &:hover { color: var(--pf-emerald-hover); text-decoration: underline; }
+    }
+
+    // Hero Strip (e.g. Live Check-in / Check-out)
+    .pf-hero {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        background: var(--pf-card);
+        border: 1px solid var(--pf-border);
+        border-left: 4px solid var(--pf-emerald);
+        border-radius: var(--pf-radius-lg);
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .pf-hero-info {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    .pf-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        &.is-success { background: var(--pf-success); box-shadow: 0 0 0 4px #e6f4ee; }
+        &.is-muted { background: #94a3b8; box-shadow: 0 0 0 4px #e7edf3; }
+    }
+
+    // KPI Cards Grid
+    .pf-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .pf-kpi-card {
+        background: var(--pf-card);
+        border: 1px solid var(--pf-border);
+        border-radius: var(--pf-radius-lg);
+        padding: 1rem 1.1rem;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(20, 36, 58, 0.06);
+        }
+
+        .pf-kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.45rem;
+        }
+
+        .pf-kpi-label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--pf-text-muted);
+        }
+
+        .pf-kpi-icon {
+            color: var(--pf-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .pf-kpi-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--pf-text);
+            line-height: 1.2;
+        }
+
+        .pf-kpi-foot {
+            font-size: 0.76rem;
+            color: var(--pf-text-muted);
+            margin-top: 0.2rem;
+        }
+
+        &.is-success .pf-kpi-value,
+        &.is-success .pf-kpi-icon { color: var(--pf-success); }
+        &.is-warning .pf-kpi-value,
+        &.is-warning .pf-kpi-icon { color: var(--pf-warning); }
+        &.is-danger .pf-kpi-value,
+        &.is-danger .pf-kpi-icon { color: var(--pf-danger); }
+        &.is-info .pf-kpi-value,
+        &.is-info .pf-kpi-icon { color: var(--pf-info); }
+    }
+
+    // Content Panels & Grid
+    .pf-grid-2-1 {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1rem;
+        @media (max-width: 992px) { grid-template-columns: 1fr; }
+    }
+
+    .pf-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        @media (max-width: 992px) { grid-template-columns: 1fr; }
+    }
+
+    .pf-span-all {
+        grid-column: 1 / -1;
+    }
+
+    .pf-panel {
+        background: var(--pf-card);
+        border: 1px solid var(--pf-border);
+        border-radius: var(--pf-radius-lg);
+        padding: 1.15rem 1.25rem;
+    }
+
+    .pf-panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.9rem;
+
+        h2 {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--pf-text);
+        }
+    }
+
+    .pf-subhead {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--pf-text);
+        margin: 0 0 0.6rem;
+    }
+
+    // Distribution Bars
+    .pf-bar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .pf-bar-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        margin-bottom: 0.25rem;
+        color: var(--pf-text);
+    }
+
+    .pf-bar-track {
+        height: 7px;
+        background: var(--pf-border);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .pf-bar-fill {
+        height: 100%;
+        background: var(--pf-emerald);
+        border-radius: 999px;
+    }
+
+    // Tables
+    .pf-table-wrap {
+        overflow-x: auto;
+    }
+
+    .pf-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.83rem;
+
+        th {
+            text-align: left;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--pf-text-muted);
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid var(--pf-border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.65rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--pf-text);
+            vertical-align: middle;
+        }
+    }
+
+    .pf-row-click {
+        cursor: pointer;
+        &:hover { background-color: #f8fafc; }
+    }
+
+    // Badges & Chips
+    .pf-code-chip {
+        display: inline-block;
+        padding: 0.1rem 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--pf-navy-2);
+        background: #eef2f7;
+        border: 1px solid var(--pf-border);
+        border-radius: 4px;
+    }
+
+    .pf-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.15rem 0.55rem;
+        font-size: 0.73rem;
+        font-weight: 600;
+        border-radius: 999px;
+        white-space: nowrap;
+
+        &.is-success { color: var(--pf-success); background: #e8f5ef; }
+        &.is-warning { color: #a87314; background: #fdf5e6; }
+        &.is-danger { color: var(--pf-danger); background: #fbeaea; }
+        &.is-info { color: var(--pf-info); background: #ebf3fc; }
+        &.is-muted { color: var(--pf-text-muted); background: #f1f5f9; }
+    }
+
+    // Balance & Summary Cards
+    .pf-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.85rem;
+    }
+
+    .pf-mini-card {
+        background: var(--pf-bg);
+        border: 1px solid var(--pf-border);
+        border-left: 3px solid var(--pf-emerald);
+        border-radius: var(--pf-radius);
+        padding: 0.75rem 0.9rem;
+    }
+
+    .pf-mini-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+
+    .pf-mini-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.82rem;
+    }
+
+    .pf-empty {
+        padding: 2rem 1rem;
+        text-align: center;
+        color: var(--pf-text-muted);
+        font-size: 0.84rem;
+    }
+}

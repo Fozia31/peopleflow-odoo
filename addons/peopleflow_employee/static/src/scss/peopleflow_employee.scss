@@ -1,25 +1,26 @@
-// Scoped PeopleFlow Employee UI enhancements
+// Scoped PeopleFlow Employee UI enhancements using PeopleFlow Design System tokens
 .pf-emp-code-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.15rem 0.6rem;
-    font-size: 0.78rem;
+    padding: 0.18rem 0.65rem;
+    font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: #4338ca;
-    background-color: #eef2ff;
-    border: 1px solid #c7d2fe;
+    color: var(--pf-navy, #14243a);
+    background-color: #eef2f7;
+    border: 1px solid var(--pf-border, #e7edf3);
     border-radius: 999px;
 }
 
 .pf-emp-kanban-code {
     display: inline-block;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
     padding: 0.1rem 0.45rem;
     font-size: 0.72rem;
     font-weight: 600;
-    color: #4338ca;
-    background-color: #eef2ff;
+    color: var(--pf-emerald, #176b50);
+    background-color: #e8f5ef;
+    border: 1px solid #cce7db;
     border-radius: 4px;
 }

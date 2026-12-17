@@ -17,12 +17,16 @@
         'security/ir.model.access.csv',
         'data/employee_sequence.xml',
         'views/employee_views.xml',
+        'views/executive_dashboard_views.xml',
         'views/peopleflow_menus.xml',
         'data/employee_backfill.xml',
     ],
     'assets': {
         'web.assets_backend': [
+            'peopleflow_employee/static/src/scss/peopleflow_design_system.scss',
             'peopleflow_employee/static/src/scss/peopleflow_employee.scss',
+            'peopleflow_employee/static/src/components/executive_dashboard/executive_dashboard.js',
+            'peopleflow_employee/static/src/components/executive_dashboard/executive_dashboard.xml',
         ],
     },
     'installable': True,

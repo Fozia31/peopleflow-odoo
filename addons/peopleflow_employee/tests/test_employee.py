@@ -206,3 +206,10 @@ class TestPeopleFlowEmployee(TransactionCase):
         self.assertIn('employee_code', list_arch)
         self.assertIn('employee_code', search_arch)
         self.assertIn('active_employees', search_arch)
+
+    def test_10_executive_dashboard_rpc(self):
+        """Executive dashboard returns real workforce KPIs."""
+        data = self.env['peopleflow.executive.dashboard'].with_user(self.user_manager).get_executive_data()
+        self.assertTrue(data['is_hr_officer'])
+        self.assertGreaterEqual(data['kpis']['total_employees'], 1)
+        self.assertIn('dept_distribution', data)
