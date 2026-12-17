@@ -1,87 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="peopleflow_recruitment.Dashboard">
-        <div class="pf-rec-dashboard o_action">
-            <!-- Deep Navy Header -->
-            <div class="pf-rec-header">
+        <div class="pf-shell o_action">
+            <!-- Topbar -->
+            <div class="pf-topbar">
                 <div>
-                    <h1 class="pf-rec-title">PeopleFlow Recruitment</h1>
-                    <p class="pf-rec-subtitle">Hiring pipeline, interview velocity, conversion rate, and candidate insights</p>
+                    <h1 class="pf-topbar-title">Recruitment &amp; Talent</h1>
+                    <p class="pf-topbar-sub">Hiring pipeline, interview velocity, conversion rate, and candidate insights</p>
                 </div>
-                <div class="pf-rec-controls">
-                    <select class="pf-rec-select" aria-label="Filter by Department" t-att-value="state.departmentId" t-on-change="onDepartmentChange">
+                <div class="pf-topbar-actions">
+                    <select class="pf-select" aria-label="Filter by Department" t-att-value="state.departmentId" t-on-change="onDepartmentChange">
                         <option value="">All Departments</option>
                         <t t-foreach="state.data.departments" t-as="d" t-key="d.id">
                             <option t-att-value="d.id" t-esc="d.name"/>
                         </t>
                     </select>
-                    <select class="pf-rec-select" aria-label="Filter by Job Position" t-att-value="state.jobId" t-on-change="onJobChange">
+                    <select class="pf-select" aria-label="Filter by Job Position" t-att-value="state.jobId" t-on-change="onJobChange">
                         <option value="">All Job Positions</option>
                         <t t-foreach="state.data.jobs" t-as="j" t-key="j.id">
                             <option t-att-value="j.id" t-esc="j.name"/>
                         </t>
                     </select>
-                    <button type="button" class="pf-rec-btn-emerald" t-on-click="() => this.openPipeline('Applications Pipeline', state.data.domains.all)">
+                    <button type="button" class="pf-btn pf-btn-primary" t-on-click="() => this.openPipeline('Applications Pipeline', state.data.domains.all)">
                         <i class="fa fa-columns"/> Open Pipeline
                     </button>
-                    <button type="button" class="pf-rec-btn-ghost" t-on-click="() => this.loadData()">
+                    <button type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.loadData()">
                         <i class="fa fa-refresh"/> Refresh
                     </button>
                 </div>
             </div>
 
             <!-- KPI Grid -->
-            <div class="pf-rec-kpi-grid">
-                <div class="pf-rec-kpi" t-on-click="() => this.openPipeline('All Applications', state.data.domains.all)">
-                    <div class="pf-kpi-lbl">Total Applications</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.total_applications"/>
+            <div class="pf-kpi-grid">
+                <div class="pf-kpi-card" t-on-click="() => this.openPipeline('All Applications', state.data.domains.all)">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Total Applications</span><i class="fa fa-address-card pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.total_applications"/>
                 </div>
-                <div class="pf-rec-kpi is-sky" t-on-click="openJobs">
-                    <div class="pf-kpi-lbl">Open Positions</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.open_jobs"/>
+                <div class="pf-kpi-card is-info" t-on-click="openJobs">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Open Positions</span><i class="fa fa-briefcase pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.open_jobs"/>
                 </div>
-                <div class="pf-rec-kpi is-amber" t-on-click="() => this.openPipeline('Screening', state.data.domains.all)">
-                    <div class="pf-kpi-lbl">Screening</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.screening"/>
+                <div class="pf-kpi-card is-warning" t-on-click="() => this.openPipeline('Screening', state.data.domains.all)">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Screening</span><i class="fa fa-filter pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.screening"/>
                 </div>
-                <div class="pf-rec-kpi is-indigo" t-on-click="openInterviews">
-                    <div class="pf-kpi-lbl">Interviews Scheduled</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.interviews_scheduled"/>
+                <div class="pf-kpi-card is-info" t-on-click="openInterviews">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Interviews Scheduled</span><i class="fa fa-calendar-check-o pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.interviews_scheduled"/>
                 </div>
-                <div class="pf-rec-kpi" t-on-click="() => this.openPipeline('Shortlisted', state.data.domains.all)">
-                    <div class="pf-kpi-lbl">Shortlisted</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.shortlisted"/>
+                <div class="pf-kpi-card" t-on-click="() => this.openPipeline('Shortlisted', state.data.domains.all)">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Shortlisted</span><i class="fa fa-star pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.shortlisted"/>
                 </div>
-                <div class="pf-rec-kpi is-sky" t-on-click="() => this.openPipeline('Selected', state.data.domains.all)">
-                    <div class="pf-kpi-lbl">Selected</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.selected"/>
+                <div class="pf-kpi-card is-success" t-on-click="() => this.openPipeline('Hired', state.data.domains.hired)">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Successful Hires</span><i class="fa fa-user-plus pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.hired"/>
                 </div>
-                <div class="pf-rec-kpi is-emerald" t-on-click="() => this.openPipeline('Hired', state.data.domains.hired)">
-                    <div class="pf-kpi-lbl">Successful Hires</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.hired"/>
+                <div class="pf-kpi-card is-danger" t-on-click="() => this.openPipeline('Applications', state.data.domains.all)">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Rejected</span><i class="fa fa-times-circle pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.rejected"/>
                 </div>
-                <div class="pf-rec-kpi is-rose" t-on-click="() => this.openPipeline('Applications', state.data.domains.all)">
-                    <div class="pf-kpi-lbl">Rejected</div>
-                    <div class="pf-kpi-val" t-esc="state.data.kpis.rejected"/>
-                </div>
-                <div class="pf-rec-kpi is-emerald">
-                    <div class="pf-kpi-lbl">Conversion Rate</div>
-                    <div class="pf-kpi-val"><t t-esc="state.data.kpis.conversion_rate"/>%</div>
-                </div>
-                <div class="pf-rec-kpi">
-                    <div class="pf-kpi-lbl">Avg Time to Hire</div>
-                    <div class="pf-kpi-val"><t t-esc="state.data.kpis.avg_time_to_hire"/>d</div>
+                <div class="pf-kpi-card is-success">
+                    <div class="pf-kpi-top"><span class="pf-kpi-label">Conversion Rate</span><i class="fa fa-line-chart pf-kpi-icon"/></div>
+                    <div class="pf-kpi-value"><t t-esc="state.data.kpis.conversion_rate"/>%</div>
+                    <div class="pf-kpi-foot">Avg <t t-esc="state.data.kpis.avg_time_to_hire"/>d to hire</div>
                 </div>
             </div>
 
             <!-- Analytics & Recent Applications -->
-            <div class="pf-rec-grid">
-                <div class="pf-rec-panel">
+            <div class="pf-grid-2-1">
+                <div class="pf-panel">
                     <div class="pf-panel-head"><h2>Pipeline Distribution</h2></div>
                     <div t-if="!state.data.by_stage.length" class="pf-empty">No applications yet.</div>
                     <div t-else="" class="pf-bar-list">
                         <t t-foreach="state.data.by_stage" t-as="st" t-key="st.name">
-                            <div class="pf-bar-row">
+                            <div>
                                 <div class="pf-bar-meta">
                                     <span class="fw-semibold" t-esc="st.name"/>
                                     <span class="text-muted"><t t-esc="st.count"/> (<t t-esc="st.pct"/>%)</span>
@@ -100,7 +93,7 @@
                             <t t-foreach="state.data.by_job" t-as="jb" t-key="jb.name">
                                 <div class="pf-mini-row">
                                     <span t-esc="jb.name"/>
-                                    <span class="pf-pill is-emerald" t-esc="jb.count"/>
+                                    <span class="pf-badge is-success" t-esc="jb.count"/>
                                 </div>
                             </t>
                         </div>
@@ -113,27 +106,14 @@
                             <t t-foreach="state.data.by_department" t-as="dp" t-key="dp.name">
                                 <div class="pf-mini-row">
                                     <span t-esc="dp.name"/>
-                                    <span class="pf-pill is-sky" t-esc="dp.count"/>
-                                </div>
-                            </t>
-                        </div>
-                    </t>
-
-                    <t t-if="state.data.monthly_trends.length">
-                        <hr class="my-3"/>
-                        <h3 class="pf-subhead">Monthly Trends</h3>
-                        <div class="pf-mini-list">
-                            <t t-foreach="state.data.monthly_trends" t-as="mt" t-key="mt.month">
-                                <div class="pf-mini-row">
-                                    <span t-esc="mt.month"/>
-                                    <span class="pf-pill is-slate" t-esc="mt.count"/>
+                                    <span class="pf-badge is-info" t-esc="dp.count"/>
                                 </div>
                             </t>
                         </div>
                     </t>
                 </div>
 
-                <div class="pf-rec-panel">
+                <div class="pf-panel">
                     <div class="pf-panel-head">
                         <h2>Recent Candidate Applications</h2>
                         <button type="button" class="pf-link-btn" t-on-click="() => this.openPipeline('Applications', state.data.domains.all)">
@@ -163,7 +143,7 @@
                                         <td t-esc="app.job_name"/>
                                         <td t-esc="app.department_name"/>
                                         <td>
-                                            <span t-attf-class="pf-pill {{ app.is_hired ? 'is-emerald' : 'is-sky' }}" t-esc="app.stage_name"/>
+                                            <span t-attf-class="pf-badge {{ app.is_hired ? 'is-success' : 'is-info' }}" t-esc="app.stage_name"/>
                                         </td>
                                         <td><t t-if="app.score"><t t-esc="app.score"/> / 5</t><t t-else="">—</t></td>
                                         <td t-esc="app.date"/>

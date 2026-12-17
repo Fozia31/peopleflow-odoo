@@ -43,6 +43,15 @@
     />
 
     <menuitem
+        id="menu_peopleflow_leave_calendar"
+        name="Leave Calendar"
+        parent="menu_peopleflow_leave_root"
+        action="action_peopleflow_leave_upcoming_report"
+        sequence="35"
+        groups="group_peopleflow_leave_employee"
+    />
+
+    <menuitem
         id="menu_peopleflow_leave_allocations"
         name="Allocations"
         parent="menu_peopleflow_leave_root"
