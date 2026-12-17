@@ -1,291 +1,229 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="peopleflow_homepage" inherit_id="website.homepage" name="PeopleFlow Landing Page">
-        <xpath expr="//t[@t-call='website.layout']" position="inside">
-            <t t-set="no_header" t-value="True"/>
-            <t t-set="no_footer" t-value="True"/>
-            <t t-set="title" t-value="'PeopleFlow — Simplifying People. Empowering Organizations.'"/>
-        </xpath>
-        <xpath expr="//div[@id='wrap']" position="replace">
-            <div id="wrap" class="pf-landing">
+    <template id="landing_page" name="PeopleFlow Landing Page">
+        <t t-set="no_header" t-value="True"/>
+        <t t-set="no_footer" t-value="True"/>
+        <t t-set="title" t-value="'PeopleFlow — Simplifying People. Empowering Organizations.'"/>
+        <t t-call="website.layout">
+            <div id="wrap" class="pf-site">
                 <!-- Navigation -->
                 <header class="pf-nav" id="pf-nav">
-                    <div class="pf-container pf-nav-inner">
+                    <div class="pf-wrap pf-nav-row">
                         <a href="#pf-home" class="pf-brand" aria-label="PeopleFlow Home">
-                            <svg class="pf-logo-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <rect width="32" height="32" rx="8" fill="#14243A"/>
-                                <path d="M9 22V10H15.5C18.2614 10 20.5 12.2386 20.5 15C20.5 17.7614 18.2614 20 15.5 20H12.5V22H9Z" fill="#FFFFFF"/>
-                                <circle cx="22.5" cy="21" r="3" fill="#176B50"/>
+                            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="#101817"/>
+                                <path d="M9.5 22V10H15.5C18.2614 10 20.5 12.2386 20.5 15C20.5 17.7614 18.2614 20 15.5 20H12.75V22H9.5Z" fill="#FFFFFF"/>
+                                <circle cx="22.5" cy="20.5" r="3" fill="#2AB2A7"/>
                             </svg>
-                            <span class="pf-brand-text">PeopleFlow</span>
+                            <span class="pf-brand-name">PeopleFlow</span>
                         </a>
 
-                        <nav class="pf-nav-links" aria-label="Primary Navigation">
-                            <a href="#pf-home">Home</a>
-                            <a href="#pf-features">Features</a>
-                            <a href="#pf-showcase">Preview</a>
-                            <a href="#pf-benefits">Benefits</a>
+                        <nav class="pf-nav-center" aria-label="Primary Navigation">
+                            <a href="#pf-home" class="is-active">Home</a>
+                            <a href="#pf-solutions">Solutions</a>
+                            <a href="#pf-about">About</a>
                         </nav>
 
-                        <div class="pf-nav-cta">
-                            <a href="/web/login" class="pf-btn pf-btn-ghost">Sign In</a>
-                            <a href="/web" class="pf-btn pf-btn-primary">Get Started</a>
+                        <div class="pf-nav-right">
+                            <a href="/web/login" class="pf-link-signin">Sign In</a>
+                            <a href="/web" class="pf-btn pf-btn-turq">Get Started</a>
                         </div>
 
-                        <button type="button" class="pf-mobile-toggle" id="pf-mobile-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                        <button type="button" class="pf-burger" id="pf-burger" aria-label="Toggle Menu" aria-expanded="false">
                             <i class="fa fa-bars"/>
                         </button>
                     </div>
-                    <div class="pf-mobile-menu" id="pf-mobile-menu">
+                    <div class="pf-drawer" id="pf-drawer">
                         <a href="#pf-home">Home</a>
-                        <a href="#pf-features">Features</a>
-                        <a href="#pf-showcase">Preview</a>
-                        <a href="#pf-benefits">Benefits</a>
-                        <div class="pf-mobile-actions">
-                            <a href="/web/login" class="pf-btn pf-btn-ghost w-100">Sign In</a>
-                            <a href="/web" class="pf-btn pf-btn-primary w-100">Get Started</a>
+                        <a href="#pf-solutions">Solutions</a>
+                        <a href="#pf-about">About</a>
+                        <div class="pf-drawer-cta">
+                            <a href="/web/login" class="pf-btn pf-btn-outline">Sign In</a>
+                            <a href="/web" class="pf-btn pf-btn-turq">Get Started</a>
                         </div>
                     </div>
                 </header>
 
                 <!-- Hero -->
                 <section id="pf-home" class="pf-hero">
-                    <div class="pf-container pf-hero-grid">
-                        <div>
-                            <span class="pf-eyebrow">PeopleFlow HRMS</span>
-                            <h1 class="pf-hero-title">Your People. Your Workplace. One Platform.</h1>
-                            <p class="pf-hero-desc">
-                                Manage employees, attendance, leave, and recruitment in one simple workspace.
+                    <div class="pf-wrap pf-hero-inner">
+                        <div class="pf-hero-text pf-reveal">
+                            <div class="pf-eyebrow">PEOPLE MANAGEMENT, SIMPLIFIED</div>
+                            <h1 class="pf-h1">
+                                Better <span class="pf-accent">People Management</span> Starts Here.
+                            </h1>
+                            <p class="pf-lead">
+                                Employees, attendance, leave, and recruitment. All in one simple workspace.
                             </p>
-                            <div class="pf-hero-actions">
-                                <a href="/web" class="pf-btn pf-btn-primary pf-btn-lg">Get Started</a>
-                                <a href="#pf-features" class="pf-btn pf-btn-outline pf-btn-lg">Explore Features</a>
-                            </div>
-                        </div>
-
-                        <div class="pf-window">
-                            <div class="pf-window-bar">
-                                <span class="pf-win-dot"/>
-                                <span class="pf-win-dot"/>
-                                <span class="pf-win-dot"/>
-                                <span class="pf-win-title">PeopleFlow Workspace</span>
-                            </div>
-                            <div class="pf-window-body">
-                                <div class="pf-mock-header">
-                                    <div class="pf-mock-h">Executive Overview</div>
-                                    <span class="pf-mock-pill">Active</span>
-                                </div>
-                                <div class="pf-mock-kpis">
-                                    <div class="pf-mock-kpi">
-                                        <span class="pf-mk-lbl">Employees</span>
-                                        <span class="pf-mk-val">Directory</span>
-                                    </div>
-                                    <div class="pf-mock-kpi">
-                                        <span class="pf-mk-lbl">Attendance</span>
-                                        <span class="pf-mk-val is-emerald">Check-In</span>
-                                    </div>
-                                    <div class="pf-mock-kpi">
-                                        <span class="pf-mk-lbl">Leave</span>
-                                        <span class="pf-mk-val">Approvals</span>
-                                    </div>
-                                    <div class="pf-mock-kpi">
-                                        <span class="pf-mk-lbl">Recruitment</span>
-                                        <span class="pf-mk-val">Pipeline</span>
-                                    </div>
-                                </div>
-                                <div class="pf-mock-panel">
-                                    <div class="pf-mp-title">Connected HR Modules</div>
-                                    <div class="pf-mp-bar"><span style="width: 82%;"/></div>
-                                    <div class="pf-mp-bar"><span style="width: 64%;"/></div>
-                                    <div class="pf-mp-bar"><span style="width: 48%;"/></div>
-                                </div>
+                            <div class="pf-hero-cta">
+                                <a href="#pf-showcase" class="pf-btn pf-btn-turq pf-btn-lg">Explore PeopleFlow</a>
+                                <a href="/web/login" class="pf-btn pf-btn-outline pf-btn-lg">Sign In</a>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Features -->
-                <section id="pf-features" class="pf-section pf-section-white">
-                    <div class="pf-container">
-                        <div class="pf-section-head">
-                            <h2 class="pf-section-title">Everything HR Needs.</h2>
+                <!-- Solutions -->
+                <section id="pf-solutions" class="pf-sec pf-sec-white">
+                    <div class="pf-wrap">
+                        <div class="pf-sec-head pf-reveal">
+                            <h2 class="pf-h2">Everything HR Needs.</h2>
+                            <p class="pf-sub">One connected platform for your essential HR operations.</p>
                         </div>
-                        <div class="pf-feature-grid">
-                            <div class="pf-feature-card">
-                                <div class="pf-feature-icon"><i class="fa fa-users"/></div>
-                                <h3>Employees</h3>
-                                <p>Keep employee information organized.</p>
-                                <a href="#pf-showcase" class="pf-card-link" data-pf-tab="directory">Preview <i class="fa fa-arrow-right"/></a>
-                            </div>
-                            <div class="pf-feature-card">
-                                <div class="pf-feature-icon"><i class="fa fa-clock-o"/></div>
-                                <h3>Attendance</h3>
-                                <p>Track attendance with ease.</p>
-                                <a href="#pf-showcase" class="pf-card-link" data-pf-tab="attendance">Preview <i class="fa fa-arrow-right"/></a>
-                            </div>
-                            <div class="pf-feature-card">
-                                <div class="pf-feature-icon"><i class="fa fa-calendar-check-o"/></div>
-                                <h3>Leave</h3>
-                                <p>Manage leave and approvals simply.</p>
-                                <a href="#pf-showcase" class="pf-card-link" data-pf-tab="leave">Preview <i class="fa fa-arrow-right"/></a>
-                            </div>
-                            <div class="pf-feature-card">
-                                <div class="pf-feature-icon"><i class="fa fa-briefcase"/></div>
-                                <h3>Recruitment</h3>
-                                <p>Manage vacancies and candidates.</p>
-                                <a href="#pf-showcase" class="pf-card-link" data-pf-tab="recruitment">Preview <i class="fa fa-arrow-right"/></a>
-                            </div>
+                        <div class="pf-sol-grid">
+                            <a href="#pf-showcase" class="pf-sol-item pf-reveal" data-pf-tab="dashboard">
+                                <div class="pf-sol-icon"><i class="fa fa-users"/></div>
+                                <div class="pf-sol-label">EMPLOYEES</div>
+                                <p>Organize employee records.</p>
+                            </a>
+                            <a href="#pf-showcase" class="pf-sol-item pf-reveal" data-pf-tab="attendance">
+                                <div class="pf-sol-icon"><i class="fa fa-clock-o"/></div>
+                                <div class="pf-sol-label">ATTENDANCE</div>
+                                <p>Track time and attendance.</p>
+                            </a>
+                            <a href="#pf-showcase" class="pf-sol-item pf-reveal" data-pf-tab="leave">
+                                <div class="pf-sol-icon"><i class="fa fa-calendar-check-o"/></div>
+                                <div class="pf-sol-label">LEAVE</div>
+                                <p>Simplify leave requests.</p>
+                            </a>
+                            <a href="#pf-showcase" class="pf-sol-item pf-reveal" data-pf-tab="recruitment">
+                                <div class="pf-sol-icon"><i class="fa fa-briefcase"/></div>
+                                <div class="pf-sol-label">RECRUITMENT</div>
+                                <p>Manage candidates and hiring.</p>
+                            </a>
                         </div>
                     </div>
                 </section>
 
                 <!-- Product Showcase -->
-                <section id="pf-showcase" class="pf-section">
-                    <div class="pf-container">
-                        <div class="pf-section-head">
-                            <h2 class="pf-section-title">One Workspace. Complete HR Visibility.</h2>
+                <section id="pf-showcase" class="pf-sec">
+                    <div class="pf-wrap">
+                        <div class="pf-sec-head pf-reveal">
+                            <h2 class="pf-h2">One Workspace. Complete Visibility.</h2>
                         </div>
 
-                        <div class="pf-tabs" role="tablist" aria-label="Product Views">
-                            <button type="button" class="pf-tab is-active" data-tab="dashboard" role="tab" aria-selected="true">Dashboard</button>
-                            <button type="button" class="pf-tab" data-tab="directory" role="tab" aria-selected="false">Employees</button>
-                            <button type="button" class="pf-tab" data-tab="attendance" role="tab" aria-selected="false">Attendance</button>
-                            <button type="button" class="pf-tab" data-tab="leave" role="tab" aria-selected="false">Leave</button>
-                            <button type="button" class="pf-tab" data-tab="recruitment" role="tab" aria-selected="false">Recruitment</button>
+                        <div class="pf-tab-bar" role="tablist" aria-label="PeopleFlow Modules">
+                            <button type="button" class="pf-tab-btn is-active" data-tab="dashboard" role="tab" aria-selected="true">HR Dashboard</button>
+                            <button type="button" class="pf-tab-btn" data-tab="directory" role="tab" aria-selected="false">Employee Directory</button>
+                            <button type="button" class="pf-tab-btn" data-tab="attendance" role="tab" aria-selected="false">Attendance Management</button>
+                            <button type="button" class="pf-tab-btn" data-tab="leave" role="tab" aria-selected="false">Leave Management</button>
+                            <button type="button" class="pf-tab-btn" data-tab="recruitment" role="tab" aria-selected="false">Recruitment Pipeline</button>
                         </div>
 
-                        <div class="pf-showcase-frame">
-                            <div class="pf-tab-pane is-active" data-pane="dashboard">
-                                <div class="pf-pane-head">
-                                    <h3>Executive Dashboard</h3>
-                                    <p>Live headcount, daily presence, leave status, and active hiring in one view.</p>
+                        <div class="pf-stage pf-reveal">
+                            <div class="pf-pane is-active" data-pane="dashboard">
+                                <div class="pf-pane-bar">
+                                    <span class="pf-pane-name">Executive HR Dashboard</span>
+                                    <span class="pf-pane-tag">Unified Overview</span>
                                 </div>
-                                <div class="pf-pane-grid">
-                                    <div class="pf-pane-box"><span>Workforce</span><strong>Active &amp; Total Employees</strong></div>
-                                    <div class="pf-pane-box"><span>Daily Ops</span><strong>Present &amp; On Leave Today</strong></div>
-                                    <div class="pf-pane-box"><span>Hiring</span><strong>Open Roles &amp; Applications</strong></div>
-                                </div>
-                            </div>
-                            <div class="pf-tab-pane" data-pane="directory">
-                                <div class="pf-pane-head">
-                                    <h3>Employee Directory</h3>
-                                    <p>Auto-sequenced codes, department structure, and clean employee profiles.</p>
-                                </div>
-                                <div class="pf-pane-grid">
-                                    <div class="pf-pane-box"><span>Codes</span><strong>PF-0001 · Auto-Assigned</strong></div>
-                                    <div class="pf-pane-box"><span>Structure</span><strong>Departments &amp; Job Positions</strong></div>
-                                    <div class="pf-pane-box"><span>Security</span><strong>Role-Based Access</strong></div>
+                                <div class="pf-pane-cols">
+                                    <div class="pf-pane-card"><span>Workforce</span><strong>Active &amp; Total Headcount</strong></div>
+                                    <div class="pf-pane-card"><span>Presence</span><strong>Present &amp; On Leave Today</strong></div>
+                                    <div class="pf-pane-card"><span>Hiring</span><strong>Open Roles &amp; Applications</strong></div>
                                 </div>
                             </div>
-                            <div class="pf-tab-pane" data-pane="attendance">
-                                <div class="pf-pane-head">
-                                    <h3>Attendance Tracking</h3>
-                                    <p>Quick check-in/out, schedule rules, and late or early indicators.</p>
+                            <div class="pf-pane" data-pane="directory">
+                                <div class="pf-pane-bar">
+                                    <span class="pf-pane-name">Employee Directory</span>
+                                    <span class="pf-pane-tag">PF-XXXX Sequences</span>
                                 </div>
-                                <div class="pf-pane-grid">
-                                    <div class="pf-pane-box"><span>Check-In / Out</span><strong>One-Click Shift Tracking</strong></div>
-                                    <div class="pf-pane-box"><span>Schedules</span><strong>Grace Period Compliance</strong></div>
-                                    <div class="pf-pane-box"><span>Reports</span><strong>Daily, Weekly &amp; Monthly</strong></div>
-                                </div>
-                            </div>
-                            <div class="pf-tab-pane" data-pane="leave">
-                                <div class="pf-pane-head">
-                                    <h3>Leave &amp; Approvals</h3>
-                                    <p>Simple requests, Manager → HR approvals, balances, and team calendar.</p>
-                                </div>
-                                <div class="pf-pane-grid">
-                                    <div class="pf-pane-box"><span>Leave Types</span><strong>Annual, Sick, Unpaid &amp; More</strong></div>
-                                    <div class="pf-pane-box"><span>Approvals</span><strong>Manager → HR Workflow</strong></div>
-                                    <div class="pf-pane-box"><span>Balances</span><strong>Allocated &amp; Remaining Days</strong></div>
+                                <div class="pf-pane-cols">
+                                    <div class="pf-pane-card"><span>Profiles</span><strong>Structured Contact &amp; Work Info</strong></div>
+                                    <div class="pf-pane-card"><span>Organization</span><strong>Departments &amp; Job Positions</strong></div>
+                                    <div class="pf-pane-card"><span>Security</span><strong>Role-Based Access Control</strong></div>
                                 </div>
                             </div>
-                            <div class="pf-tab-pane" data-pane="recruitment">
-                                <div class="pf-pane-head">
-                                    <h3>Recruitment Pipeline</h3>
-                                    <p>9-stage Kanban board, interviews, scorecards, and employee hiring.</p>
+                            <div class="pf-pane" data-pane="attendance">
+                                <div class="pf-pane-bar">
+                                    <span class="pf-pane-name">Attendance Management</span>
+                                    <span class="pf-pane-tag">Schedule Compliance</span>
                                 </div>
-                                <div class="pf-pane-grid">
-                                    <div class="pf-pane-box"><span>Pipeline</span><strong>New Application → Hired</strong></div>
-                                    <div class="pf-pane-box"><span>Interviews</span><strong>Calendar &amp; Scorecards</strong></div>
-                                    <div class="pf-pane-box"><span>Onboarding</span><strong>Create Employee on Hire</strong></div>
+                                <div class="pf-pane-cols">
+                                    <div class="pf-pane-card"><span>Check-In / Out</span><strong>Self-Service Shift Tracking</strong></div>
+                                    <div class="pf-pane-card"><span>Rules</span><strong>Grace Period &amp; Early Tolerance</strong></div>
+                                    <div class="pf-pane-card"><span>Summaries</span><strong>Daily, Weekly &amp; Monthly</strong></div>
+                                </div>
+                            </div>
+                            <div class="pf-pane" data-pane="leave">
+                                <div class="pf-pane-bar">
+                                    <span class="pf-pane-name">Leave Management</span>
+                                    <span class="pf-pane-tag">Manager → HR</span>
+                                </div>
+                                <div class="pf-pane-cols">
+                                    <div class="pf-pane-card"><span>Requests</span><strong>7 Configurable Leave Types</strong></div>
+                                    <div class="pf-pane-card"><span>Balances</span><strong>Allocations &amp; Remaining Days</strong></div>
+                                    <div class="pf-pane-card"><span>Schedule</span><strong>Team Leave Calendar</strong></div>
+                                </div>
+                            </div>
+                            <div class="pf-pane" data-pane="recruitment">
+                                <div class="pf-pane-bar">
+                                    <span class="pf-pane-name">Recruitment Pipeline</span>
+                                    <span class="pf-pane-tag">9-Stage Kanban</span>
+                                </div>
+                                <div class="pf-pane-cols">
+                                    <div class="pf-pane-card"><span>Pipeline</span><strong>New Application → Hired</strong></div>
+                                    <div class="pf-pane-card"><span>Interviews</span><strong>Calendar &amp; 1–5 Scorecards</strong></div>
+                                    <div class="pf-pane-card"><span>Onboarding</span><strong>Create Employee on Hire</strong></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Benefits -->
-                <section id="pf-benefits" class="pf-section pf-section-white">
-                    <div class="pf-container">
-                        <div class="pf-section-head">
-                            <h2 class="pf-section-title">HR Management, Made Simpler.</h2>
+                <!-- Benefits (Editorial Layout) -->
+                <section id="pf-about" class="pf-sec pf-sec-white">
+                    <div class="pf-wrap">
+                        <div class="pf-sec-head pf-reveal">
+                            <h2 class="pf-h2">Less Administration. More Focus.</h2>
                         </div>
-                        <div class="pf-benefit-grid">
-                            <div class="pf-benefit-item">
-                                <div class="pf-benefit-icon"><i class="fa fa-database"/></div>
-                                <h3>Organized Information</h3>
+                        <div class="pf-editorial-grid">
+                            <div class="pf-ed-col pf-reveal">
+                                <span class="pf-ed-num">01</span>
+                                <h3>Stay Organized</h3>
+                                <p>Keep HR information connected.</p>
                             </div>
-                            <div class="pf-benefit-item">
-                                <div class="pf-benefit-icon"><i class="fa fa-bolt"/></div>
-                                <h3>Faster Workflows</h3>
+                            <div class="pf-ed-col pf-reveal">
+                                <span class="pf-ed-num">02</span>
+                                <h3>Work Efficiently</h3>
+                                <p>Simplify everyday HR tasks.</p>
                             </div>
-                            <div class="pf-benefit-item">
-                                <div class="pf-benefit-icon"><i class="fa fa-shield"/></div>
-                                <h3>Controlled Access</h3>
-                            </div>
-                            <div class="pf-benefit-item">
-                                <div class="pf-benefit-icon"><i class="fa fa-bar-chart"/></div>
-                                <h3>Clear Insights</h3>
+                            <div class="pf-ed-col pf-reveal">
+                                <span class="pf-ed-num">03</span>
+                                <h3>Stay Informed</h3>
+                                <p>See important workforce activity.</p>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- Final CTA -->
-                <section class="pf-cta-band">
-                    <div class="pf-container">
-                        <h2>Make HR Work Simpler.</h2>
+                <section class="pf-closing">
+                    <div class="pf-wrap pf-closing-inner pf-reveal">
+                        <h2>Make Every People Decision Simpler.</h2>
                         <p>Bring your essential HR operations together with PeopleFlow.</p>
-                        <div class="pf-cta-actions">
-                            <a href="/web" class="pf-btn pf-btn-primary pf-btn-lg">Get Started</a>
-                        </div>
+                        <a href="/web" class="pf-btn pf-btn-turq pf-btn-lg">Get Started</a>
                     </div>
                 </section>
 
                 <!-- Footer -->
-                <footer id="pf-footer" class="pf-footer">
-                    <div class="pf-container pf-footer-grid">
-                        <div>
-                            <div class="pf-brand">
-                                <span class="pf-brand-text text-white">PeopleFlow</span>
-                            </div>
-                            <p class="pf-footer-tagline">Simplifying People. Empowering Organizations.</p>
+                <footer class="pf-foot">
+                    <div class="pf-wrap pf-foot-row">
+                        <div class="pf-foot-brand">
+                            <span class="pf-brand-name text-white">PeopleFlow</span>
+                            <span class="pf-foot-tag">Simplifying People. Empowering Organizations.</span>
                         </div>
-                        <div>
-                            <h4>Navigation</h4>
-                            <ul>
-                                <li><a href="#pf-home">Home</a></li>
-                                <li><a href="#pf-features">Features</a></li>
-                                <li><a href="#pf-showcase">Preview</a></li>
-                                <li><a href="/jobs">Careers</a></li>
-                                <li><a href="/web/login">Sign In</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4>Modules</h4>
-                            <ul>
-                                <li><a href="#pf-showcase">Employees</a></li>
-                                <li><a href="#pf-showcase">Attendance</a></li>
-                                <li><a href="#pf-showcase">Leave</a></li>
-                                <li><a href="#pf-showcase">Recruitment</a></li>
-                            </ul>
-                        </div>
+                        <nav class="pf-foot-links" aria-label="Footer Navigation">
+                            <a href="#pf-home">Home</a>
+                            <a href="#pf-solutions">Solutions</a>
+                            <a href="#pf-about">About</a>
+                            <a href="/web/login">Sign In</a>
+                        </nav>
                     </div>
-                    <div class="pf-container pf-footer-bottom">
+                    <div class="pf-wrap pf-foot-copy">
                         <span>&#169; 2026 PeopleFlow. All rights reserved.</span>
                     </div>
                 </footer>
             </div>
-        </xpath>
+        </t>
     </template>
 </odoo>
