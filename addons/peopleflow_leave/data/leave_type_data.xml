@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="leave_type_annual" model="hr.leave.type">
+            <field name="name">Annual Leave</field>
+            <field name="peopleflow_code">PF-ANNUAL</field>
+            <field name="requires_allocation" eval="True"/>
+            <field name="employee_requests">no</field>
+            <field name="leave_validation_type">both</field>
+            <field name="allocation_validation_type">hr</field>
+            <field name="request_unit">day</field>
+            <field name="allow_carry_over" eval="True"/>
+            <field name="max_carry_over_days">5.0</field>
+            <field name="color">10</field>
+        </record>
+
+        <record id="leave_type_sick" model="hr.leave.type">
+            <field name="name">Sick Leave</field>
+            <field name="peopleflow_code">PF-SICK</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">manager</field>
+            <field name="request_unit">half_day</field>
+            <field name="support_document" eval="True"/>
+            <field name="color">1</field>
+        </record>
+
+        <record id="leave_type_maternity" model="hr.leave.type">
+            <field name="name">Maternity Leave</field>
+            <field name="peopleflow_code">PF-MAT</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="support_document" eval="True"/>
+            <field name="color">5</field>
+        </record>
+
+        <record id="leave_type_paternity" model="hr.leave.type">
+            <field name="name">Paternity Leave</field>
+            <field name="peopleflow_code">PF-PAT</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="leave_type_unpaid" model="hr.leave.type">
+            <field name="name">Unpaid Leave</field>
+            <field name="peopleflow_code">PF-UNPAID</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">half_day</field>
+            <field name="color">3</field>
+        </record>
+
+        <record id="leave_type_emergency" model="hr.leave.type">
+            <field name="name">Emergency Leave</field>
+            <field name="peopleflow_code">PF-EMERG</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">manager</field>
+            <field name="request_unit">hour</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="leave_type_special" model="hr.leave.type">
+            <field name="name">Special Leave</field>
+            <field name="peopleflow_code">PF-SPEC</field>
+            <field name="requires_allocation" eval="False"/>
+            <field name="leave_validation_type">both</field>
+            <field name="request_unit">day</field>
+            <field name="color">6</field>
+        </record>
+    </data>
+</odoo>

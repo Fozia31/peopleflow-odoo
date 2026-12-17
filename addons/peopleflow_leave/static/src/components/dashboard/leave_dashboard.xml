@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="peopleflow_leave.Dashboard">
+        <div class="pf-leave-dashboard o_action">
+            <!-- Deep Navy Header -->
+            <div class="pf-leave-header">
+                <div>
+                    <h1 class="pf-leave-title">PeopleFlow Leave Management</h1>
+                    <p class="pf-leave-subtitle">Leave balances, team availability, approvals, and utilization insights</p>
+                </div>
+                <div class="pf-leave-controls">
+                    <select t-if="(state.data.is_officer or state.data.is_dept_mgr) and state.data.departments.length"
+                        class="pf-leave-select"
+                        aria-label="Filter by Department"
+                        t-att-value="state.departmentId"
+                        t-on-change="onDepartmentChange">
+                        <option value="">All Departments</option>
+                        <t t-foreach="state.data.departments" t-as="dept" t-key="dept.id">
+                            <option t-att-value="dept.id" t-esc="dept.name"/>
+                        </t>
+                    </select>
+                    <button type="button" class="pf-leave-btn-emerald" t-on-click="openNewLeave">
+                        <i class="fa fa-plus"/> New Leave Request
+                    </button>
+                    <button type="button" class="pf-leave-btn-ghost" t-on-click="() => this.loadData()">
+                        <i class="fa fa-refresh"/> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Grid -->
+            <div class="pf-leave-kpi-grid">
+                <div class="pf-leave-kpi" t-on-click="() => this.openLeaveList('All Leave Requests', state.data.domains.all)">
+                    <div class="pf-kpi-label">Total Requests</div>
+                    <div class="pf-kpi-val" t-esc="state.data.kpis.total"/>
+                </div>
+                <div class="pf-leave-kpi is-amber" t-on-click="() => this.openLeaveList('Pending Approvals', state.data.domains.pending)">
+                    <div class="pf-kpi-label">Pending Approval</div>
+                    <div class="pf-kpi-val" t-esc="state.data.kpis.pending"/>
+                </div>
+                <div class="pf-leave-kpi is-emerald" t-on-click="() => this.openLeaveList('Approved Leaves', state.data.domains.approved)">
+                    <div class="pf-kpi-label">Approved</div>
+                    <div class="pf-kpi-val" t-esc="state.data.kpis.approved"/>
+                </div>
+                <div class="pf-leave-kpi is-rose" t-on-click="() => this.openLeaveList('Refused Leaves', state.data.domains.refused)">
+                    <div class="pf-kpi-label">Refused</div>
+                    <div class="pf-kpi-val" t-esc="state.data.kpis.refused"/>
+                </div>
+                <div class="pf-leave-kpi is-navy" t-on-click="() => this.openLeaveList('On Leave Today', state.data.domains.on_leave_today)">
+                    <div class="pf-kpi-label">On Leave Today</div>
+                    <div class="pf-kpi-val" t-esc="state.data.kpis.on_leave_today"/>
+                </div>
+                <div class="pf-leave-kpi is-sky" t-on-click="() => this.openLeaveList('Upcoming Approved Leave', state.data.domains.upcoming)">
+                    <div class="pf-kpi-label">Upcoming (30d)</div>
+                    <div class="pf-kpi-val" t-esc="state.data.kpis.upcoming"/>
+                </div>
+            </div>
+
+            <!-- My Leave Balances -->
+            <div t-if="state.data.my_balances.length" class="pf-leave-panel mb-3">
+                <div class="pf-panel-head">
+                    <h2>My Leave Balances</h2>
+                </div>
+                <div class="pf-balance-grid">
+                    <t t-foreach="state.data.my_balances" t-as="bal" t-key="bal.name">
+                        <div class="pf-balance-card">
+                            <div class="pf-bal-name" t-esc="bal.name"/>
+                            <div class="pf-bal-rem"><t t-esc="bal.remaining"/> <span class="pf-bal-unit">days left</span></div>
+                            <div class="pf-bal-meta">Allocated: <t t-esc="bal.allocated"/>d · Used: <t t-esc="bal.taken"/>d</div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Charts & Recent Requests -->
+            <div class="pf-leave-grid">
+                <div class="pf-leave-panel">
+                    <div class="pf-panel-head">
+                        <h2>Leave by Type (Approved Days)</h2>
+                    </div>
+                    <div t-if="!state.data.by_type.length" class="pf-empty">No approved leave data yet.</div>
+                    <div t-else="" class="pf-bar-list">
+                        <t t-foreach="state.data.by_type" t-as="item" t-key="item.name">
+                            <div class="pf-bar-row">
+                                <div class="pf-bar-meta">
+                                    <span class="fw-semibold" t-esc="item.name"/>
+                                    <span class="text-muted"><t t-esc="item.days"/>d (<t t-esc="item.pct"/>%)</span>
+                                </div>
+                                <div class="pf-bar-track">
+                                    <div class="pf-bar-fill" t-attf-style="width: {{ item.pct }}%;"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <t t-if="(state.data.is_officer or state.data.is_dept_mgr) and state.data.department_stats.length">
+                        <hr class="my-3"/>
+                        <h3 class="pf-subhead">Department Leave Days</h3>
+                        <div class="pf-dept-list">
+                            <t t-foreach="state.data.department_stats" t-as="d" t-key="d.id">
+                                <div class="pf-dept-row">
+                                    <span t-esc="d.name"/>
+                                    <span class="pf-pill is-emerald"><t t-esc="d.days"/>d (<t t-esc="d.requests"/> req)</span>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="pf-leave-panel">
+                    <div class="pf-panel-head">
+                        <h2>Recent Leave Requests</h2>
+                        <button type="button" class="pf-link-btn" t-on-click="() => this.openLeaveList('Leave Requests', state.data.domains.all)">
+                            View all <i class="fa fa-arrow-right"/>
+                        </button>
+                    </div>
+                    <div t-if="!state.data.recent_leaves.length" class="pf-empty">No leave requests found.</div>
+                    <div t-else="" class="pf-table-wrap">
+                        <table class="pf-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Type</th>
+                                    <th>Dates</th>
+                                    <th>Days</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.data.recent_leaves" t-as="l" t-key="l.id">
+                                    <tr class="pf-row-click" t-on-click="() => this.openLeaveRecord(l.id)">
+                                        <td>
+                                            <span class="fw-semibold" t-esc="l.employee_name"/>
+                                            <span t-if="l.employee_code" class="pf-code-chip ms-1" t-esc="l.employee_code"/>
+                                        </td>
+                                        <td t-esc="l.leave_type"/>
+                                        <td><t t-esc="l.date_from"/> → <t t-esc="l.date_to"/></td>
+                                        <td><t t-esc="l.days"/>d</td>
+                                        <td>
+                                            <span t-if="l.state === 'validate'" class="pf-pill is-emerald">Approved</span>
+                                            <span t-elif="l.state === 'validate1'" class="pf-pill is-sky">HR Approval</span>
+                                            <span t-elif="l.state === 'confirm'" class="pf-pill is-amber">To Approve</span>
+                                            <span t-elif="l.state === 'refuse'" class="pf-pill is-rose">Refused</span>
+                                            <span t-else="" class="pf-pill is-slate">Cancelled</span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

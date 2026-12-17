@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Leave Form View -->
+    <record id="hr_leave_view_form_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.peopleflow</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="PeopleFlow Details">
+                    <group>
+                        <field name="employee_code"/>
+                        <field name="job_id"/>
+                    </group>
+                    <group>
+                        <field name="manager_id"/>
+                        <field name="rejection_reason" invisible="state != 'refuse' and not rejection_reason"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Leave List View -->
+    <record id="hr_leave_view_tree_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.leave.list.inherit.peopleflow</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='employee_id']" position="before">
+                <field name="employee_code" optional="show"/>
+            </xpath>
+            <xpath expr="//list/field[@name='state']" position="after">
+                <field name="manager_id" optional="hide"/>
+                <field name="rejection_reason" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Leave Search View -->
+    <record id="view_hr_holidays_filter_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.leave.search.inherit.peopleflow</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_holidays_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[@name='employee_id']" position="after">
+                <field name="employee_code"/>
+                <field name="manager_id"/>
+            </xpath>
+            <xpath expr="//search/group" position="inside">
+                <filter string="Employee" name="group_pf_leave_emp" context="{'group_by': 'employee_id'}"/>
+                <filter string="Department" name="group_pf_leave_dept" context="{'group_by': 'department_id'}"/>
+                <filter string="Leave Type" name="group_pf_leave_type" context="{'group_by': 'holiday_status_id'}"/>
+                <filter string="Status" name="group_pf_leave_state" context="{'group_by': 'state'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Leave Type Form View -->
+    <record id="edit_holiday_status_form_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.leave.type.form.inherit.peopleflow</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="PeopleFlow Policy">
+                    <group>
+                        <field name="peopleflow_code"/>
+                    </group>
+                    <group>
+                        <field name="allow_carry_over"/>
+                        <field name="max_carry_over_days" invisible="not allow_carry_over"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Attendance Integration: Read-only Approved Leave indicator -->
+    <record id="view_attendance_tree_inherit_peopleflow_leave" model="ir.ui.view">
+        <field name="name">hr.attendance.list.inherit.peopleflow.leave</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='attendance_status']" position="after">
+                <field name="is_on_approved_leave" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

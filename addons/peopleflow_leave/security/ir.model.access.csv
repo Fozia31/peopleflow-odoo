@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_peopleflow_leave_dashboard,peopleflow.leave.dashboard.employee,model_peopleflow_leave_dashboard,group_peopleflow_leave_employee,1,1,1,1
+access_peopleflow_leave_emp,peopleflow.leave.employee,hr_holidays.model_hr_leave,group_peopleflow_leave_employee,1,1,1,0
+access_peopleflow_leave_dept_mgr,peopleflow.leave.dept.manager,hr_holidays.model_hr_leave,group_peopleflow_leave_department_manager,1,1,1,0
+access_peopleflow_leave_officer,peopleflow.leave.officer,hr_holidays.model_hr_leave,group_peopleflow_leave_officer,1,1,1,0
+access_peopleflow_leave_manager,peopleflow.leave.manager,hr_holidays.model_hr_leave,group_peopleflow_leave_manager,1,1,1,1
+access_peopleflow_leave_alloc_emp,peopleflow.leave.alloc.emp,hr_holidays.model_hr_leave_allocation,group_peopleflow_leave_employee,1,0,0,0
+access_peopleflow_leave_alloc_officer,peopleflow.leave.alloc.officer,hr_holidays.model_hr_leave_allocation,group_peopleflow_leave_officer,1,1,1,0
+access_peopleflow_leave_alloc_manager,peopleflow.leave.alloc.manager,hr_holidays.model_hr_leave_allocation,group_peopleflow_leave_manager,1,1,1,1
+access_peopleflow_leave_type_emp,peopleflow.leave.type.emp,hr_holidays.model_hr_leave_type,group_peopleflow_leave_employee,1,0,0,0
+access_peopleflow_leave_type_manager,peopleflow.leave.type.manager,hr_holidays.model_hr_leave_type,group_peopleflow_leave_manager,1,1,1,1

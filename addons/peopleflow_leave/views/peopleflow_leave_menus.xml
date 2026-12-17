@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_peopleflow_leave_allocations" model="ir.actions.act_window">
+        <field name="name">Leave Allocations</field>
+        <field name="res_model">hr.leave.allocation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Leave Section under PeopleFlow Root Menu -->
+    <menuitem
+        id="menu_peopleflow_leave_root"
+        name="Leave"
+        parent="peopleflow_employee.menu_peopleflow_root"
+        sequence="50"
+        groups="group_peopleflow_leave_employee"
+    />
+
+    <menuitem
+        id="menu_peopleflow_leave_dashboard"
+        name="Dashboard"
+        parent="menu_peopleflow_leave_root"
+        action="action_peopleflow_leave_owl_dashboard"
+        sequence="10"
+        groups="group_peopleflow_leave_employee"
+    />
+
+    <menuitem
+        id="menu_peopleflow_leave_my"
+        name="My Leave Requests"
+        parent="menu_peopleflow_leave_root"
+        action="hr_holidays.hr_leave_action_my"
+        sequence="20"
+        groups="group_peopleflow_leave_employee"
+    />
+
+    <menuitem
+        id="menu_peopleflow_leave_all"
+        name="Team &amp; All Requests"
+        parent="menu_peopleflow_leave_root"
+        action="hr_holidays.hr_leave_action_action_approve_department"
+        sequence="30"
+        groups="group_peopleflow_leave_department_manager"
+    />
+
+    <menuitem
+        id="menu_peopleflow_leave_allocations"
+        name="Allocations"
+        parent="menu_peopleflow_leave_root"
+        action="action_peopleflow_leave_allocations"
+        sequence="40"
+        groups="group_peopleflow_leave_officer"
+    />
+
+    <!-- Reports Submenu -->
+    <menuitem
+        id="menu_peopleflow_leave_reports"
+        name="Reports"
+        parent="menu_peopleflow_leave_root"
+        sequence="50"
+        groups="group_peopleflow_leave_department_manager"
+    />
+
+    <menuitem id="menu_pf_leave_rep_balance" name="Employee Balances" parent="menu_peopleflow_leave_reports" action="action_peopleflow_leave_balance_report" sequence="10"/>
+    <menuitem id="menu_pf_leave_rep_util" name="Leave Utilization" parent="menu_peopleflow_leave_reports" action="action_peopleflow_leave_utilization_report" sequence="20"/>
+    <menuitem id="menu_pf_leave_rep_dept" name="Department Summary" parent="menu_peopleflow_leave_reports" action="action_peopleflow_leave_department_report" sequence="30"/>
+    <menuitem id="menu_pf_leave_rep_month" name="Monthly Report" parent="menu_peopleflow_leave_reports" action="action_peopleflow_leave_monthly_report" sequence="40"/>
+    <menuitem id="menu_pf_leave_rep_annual" name="Annual Summary" parent="menu_peopleflow_leave_reports" action="action_peopleflow_leave_annual_report" sequence="50"/>
+    <menuitem id="menu_pf_leave_rep_pending" name="Pending Approvals" parent="menu_peopleflow_leave_reports" action="action_peopleflow_leave_pending_report" sequence="60"/>
+    <menuitem id="menu_pf_leave_rep_upcoming" name="Upcoming Leave" parent="menu_peopleflow_leave_reports" action="action_peopleflow_leave_upcoming_report" sequence="70"/>
+
+    <!-- Configuration Submenu (Leave Manager only) -->
+    <menuitem
+        id="menu_peopleflow_leave_config"
+        name="Configuration"
+        parent="menu_peopleflow_leave_root"
+        sequence="90"
+        groups="group_peopleflow_leave_manager"
+    />
+
+    <menuitem
+        id="menu_peopleflow_leave_types"
+        name="Leave Types"
+        parent="menu_peopleflow_leave_config"
+        action="hr_holidays.open_view_holiday_status"
+        sequence="10"
+        groups="group_peopleflow_leave_manager"
+    />
+</odoo>
