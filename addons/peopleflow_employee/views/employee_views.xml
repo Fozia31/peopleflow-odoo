@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_peopleflow" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.peopleflow</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]/h1" position="after">
+                <h5 class="d-flex align-items-baseline mb-1">
+                    <i class="fa fa-id-badge fa-fw me-1 text-primary" title="Employee Code"/>
+                    <field name="employee_code" placeholder="Auto-generated (e.g. PF-0001)" class="w-100 w-sm-75"/>
+                </h5>
+            </xpath>
+        </field>
+    </record>
+</odoo>
