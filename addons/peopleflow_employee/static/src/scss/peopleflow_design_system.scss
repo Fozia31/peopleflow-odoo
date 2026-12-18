@@ -923,4 +923,182 @@
             box-shadow: 0 1px 2px rgba(16, 24, 23, 0.03) !important;
         }
     }
+
+    // ========================================================================
+    // Comprehensive PeopleFlow Create & Edit Form Design System
+    // ========================================================================
+    .o_form_view {
+        .o_form_sheet_bg {
+            background-color: #f7faf9 !important;
+            padding: 1.5rem 1.75rem !important;
+
+            @media (max-width: 768px) {
+                padding: 0.85rem !important;
+            }
+        }
+
+        .o_form_sheet {
+            max-width: 1160px;
+            background-color: #ffffff !important;
+            border: 1px solid #e5ecea !important;
+            border-radius: 12px !important;
+            padding: 1.75rem 2.25rem !important;
+            box-shadow: 0 1px 4px rgba(16, 24, 23, 0.04) !important;
+
+            @media (max-width: 768px) {
+                padding: 1.15rem !important;
+            }
+        }
+
+        // Page titles & section headings
+        .oe_title h1,
+        .oe_title h2 {
+            color: #172321;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .o_horizontal_separator {
+            color: #172321 !important;
+            font-size: 0.9rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.01em;
+            border-bottom: 1px solid #e5ecea !important;
+            padding-bottom: 0.45rem !important;
+            margin-top: 1.25rem !important;
+            margin-bottom: 0.85rem !important;
+        }
+
+        // Form Labels & Inputs
+        .o_form_label {
+            color: #536562 !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            padding-top: 0.45rem;
+        }
+
+        .o_field_widget input.o_input,
+        .o_field_widget select.o_input,
+        .o_field_widget textarea.o_input,
+        .o_field_widget .o_input_dropdown input,
+        input.o_input,
+        select.o_input,
+        textarea.o_input {
+            background-color: #ffffff;
+            border: 1px solid #dce5e3 !important;
+            border-radius: 7px !important;
+            padding: 0.42rem 0.7rem !important;
+            color: #172321 !important;
+            font-size: 0.875rem !important;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+            &:focus {
+                border-color: #2ab2a7 !important;
+                box-shadow: 0 0 0 3px rgba(42, 178, 167, 0.14) !important;
+                outline: none !important;
+            }
+        }
+
+        .o_field_widget input.o_input,
+        .o_field_widget select.o_input,
+        .o_field_widget .o_input_dropdown input {
+            min-height: 36px;
+        }
+
+        // Required field indicator
+        .o_required_modifier .o_input,
+        .o_required_modifier input.o_input,
+        .o_required_modifier select.o_input {
+            border-left: 3px solid #2ab2a7 !important;
+        }
+
+        // Readonly / Calculated fields visually distinguishable from editable fields
+        .o_field_widget.o_readonly_modifier:not(.o_field_image):not(.o_field_boolean) {
+            background-color: #f7faf9;
+            border: 1px solid #eef3f2;
+            border-radius: 6px;
+            padding: 0.35rem 0.65rem;
+            color: #172321;
+            font-weight: 500;
+            min-height: 34px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        // Smart buttons
+        .oe_button_box .oe_stat_button {
+            border: 1px solid #e5ecea !important;
+            background-color: #ffffff !important;
+            color: #172321 !important;
+
+            &:hover {
+                background-color: #e9f7f5 !important;
+                border-color: #2ab2a7 !important;
+            }
+
+            .o_button_icon,
+            .o_stat_value {
+                color: #218f87 !important;
+            }
+        }
+
+        // Notebook Tabs
+        .o_notebook {
+            margin-top: 1.25rem;
+
+            .nav-tabs {
+                border-bottom: 1px solid #e5ecea !important;
+                gap: 0.35rem;
+
+                .nav-link {
+                    color: #71817f;
+                    font-weight: 500;
+                    font-size: 0.85rem;
+                    border: none !important;
+                    border-bottom: 2px solid transparent !important;
+                    padding: 0.6rem 0.95rem;
+                    border-radius: 6px 6px 0 0;
+
+                    &:hover {
+                        color: #218f87;
+                        background-color: #f7faf9;
+                    }
+
+                    &.active {
+                        color: #218f87 !important;
+                        border-bottom: 2px solid #2ab2a7 !important;
+                        background-color: #e9f7f5 !important;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+
+        // Statusbar
+        .o_form_statusbar {
+            .btn-secondary {
+                border-radius: 6px !important;
+            }
+
+            .o_statusbar_status .o_arrow_button {
+                border-radius: 6px !important;
+                margin-left: 0.25rem;
+                border: 1px solid #e5ecea !important;
+
+                &::before,
+                &::after {
+                    display: none !important;
+                }
+            }
+        }
+
+        // Chatter integration
+        .o-mail-Chatter {
+            background-color: #ffffff;
+            border: 1px solid #e5ecea;
+            border-radius: 12px;
+            margin-top: 1rem;
+            padding: 0.75rem;
+        }
+    }
 }

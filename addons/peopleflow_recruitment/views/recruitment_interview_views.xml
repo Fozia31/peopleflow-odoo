@@ -55,23 +55,26 @@
                     <field name="state" widget="statusbar" statusbar_visible="scheduled,completed"/>
                 </header>
                 <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Technical Round 1"/></h1>
+                    </div>
                     <group>
-                        <group>
-                            <field name="name"/>
+                        <group string="Interview Details">
                             <field name="applicant_id"/>
                             <field name="job_id"/>
                             <field name="interview_type"/>
+                            <field name="interviewer_ids" widget="many2many_tags"/>
                         </group>
-                        <group>
+                        <group string="Schedule &amp; Outcome">
                             <field name="interview_date"/>
                             <field name="duration_hours" widget="float_time"/>
                             <field name="location_or_link"/>
-                            <field name="interviewer_ids" widget="many2many_tags"/>
                             <field name="result"/>
                         </group>
                     </group>
                     <group string="Interview Feedback">
-                        <field name="feedback" nolabel="1"/>
+                        <field name="feedback" nolabel="1" placeholder="Record interview notes and observations..."/>
                     </group>
                 </sheet>
                 <chatter/>

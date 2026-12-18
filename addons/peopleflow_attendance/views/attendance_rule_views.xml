@@ -20,13 +20,16 @@
         <field name="arch" type="xml">
             <form string="Attendance Rule">
                 <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Standard Office Schedule Rule"/></h1>
+                    </div>
                     <group>
-                        <group>
-                            <field name="name"/>
+                        <group string="Rule Configuration">
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="active"/>
                         </group>
-                        <group>
+                        <group string="Grace &amp; Tolerance">
                             <field name="grace_period_minutes"/>
                             <field name="early_departure_tolerance_minutes"/>
                         </group>

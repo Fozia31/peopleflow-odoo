@@ -42,12 +42,12 @@
             <form string="Candidate Evaluation">
                 <sheet>
                     <group>
-                        <group>
+                        <group string="Candidate &amp; Evaluator">
                             <field name="applicant_id"/>
                             <field name="interview_id"/>
                             <field name="evaluator_id"/>
                         </group>
-                        <group>
+                        <group string="Overall Assessment">
                             <field name="overall_score" readonly="1"/>
                             <field name="recommendation"/>
                         </group>

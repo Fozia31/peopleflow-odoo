@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
-                <group string="Leave Details">
+                <group string="Approval &amp; Employee Information">
                     <group>
                         <field name="employee_code"/>
                         <field name="job_id"/>

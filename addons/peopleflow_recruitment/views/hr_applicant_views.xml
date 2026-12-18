@@ -45,8 +45,15 @@
                                 <field name="interview_type"/>
                                 <field name="interview_date"/>
                                 <field name="interviewer_ids" widget="many2many_tags"/>
-                                <field name="state" widget="badge"/>
-                                <field name="result" widget="badge"/>
+                                <field name="state" widget="badge"
+                                       decoration-info="state == 'scheduled'"
+                                       decoration-success="state == 'completed'"
+                                       decoration-muted="state == 'cancelled'"/>
+                                <field name="result" widget="badge"
+                                       decoration-success="result == 'pass'"
+                                       decoration-warning="result == 'hold'"
+                                       decoration-danger="result == 'fail'"
+                                       decoration-muted="result == 'pending'"/>
                             </list>
                         </field>
                     </page>
@@ -56,7 +63,10 @@
                                 <field name="evaluator_id"/>
                                 <field name="interview_id"/>
                                 <field name="overall_score"/>
-                                <field name="recommendation" widget="badge"/>
+                                <field name="recommendation" widget="badge"
+                                       decoration-success="recommendation in ('strong_yes', 'yes')"
+                                       decoration-warning="recommendation == 'neutral'"
+                                       decoration-danger="recommendation == 'no'"/>
                             </list>
                         </field>
                     </page>
