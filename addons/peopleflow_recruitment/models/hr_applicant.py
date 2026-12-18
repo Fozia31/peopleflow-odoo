@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 
 class HrApplicant(models.Model):
@@ -68,19 +68,19 @@ class HrApplicant(models.Model):
             if not app.email_from or not app.job_id:
                 continue
             email_clean = app.email_from.strip().lower()
-            existing = self.sudo().search([
+            duplicate_exists = self.sudo().search_count([
                 ('id', '!=', app.id),
                 ('job_id', '=', app.job_id.id),
                 ('active', '=', True),
                 ('refuse_reason_id', '=', False),
+                ('email_from', '=ilike', email_clean),
             ])
-            for other in existing:
-                if other.email_from and other.email_from.strip().lower() == email_clean:
-                    raise ValidationError(_(
-                        'An active application with email "%(email)s" already exists for "%(job)s".',
-                        email=app.email_from,
-                        job=app.job_id.name,
-                    ))
+            if duplicate_exists:
+                raise ValidationError(_(
+                    'An active application with email "%(email)s" already exists for "%(job)s".',
+                    email=app.email_from,
+                    job=app.job_id.name,
+                ))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -110,6 +110,8 @@ class HrApplicant(models.Model):
     def action_peopleflow_hire_employee(self):
         """Create an hr.employee record only after hiring confirmation and prevent duplicates."""
         self.ensure_one()
+        if not self.env.su and not self.env.is_admin() and not self.env.user.has_group('peopleflow_employee.group_peopleflow_hr_officer'):
+            raise AccessError(_('Only HR Officers or HR Managers can create employee records from recruitment.'))
         if not self.stage_id or not self.stage_id.hired_stage:
             raise UserError(_(
                 'Candidate must be in a Hired stage before creating an employee record.'

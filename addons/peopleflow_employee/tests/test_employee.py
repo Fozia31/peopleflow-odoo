@@ -275,3 +275,10 @@ class TestPeopleFlowEmployee(TransactionCase):
         emp_dept_data = self.env['hr.department'].with_user(self.user_employee).get_departments_directory_data()
         self.assertFalse(emp_dept_data['permissions']['can_create'])
         self.assertFalse(emp_dept_data['permissions']['can_write'])
+
+    def test_13_executive_dashboard_role_isolation(self):
+        """Regular employee does not receive privileged recruitment or org-wide leave details."""
+        data = self.env['peopleflow.executive.dashboard'].with_user(self.user_employee).get_executive_data()
+        self.assertFalse(data['is_hr_officer'])
+        self.assertEqual(data['kpis']['active_applications'], 0)
+        self.assertEqual(data['upcoming_interviews'], [])

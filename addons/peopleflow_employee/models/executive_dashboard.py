@@ -26,12 +26,16 @@ class ExecutiveDashboard(models.TransientModel):
         active_count = len(active_emps)
         active_pct = int(round((active_count / (total_emps or 1)) * 100))
 
-        # Department workforce distribution (up to 8 departments for 2-column grid)
+        # Department workforce distribution (up to 8 departments for 2-column grid via _read_group)
         dept_dist = []
         if is_hr_officer:
             total_active = active_count or 1
-            for dept in Department.search([], order='name asc'):
-                cnt = Employee.search_count([('active', '=', True), ('department_id', '=', dept.id)])
+            grouped = Employee._read_group(
+                [('active', '=', True), ('department_id', '!=', False)],
+                ['department_id'],
+                ['__count'],
+            )
+            for dept, cnt in grouped:
                 if cnt:
                     dept_dist.append({
                         'id': dept.id,
@@ -62,9 +66,21 @@ class ExecutiveDashboard(models.TransientModel):
         recent_leaves = []
         pending_approvals = []
         has_leave = 'hr.leave' in self.env
+        is_leave_officer = has_leave and self.env.user.has_group('peopleflow_leave.group_peopleflow_leave_officer')
+        is_leave_dept_mgr = has_leave and self.env.user.has_group('peopleflow_leave.group_peopleflow_leave_department_manager')
         if has_leave:
             Leave = self.env['hr.leave'].sudo()
-            lv_base = [] if is_hr_officer else [('employee_id.user_id', '=', self.env.uid)]
+            if is_leave_officer:
+                lv_base = []
+            elif is_leave_dept_mgr:
+                lv_base = [
+                    '|', '|',
+                    ('employee_id.user_id', '=', self.env.uid),
+                    ('employee_id.parent_id.user_id', '=', self.env.uid),
+                    ('employee_id.leave_manager_id', '=', self.env.uid),
+                ]
+            else:
+                lv_base = [('employee_id.user_id', '=', self.env.uid)]
             on_leave_today = Leave.search_count(lv_base + [
                 ('state', '=', 'validate'),
                 ('date_from', '<=', today_end),
@@ -106,9 +122,7 @@ class ExecutiveDashboard(models.TransientModel):
                     att_dom.append(('employee_id.user_id', '=', self.env.uid))
                 att_cnt = self.env['hr.attendance'].sudo().search_count(att_dom)
             if has_leave:
-                lv_dom = [('state', '=', 'validate'), ('date_from', '>=', m_start), ('date_from', '<=', m_end)]
-                if not is_hr_officer:
-                    lv_dom.append(('employee_id.user_id', '=', self.env.uid))
+                lv_dom = lv_base + [('state', '=', 'validate'), ('date_from', '>=', m_start), ('date_from', '<=', m_end)]
                 lv_cnt = self.env['hr.leave'].sudo().search_count(lv_dom)
             max_val = max(max_val, att_cnt, lv_cnt)
             raw_months.append({'label': m_date.strftime('%b'), 'att': att_cnt, 'lv': lv_cnt})
@@ -121,32 +135,47 @@ class ExecutiveDashboard(models.TransientModel):
                 'lv_h': int(round((m['lv'] / max_val) * 100)) if m['lv'] else 6,
             })
 
-        # Recruitment metrics
+        # Recruitment metrics (gated by recruitment role permissions)
         open_vacancies = 0
         active_applications = 0
         upcoming_interviews = []
         has_recruitment = 'hr.applicant' in self.env
-        if has_recruitment:
+        is_recruiter = has_recruitment and (
+            self.env.user.has_group('peopleflow_recruitment.group_peopleflow_recruiter')
+            or self.env.user.has_group('peopleflow_recruitment.group_peopleflow_recruitment_hr_manager')
+        )
+        is_interviewer = has_recruitment and self.env.user.has_group(
+            'peopleflow_recruitment.group_peopleflow_recruitment_interviewer'
+        )
+        if has_recruitment and (is_recruiter or is_interviewer):
             Job = self.env['hr.job'].sudo()
             Applicant = self.env['hr.applicant'].sudo()
             if 'recruitment_status' in Job._fields:
                 open_vacancies = Job.search_count([('recruitment_status', '=', 'open')])
             else:
                 open_vacancies = Job.search_count([('no_of_recruitment', '>', 0)])
-            active_applications = Applicant.search_count([('active', '=', True)])
+            if is_recruiter:
+                active_applications = Applicant.search_count([('active', '=', True)])
 
             if 'peopleflow.recruitment.interview' in self.env:
                 Interview = self.env['peopleflow.recruitment.interview'].sudo()
-                for iv in Interview.search([
+                iv_dom = [
                     ('state', '=', 'scheduled'),
                     ('interview_date', '>=', today_start),
                     ('interview_date', '<=', today_start + timedelta(days=14)),
-                ], order='interview_date asc', limit=4):
+                ]
+                if not is_recruiter:
+                    iv_dom.append(('interviewer_ids', 'in', [self.env.uid]))
+                for iv in Interview.search(iv_dom, order='interview_date asc', limit=4):
+                    local_dt = (
+                        fields.Datetime.context_timestamp(self, iv.interview_date)
+                        if iv.interview_date else False
+                    )
                     upcoming_interviews.append({
                         'id': iv.id,
                         'title': iv.name,
                         'candidate': iv.applicant_id.partner_name or iv.applicant_id.display_name,
-                        'date': iv.interview_date.strftime('%b %d, %H:%M') if iv.interview_date else '',
+                        'date': local_dt.strftime('%b %d, %H:%M') if local_dt else '',
                     })
         pipeline_pct = min(100, active_applications * 10) if active_applications else 0
 

@@ -188,21 +188,25 @@ class AttendanceDashboard(models.TransientModel):
                 'last_check_in': last_in,
             }
 
-        # Department distribution (top 6 departments by headcount)
+        # Department distribution (top 6 departments by headcount, computed in memory from fetched employees)
         dept_dist = []
         if is_officer:
             depts = Department.search([], order='name asc')
+            dept_map = {}
+            for emp in employees:
+                if emp.department_id:
+                    dept_map.setdefault(emp.department_id.id, []).append(emp.id)
             for dept in depts:
-                dept_emps = Employee.search([('active', '=', True), ('department_id', '=', dept.id)])
-                if not dept_emps:
+                emp_ids = dept_map.get(dept.id)
+                if not emp_ids:
                     continue
-                dept_present = len([e for e in dept_emps if e.id in present_emp_ids])
+                dept_present = len([eid for eid in emp_ids if eid in present_emp_ids])
                 dept_dist.append({
                     'id': dept.id,
                     'name': dept.name,
-                    'total': len(dept_emps),
+                    'total': len(emp_ids),
                     'present': dept_present,
-                    'pct': int(round((dept_present / len(dept_emps)) * 100)) if dept_emps else 0,
+                    'pct': int(round((dept_present / len(emp_ids)) * 100)),
                 })
             dept_dist = sorted(dept_dist, key=lambda d: d['total'], reverse=True)[:6]
             dept_options = [{'id': d.id, 'name': d.name} for d in depts]

@@ -151,9 +151,9 @@ class TestPeopleFlowRecruitment(TransactionCase):
         with self.assertRaises(UserError):
             app.action_peopleflow_hire_employee()
 
-        # Move to Hired stage and create employee
+        # Move to Hired stage and create employee (as HR/Admin)
         app.write({'stage_id': self.stage_hired.id})
-        action = app.action_peopleflow_hire_employee()
+        action = app.with_env(self.env).action_peopleflow_hire_employee()
         self.assertEqual(action['res_model'], 'hr.employee')
         self.assertTrue(app.employee_id)
         self.assertEqual(app.employee_id.applicant_id, app)
@@ -161,7 +161,7 @@ class TestPeopleFlowRecruitment(TransactionCase):
 
         # Second call must prevent duplicate employee creation
         with self.assertRaises(UserError):
-            app.action_peopleflow_hire_employee()
+            app.with_env(self.env).action_peopleflow_hire_employee()
 
     def test_05_dashboard_rpc_calculations(self):
         """Recruitment dashboard returns real database metrics."""
@@ -170,3 +170,18 @@ class TestPeopleFlowRecruitment(TransactionCase):
         self.assertGreaterEqual(data['kpis']['open_jobs'], 1)
         self.assertIn('by_stage', data)
         self.assertIn('by_job', data)
+
+    def test_06_security_fixes_interviewer_and_hire_acl(self):
+        """Recruiter without HR Officer cannot hire; Interviewer dashboard only shows assigned candidates."""
+        app_unassigned = self.env['hr.applicant'].create({
+            'partner_name': 'Unassigned Candidate',
+            'email_from': 'unassigned@example.com',
+            'job_id': self.job.id,
+            'stage_id': self.stage_hired.id,
+        })
+        with self.assertRaises(AccessError):
+            app_unassigned.with_user(self.user_recruiter).action_peopleflow_hire_employee()
+
+        iv_data = self.env['peopleflow.recruitment.dashboard'].with_user(self.user_interviewer).get_dashboard_data()
+        returned_ids = [a['id'] for a in iv_data['recent_applications']]
+        self.assertNotIn(app_unassigned.id, returned_ids)

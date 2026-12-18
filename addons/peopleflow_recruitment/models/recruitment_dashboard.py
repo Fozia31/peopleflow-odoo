@@ -15,15 +15,27 @@ class RecruitmentDashboard(models.TransientModel):
         Interview = self.env['peopleflow.recruitment.interview'].sudo()
         Department = self.env['hr.department'].sudo()
 
+        is_recruiter_or_hr = (
+            self.env.su
+            or self.env.user.has_group('peopleflow_recruitment.group_peopleflow_recruiter')
+            or self.env.user.has_group('peopleflow_recruitment.group_peopleflow_recruitment_hr_manager')
+        )
+
         domain = [('active', '=', True)]
+        if not is_recruiter_or_hr:
+            assigned_app_ids = Interview.search([
+                ('interviewer_ids', 'in', [self.env.uid]),
+            ]).mapped('applicant_id').ids
+            domain.append(('id', 'in', assigned_app_ids))
+
         if department_id:
             domain.append(('department_id', '=', int(department_id)))
         if job_id:
             domain.append(('job_id', '=', int(job_id)))
 
         applicants = Applicant.search(domain, order='create_date desc')
-        all_with_archived = Applicant.with_context(active_test=False).search(
-            [d for d in domain if d[0] != 'active']
+        rejected_count = Applicant.with_context(active_test=False).search_count(
+            [d for d in domain if d[0] != 'active'] + [('refuse_reason_id', '!=', False)]
         )
 
         open_jobs = Job.search_count([('recruitment_status', '=', 'open')])
@@ -31,11 +43,11 @@ class RecruitmentDashboard(models.TransientModel):
         shortlisted = applicants.filtered(lambda a: 'shortlist' in (a.stage_id.name or '').lower())
         selected = applicants.filtered(lambda a: 'select' in (a.stage_id.name or '').lower())
         hired = applicants.filtered(lambda a: a.stage_id.hired_stage)
-        rejected = all_with_archived.filtered(
-            lambda a: a.refuse_reason_id or 'reject' in (a.stage_id.name or '').lower()
-        )
 
-        interviews_scheduled = Interview.search_count([('state', '=', 'scheduled')])
+        interview_domain = [('state', '=', 'scheduled')]
+        if not is_recruiter_or_hr:
+            interview_domain.append(('interviewer_ids', 'in', [self.env.uid]))
+        interviews_scheduled = Interview.search_count(interview_domain)
         total_apps = len(applicants)
         conversion = round((len(hired) / total_apps) * 100.0, 1) if total_apps else 0.0
         hire_times = [a.time_to_hire_days for a in hired if a.time_to_hire_days > 0]
@@ -105,7 +117,7 @@ class RecruitmentDashboard(models.TransientModel):
                 'shortlisted': len(shortlisted),
                 'selected': len(selected),
                 'hired': len(hired),
-                'rejected': len(rejected),
+                'rejected': rejected_count,
                 'conversion_rate': conversion,
                 'avg_time_to_hire': avg_tth,
             },

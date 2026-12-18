@@ -39,6 +39,12 @@ class LeaveDashboard(models.TransientModel):
 
         if department_id and (is_officer or is_dept_mgr):
             base_domain.append(('department_id', '=', int(department_id)))
+        if date_range == 'week':
+            week_start = datetime.combine(today - timedelta(days=today.weekday()), time.min)
+            base_domain.append(('date_from', '>=', week_start))
+        elif date_range == 'year':
+            year_start = datetime.combine(today.replace(month=1, day=1), time.min)
+            base_domain.append(('date_from', '>=', year_start))
 
         all_leaves = Leave.search(base_domain, order='date_from desc')
         pending = all_leaves.filtered(lambda l: l.state in ('confirm', 'validate1'))
@@ -67,21 +73,26 @@ class LeaveDashboard(models.TransientModel):
             for tname, days in sorted(type_counts.items(), key=lambda item: item[1], reverse=True)
         ][:6]
 
-        # Department stats
+        # Department stats (single-pass grouping)
         dept_stats = []
         dept_options = []
         if is_officer or is_dept_mgr:
             depts = Department.search([], order='name asc')
             dept_options = [{'id': d.id, 'name': d.name} for d in depts]
-            for dept in depts:
-                dept_leaves = approved.filtered(lambda l: l.department_id == dept)
-                if dept_leaves:
-                    dept_stats.append({
-                        'id': dept.id,
-                        'name': dept.name,
-                        'requests': len(dept_leaves),
-                        'days': round(sum(dept_leaves.mapped('number_of_days')), 1),
+            dept_agg = {}
+            for l in approved:
+                if l.department_id:
+                    entry = dept_agg.setdefault(l.department_id.id, {
+                        'id': l.department_id.id,
+                        'name': l.department_id.name,
+                        'requests': 0,
+                        'days': 0.0,
                     })
+                    entry['requests'] += 1
+                    entry['days'] += l.number_of_days or 0.0
+            for entry in dept_agg.values():
+                entry['days'] = round(entry['days'], 1)
+                dept_stats.append(entry)
             dept_stats = sorted(dept_stats, key=lambda d: d['days'], reverse=True)[:6]
 
         # Own leave balances (via allocations)
