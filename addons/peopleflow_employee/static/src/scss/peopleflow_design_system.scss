@@ -925,12 +925,12 @@
     }
 
     // ========================================================================
-    // Comprehensive PeopleFlow Create & Edit Form Design System
+    // Second-Pass Editorial SaaS Create, Edit & Detail Form System
     // ========================================================================
     .o_form_view {
         .o_form_sheet_bg {
-            background-color: #f7faf9 !important;
-            padding: 1.5rem 1.75rem !important;
+            background-color: #f6f9f8 !important;
+            padding: 1.75rem 2rem !important;
 
             @media (max-width: 768px) {
                 padding: 0.85rem !important;
@@ -938,45 +938,71 @@
         }
 
         .o_form_sheet {
-            max-width: 1160px;
+            max-width: 1080px;
+            margin: 0 auto !important;
             background-color: #ffffff !important;
             border: 1px solid #e5ecea !important;
-            border-radius: 12px !important;
-            padding: 1.75rem 2.25rem !important;
-            box-shadow: 0 1px 4px rgba(16, 24, 23, 0.04) !important;
+            border-radius: 10px !important;
+            padding: 2.25rem 2.75rem !important;
+            box-shadow: none !important;
 
             @media (max-width: 768px) {
-                padding: 1.15rem !important;
+                padding: 1.25rem !important;
             }
         }
 
-        // Page titles & section headings
-        .oe_title h1,
-        .oe_title h2 {
-            color: #172321;
-            font-weight: 700;
-            letter-spacing: -0.02em;
+        // Profile & Avatar framing
+        .oe_avatar {
+            border-radius: 12px !important;
+            border: 1px solid #e5ecea;
+            overflow: hidden;
+            background-color: #f6f9f8;
+        }
+
+        // Page titles & editorial section headings
+        .oe_title {
+            margin-bottom: 0.5rem;
+
+            h1,
+            h2 {
+                color: #172321;
+                font-weight: 700;
+                letter-spacing: -0.025em;
+                font-size: 1.55rem;
+                line-height: 1.25;
+            }
         }
 
         .o_horizontal_separator {
-            color: #172321 !important;
-            font-size: 0.9rem !important;
+            color: #71817f !important;
+            font-size: 0.74rem !important;
             font-weight: 700 !important;
-            letter-spacing: 0.01em;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
             border-bottom: 1px solid #e5ecea !important;
-            padding-bottom: 0.45rem !important;
-            margin-top: 1.25rem !important;
-            margin-bottom: 0.85rem !important;
+            padding-bottom: 0.5rem !important;
+            margin-top: 1.85rem !important;
+            margin-bottom: 1rem !important;
         }
 
-        // Form Labels & Inputs
+        // Balanced Grid & Label Rhythm
+        .o_group {
+            margin-bottom: 0.75rem;
+
+            td.o_td_label {
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+                padding-right: 1rem;
+            }
+        }
+
         .o_form_label {
-            color: #536562 !important;
-            font-size: 0.82rem !important;
+            color: #71817f !important;
+            font-size: 0.81rem !important;
             font-weight: 600 !important;
-            padding-top: 0.45rem;
         }
 
+        // Inputs & Controls
         .o_field_widget input.o_input,
         .o_field_widget select.o_input,
         .o_field_widget textarea.o_input,
@@ -987,14 +1013,14 @@
             background-color: #ffffff;
             border: 1px solid #dce5e3 !important;
             border-radius: 7px !important;
-            padding: 0.42rem 0.7rem !important;
+            padding: 0.45rem 0.75rem !important;
             color: #172321 !important;
             font-size: 0.875rem !important;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
             &:focus {
                 border-color: #2ab2a7 !important;
-                box-shadow: 0 0 0 3px rgba(42, 178, 167, 0.14) !important;
+                box-shadow: 0 0 0 3px rgba(42, 178, 167, 0.13) !important;
                 outline: none !important;
             }
         }
@@ -1002,7 +1028,7 @@
         .o_field_widget input.o_input,
         .o_field_widget select.o_input,
         .o_field_widget .o_input_dropdown input {
-            min-height: 36px;
+            min-height: 38px;
         }
 
         // Required field indicator
@@ -1012,56 +1038,72 @@
             border-left: 3px solid #2ab2a7 !important;
         }
 
-        // Readonly / Calculated fields visually distinguishable from editable fields
+        // Clean Editorial Detail Values (no heavy boxed clutter on every readonly field)
         .o_field_widget.o_readonly_modifier:not(.o_field_image):not(.o_field_boolean) {
-            background-color: #f7faf9;
-            border: 1px solid #eef3f2;
-            border-radius: 6px;
-            padding: 0.35rem 0.65rem;
             color: #172321;
             font-weight: 500;
-            min-height: 34px;
+            font-size: 0.88rem;
+            padding-top: 0.35rem;
+            padding-bottom: 0.35rem;
+        }
+
+        // Calculated fields explicitly marked with .pf-calc-field
+        .pf-calc-field.o_field_widget {
+            background-color: #f6f9f8;
+            border: 1px solid #e5ecea;
+            border-radius: 6px;
+            padding: 0.3rem 0.65rem !important;
+            color: #218f87;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
         }
 
         // Smart buttons
-        .oe_button_box .oe_stat_button {
-            border: 1px solid #e5ecea !important;
-            background-color: #ffffff !important;
-            color: #172321 !important;
+        .oe_button_box {
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid #f0f5f4;
+            padding-bottom: 0.75rem;
 
-            &:hover {
-                background-color: #e9f7f5 !important;
-                border-color: #2ab2a7 !important;
-            }
+            .oe_stat_button {
+                border: 1px solid #e5ecea !important;
+                background-color: #ffffff !important;
+                color: #172321 !important;
+                border-radius: 8px !important;
+                margin-left: 0.4rem;
 
-            .o_button_icon,
-            .o_stat_value {
-                color: #218f87 !important;
+                &:hover {
+                    background-color: #e9f7f5 !important;
+                    border-color: #2ab2a7 !important;
+                }
+
+                .o_button_icon,
+                .o_stat_value {
+                    color: #218f87 !important;
+                }
             }
         }
 
         // Notebook Tabs
         .o_notebook {
-            margin-top: 1.25rem;
+            margin-top: 1.5rem;
 
             .nav-tabs {
                 border-bottom: 1px solid #e5ecea !important;
-                gap: 0.35rem;
+                gap: 0.25rem;
 
                 .nav-link {
                     color: #71817f;
                     font-weight: 500;
-                    font-size: 0.85rem;
+                    font-size: 0.84rem;
                     border: none !important;
                     border-bottom: 2px solid transparent !important;
-                    padding: 0.6rem 0.95rem;
+                    padding: 0.65rem 1rem;
                     border-radius: 6px 6px 0 0;
 
                     &:hover {
                         color: #218f87;
-                        background-color: #f7faf9;
+                        background-color: #f6f9f8;
                     }
 
                     &.active {
@@ -1074,16 +1116,34 @@
             }
         }
 
-        // Statusbar
+        // Statusbar & Workflow Action Hierarchy
         .o_form_statusbar {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e5ecea !important;
+            padding: 0.65rem 2rem !important;
+
             .btn-secondary {
                 border-radius: 6px !important;
+                font-size: 0.82rem;
+                padding: 0.38rem 0.85rem;
+            }
+
+            button[name*="refuse"],
+            button[name*="cancel"] {
+                color: #d84c4c !important;
+                border-color: #f5d0d0 !important;
+
+                &:hover {
+                    background-color: #fff5f5 !important;
+                    border-color: #d84c4c !important;
+                }
             }
 
             .o_statusbar_status .o_arrow_button {
                 border-radius: 6px !important;
                 margin-left: 0.25rem;
                 border: 1px solid #e5ecea !important;
+                font-size: 0.8rem;
 
                 &::before,
                 &::after {
@@ -1092,13 +1152,14 @@
             }
         }
 
-        // Chatter integration
+        // Chatter aligned cleanly with sheet
         .o-mail-Chatter {
+            max-width: 1080px;
+            margin: 1.25rem auto 0;
             background-color: #ffffff;
             border: 1px solid #e5ecea;
-            border-radius: 12px;
-            margin-top: 1rem;
-            padding: 0.75rem;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
         }
     }
 }

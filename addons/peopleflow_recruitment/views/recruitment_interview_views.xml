@@ -58,6 +58,12 @@
                     <div class="oe_title">
                         <label for="name"/>
                         <h1><field name="name" placeholder="e.g. Technical Round 1"/></h1>
+                        <div class="d-flex align-items-center gap-2 mt-1 mb-2">
+                            <field name="state" widget="badge"
+                                   decoration-info="state == 'scheduled'"
+                                   decoration-success="state == 'completed'"
+                                   decoration-muted="state == 'cancelled'"/>
+                        </div>
                     </div>
                     <group>
                         <group string="Interview Details">

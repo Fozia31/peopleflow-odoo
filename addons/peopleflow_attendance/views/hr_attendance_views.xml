@@ -34,22 +34,25 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet/group" position="after">
                 <group string="PeopleFlow Details &amp; Schedule Compliance">
-                    <group>
-                        <field name="employee_code"/>
+                    <group string="Employee &amp; Status">
+                        <field name="employee_code" class="pf-calc-field"/>
                         <field name="department_id"/>
                         <field name="job_id"/>
                         <field name="manager_id"/>
-                        <field name="attendance_date"/>
-                        <field name="attendance_status" widget="badge"/>
+                        <field name="attendance_date" class="pf-calc-field"/>
+                        <field name="attendance_status" widget="badge"
+                               decoration-success="attendance_status == 'checked_out'"
+                               decoration-info="attendance_status == 'checked_in'"
+                               decoration-warning="attendance_status == 'incomplete'"/>
                     </group>
-                    <group>
-                        <field name="expected_check_in"/>
-                        <field name="expected_check_out"/>
-                        <field name="expected_hours" widget="float_time"/>
+                    <group string="Calculated Schedule Compliance">
+                        <field name="expected_check_in" class="pf-calc-field"/>
+                        <field name="expected_check_out" class="pf-calc-field"/>
+                        <field name="expected_hours" widget="float_time" class="pf-calc-field"/>
                         <field name="is_late"/>
-                        <field name="late_minutes" invisible="not is_late"/>
+                        <field name="late_minutes" class="pf-calc-field" invisible="not is_late"/>
                         <field name="is_early_departure"/>
-                        <field name="early_departure_minutes" invisible="not is_early_departure"/>
+                        <field name="early_departure_minutes" class="pf-calc-field" invisible="not is_early_departure"/>
                     </group>
                 </group>
             </xpath>

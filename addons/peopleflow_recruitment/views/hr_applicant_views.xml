@@ -25,8 +25,8 @@
                             <group>
                                 <field name="location"/>
                                 <field name="application_date"/>
-                                <field name="time_to_hire_days" readonly="1"/>
-                                <field name="average_score" readonly="1"/>
+                                <field name="time_to_hire_days" readonly="1" class="pf-calc-field"/>
+                                <field name="average_score" readonly="1" class="pf-calc-field"/>
                             </group>
                             <group>
                                 <field name="skills"/>

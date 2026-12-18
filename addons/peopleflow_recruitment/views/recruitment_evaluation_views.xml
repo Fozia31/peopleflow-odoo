@@ -41,14 +41,17 @@
         <field name="arch" type="xml">
             <form string="Candidate Evaluation">
                 <sheet>
+                    <div class="oe_title">
+                        <label for="applicant_id" string="Candidate"/>
+                        <h1><field name="applicant_id"/></h1>
+                    </div>
                     <group>
-                        <group string="Candidate &amp; Evaluator">
-                            <field name="applicant_id"/>
+                        <group string="Evaluator &amp; Interview">
                             <field name="interview_id"/>
                             <field name="evaluator_id"/>
                         </group>
                         <group string="Overall Assessment">
-                            <field name="overall_score" readonly="1"/>
+                            <field name="overall_score" readonly="1" class="pf-calc-field"/>
                             <field name="recommendation"/>
                         </group>
                     </group>
