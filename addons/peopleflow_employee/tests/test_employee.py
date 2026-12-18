@@ -2,6 +2,7 @@ import re
 
 from psycopg2 import IntegrityError
 
+from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests.common import TransactionCase, new_test_user, tagged
 
@@ -213,3 +214,64 @@ class TestPeopleFlowEmployee(TransactionCase):
         self.assertTrue(data['is_hr_officer'])
         self.assertGreaterEqual(data['kpis']['total_employees'], 1)
         self.assertIn('dept_distribution', data)
+
+    def test_11_employees_directory_rpc_and_permissions(self):
+        """Employees directory returns real stats, respects filters, and enforces ACLs."""
+        emp = self.env['hr.employee'].with_user(self.user_manager).create({
+            'name': 'Dir Test Employee',
+            'department_id': self.dept_eng.id,
+            'job_id': self.job_dev.id,
+            'work_email': 'dir.test@example.com',
+            'joining_date': fields.Date.today(),
+        })
+        self.assertTrue(emp.employee_code.startswith('PF-'))
+
+        mgr_data = self.env['hr.employee'].with_user(self.user_manager).get_employees_directory_data(
+            search=emp.employee_code,
+            department_id=self.dept_eng.id,
+            job_id=self.job_dev.id,
+            status='active',
+            joining_range='last_30_days',
+        )
+        self.assertTrue(mgr_data['permissions']['can_create'])
+        self.assertTrue(mgr_data['permissions']['can_write'])
+        self.assertGreaterEqual(mgr_data['stats']['total'], 1)
+        self.assertEqual(mgr_data['total_filtered'], 1)
+        self.assertEqual(mgr_data['employees'][0]['id'], emp.id)
+
+        # Archive and verify status='inactive' filter
+        emp.with_user(self.user_manager).write({'active': False})
+        arch_data = self.env['hr.employee'].with_user(self.user_manager).get_employees_directory_data(
+            search='Dir Test Employee',
+            status='inactive',
+        )
+        self.assertEqual(arch_data['total_filtered'], 1)
+        self.assertFalse(arch_data['employees'][0]['active'])
+
+        # Regular employee cannot create or write
+        emp_data = self.env['hr.employee'].with_user(self.user_employee).get_employees_directory_data()
+        self.assertFalse(emp_data['permissions']['can_create'])
+        self.assertFalse(emp_data['permissions']['can_write'])
+
+    def test_12_departments_and_jobs_directory_rpc(self):
+        """Departments and Job Positions directory RPCs return real stats and enforce ACLs."""
+        dept_data = self.env['hr.department'].with_user(self.user_manager).get_departments_directory_data(
+            search=self.dept_eng.name,
+            status='active',
+        )
+        self.assertTrue(dept_data['permissions']['can_create'])
+        self.assertGreaterEqual(dept_data['total_filtered'], 1)
+        self.assertTrue(any(d['id'] == self.dept_eng.id for d in dept_data['departments']))
+
+        job_data = self.env['hr.job'].with_user(self.user_manager).get_jobs_directory_data(
+            search=self.job_dev.name,
+            department_id=self.dept_eng.id,
+            status='active',
+        )
+        self.assertTrue(job_data['permissions']['can_create'])
+        self.assertGreaterEqual(job_data['total_filtered'], 1)
+        self.assertTrue(any(j['id'] == self.job_dev.id for j in job_data['jobs']))
+
+        emp_dept_data = self.env['hr.department'].with_user(self.user_employee).get_departments_directory_data()
+        self.assertFalse(emp_dept_data['permissions']['can_create'])
+        self.assertFalse(emp_dept_data['permissions']['can_write'])

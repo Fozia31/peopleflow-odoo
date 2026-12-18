@@ -26,7 +26,7 @@
 
                         <div class="pf-nav-right">
                             <a href="/web/login" class="pf-link-signin">Sign In</a>
-                            <a href="/web" class="pf-btn pf-btn-turq">Get Started</a>
+                            <a href="/peopleflow/start" class="pf-btn pf-btn-turq">Get Started</a>
                         </div>
 
                         <button type="button" class="pf-burger" id="pf-burger" aria-label="Toggle Menu" aria-expanded="false">
@@ -39,7 +39,7 @@
                         <a href="#pf-about">About</a>
                         <div class="pf-drawer-cta">
                             <a href="/web/login" class="pf-btn pf-btn-outline">Sign In</a>
-                            <a href="/web" class="pf-btn pf-btn-turq">Get Started</a>
+                            <a href="/peopleflow/start" class="pf-btn pf-btn-turq">Get Started</a>
                         </div>
                     </div>
                 </header>
@@ -201,7 +201,7 @@
                     <div class="pf-wrap pf-closing-inner pf-reveal">
                         <h2>Make Every People Decision Simpler.</h2>
                         <p>Bring your essential HR operations together with PeopleFlow.</p>
-                        <a href="/web" class="pf-btn pf-btn-turq pf-btn-lg">Get Started</a>
+                        <a href="/peopleflow/start" class="pf-btn pf-btn-turq pf-btn-lg">Get Started</a>
                     </div>
                 </section>
 

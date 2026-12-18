@@ -5,8 +5,8 @@
             <!-- Topbar -->
             <div class="pf-topbar">
                 <div>
-                    <h1 class="pf-topbar-title">Leave</h1>
-                    <p class="pf-topbar-sub">Requests, balances, and approvals</p>
+                    <h1 class="pf-topbar-title">Leave Overview</h1>
+                    <p class="pf-topbar-sub">Leave requests, balances, and team availability.</p>
                 </div>
                 <div class="pf-topbar-actions">
                     <select t-if="(state.data.is_officer or state.data.is_dept_mgr) and state.data.departments.length"
@@ -19,40 +19,80 @@
                             <option t-att-value="dept.id" t-esc="dept.name"/>
                         </t>
                     </select>
-                    <button type="button" class="pf-btn pf-btn-primary" t-on-click="openNewLeave">
-                        <i class="fa fa-plus"/> Request Leave
+                    <button type="button" class="pf-btn pf-btn-ghost" t-on-click="openCalendar">
+                        Calendar
                     </button>
-                    <button type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.loadData()">
-                        <i class="fa fa-refresh"/> Refresh
+                    <button type="button" class="pf-btn pf-btn-primary" t-on-click="openNewLeave">
+                        + Request Leave
+                    </button>
+                    <button type="button" class="pf-btn pf-btn-ghost" title="Refresh" aria-label="Refresh" t-on-click="() => this.loadData()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <polyline points="1 20 1 14 7 14"/>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                        </svg>
                     </button>
                 </div>
             </div>
 
-            <!-- KPI Grid -->
-            <div class="pf-kpi-grid">
-                <div class="pf-kpi-card" t-on-click="() => this.openLeaveList('All Leave Requests', state.data.domains.all)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Total Requests</span><i class="fa fa-list pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.total"/>
-                </div>
+            <!-- 4 Clean KPI Cards -->
+            <div class="pf-kpi-row mb-3">
                 <div class="pf-kpi-card is-warning" t-on-click="() => this.openLeaveList('Pending Approvals', state.data.domains.pending)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Pending Approval</span><i class="fa fa-hourglass-half pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Pending Approval</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.pending"/>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.total"/> total requests</div>
                 </div>
+
                 <div class="pf-kpi-card is-success" t-on-click="() => this.openLeaveList('Approved Leaves', state.data.domains.approved)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Approved</span><i class="fa fa-check-circle pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Approved</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.approved"/>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.refused"/> refused</div>
                 </div>
-                <div class="pf-kpi-card is-danger" t-on-click="() => this.openLeaveList('Refused Leaves', state.data.domains.refused)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Refused</span><i class="fa fa-times-circle pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.refused"/>
-                </div>
+
                 <div class="pf-kpi-card is-info" t-on-click="() => this.openLeaveList('On Leave Today', state.data.domains.on_leave_today)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">On Leave Today</span><i class="fa fa-plane pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">On Leave Today</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.on_leave_today"/>
+                    <div class="pf-kpi-foot">Currently away</div>
                 </div>
-                <div class="pf-kpi-card is-info" t-on-click="() => this.openLeaveList('Upcoming Approved Leave', state.data.domains.upcoming)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Upcoming (30d)</span><i class="fa fa-calendar pf-kpi-icon"/></div>
+
+                <div class="pf-kpi-card" t-on-click="() => this.openLeaveList('Upcoming Approved Leave', state.data.domains.upcoming)">
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Upcoming (30d)</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.upcoming"/>
+                    <div class="pf-kpi-foot">Scheduled time off</div>
                 </div>
             </div>
 
@@ -65,7 +105,7 @@
                     <t t-foreach="state.data.my_balances" t-as="bal" t-key="bal.name">
                         <div class="pf-mini-card">
                             <div class="fw-semibold small text-muted" t-esc="bal.name"/>
-                            <div class="fs-4 fw-bold" style="color: var(--pf-emerald);"><t t-esc="bal.remaining"/> <span class="fs-6 fw-normal text-muted">days left</span></div>
+                            <div class="fs-4 fw-bold" style="color: var(--pf-turq-dark);"><t t-esc="bal.remaining"/> <span class="fs-6 fw-normal text-muted">days left</span></div>
                             <div class="small text-muted">Allocated: <t t-esc="bal.allocated"/>d · Used: <t t-esc="bal.taken"/>d</div>
                         </div>
                     </t>
@@ -107,16 +147,16 @@
                     </t>
                 </div>
 
-                <div class="pf-panel">
-                    <div class="pf-panel-head">
+                <div class="pf-panel pf-emp-table-panel">
+                    <div class="pf-panel-head px-3 pt-3">
                         <h2>Recent Leave Requests</h2>
                         <button type="button" class="pf-link-btn" t-on-click="() => this.openLeaveList('Leave Requests', state.data.domains.all)">
-                            View all <i class="fa fa-arrow-right"/>
+                            View All
                         </button>
                     </div>
                     <div t-if="!state.data.recent_leaves.length" class="pf-empty">No leave requests found.</div>
                     <div t-else="" class="pf-table-wrap">
-                        <table class="pf-table">
+                        <table class="pf-dir-table">
                             <thead>
                                 <tr>
                                     <th>Employee</th>
@@ -128,20 +168,20 @@
                             </thead>
                             <tbody>
                                 <t t-foreach="state.data.recent_leaves" t-as="l" t-key="l.id">
-                                    <tr class="pf-row-click" t-on-click="() => this.openLeaveRecord(l.id)">
+                                    <tr class="pf-dir-row" t-on-click="() => this.openLeaveRecord(l.id)">
                                         <td>
-                                            <span class="fw-semibold" t-esc="l.employee_name"/>
-                                            <span t-if="l.employee_code" class="pf-code-chip ms-1" t-esc="l.employee_code"/>
+                                            <div class="pf-emp-name" t-esc="l.employee_name"/>
+                                            <div t-if="l.employee_code" class="pf-emp-subcode" t-esc="l.employee_code"/>
                                         </td>
                                         <td t-esc="l.leave_type"/>
                                         <td><t t-esc="l.date_from"/> → <t t-esc="l.date_to"/></td>
                                         <td><t t-esc="l.days"/>d</td>
                                         <td>
-                                            <span t-if="l.state === 'validate'" class="pf-badge is-success">Approved</span>
+                                            <span t-if="l.state === 'validate'" class="pf-status-badge is-active">Approved</span>
                                             <span t-elif="l.state === 'validate1'" class="pf-badge is-info">HR Approval</span>
                                             <span t-elif="l.state === 'confirm'" class="pf-badge is-warning">To Approve</span>
                                             <span t-elif="l.state === 'refuse'" class="pf-badge is-danger">Refused</span>
-                                            <span t-else="" class="pf-badge is-muted">Cancelled</span>
+                                            <span t-else="" class="pf-status-badge is-inactive">Cancelled</span>
                                         </td>
                                     </tr>
                                 </t>

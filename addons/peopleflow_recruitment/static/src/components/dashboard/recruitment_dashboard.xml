@@ -5,8 +5,8 @@
             <!-- Topbar -->
             <div class="pf-topbar">
                 <div>
-                    <h1 class="pf-topbar-title">Recruitment</h1>
-                    <p class="pf-topbar-sub">Vacancies, pipeline, and interviews</p>
+                    <h1 class="pf-topbar-title">Recruitment Dashboard</h1>
+                    <p class="pf-topbar-sub">Vacancies, candidate pipeline, and interviews.</p>
                 </div>
                 <div class="pf-topbar-actions">
                     <select class="pf-select" aria-label="Filter by Department" t-att-value="state.departmentId" t-on-change="onDepartmentChange">
@@ -21,49 +21,78 @@
                             <option t-att-value="j.id" t-esc="j.name"/>
                         </t>
                     </select>
-                    <button type="button" class="pf-btn pf-btn-primary" t-on-click="() => this.openPipeline('Applications Pipeline', state.data.domains.all)">
-                        <i class="fa fa-columns"/> Pipeline
+                    <button type="button" class="pf-btn pf-btn-ghost" t-on-click="openJobs">
+                        Vacancies
                     </button>
-                    <button type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.loadData()">
-                        <i class="fa fa-refresh"/> Refresh
+                    <button type="button" class="pf-btn pf-btn-primary" t-on-click="() => this.openPipeline('Applications Pipeline', state.data.domains.all)">
+                        Pipeline
+                    </button>
+                    <button type="button" class="pf-btn pf-btn-ghost" title="Refresh" aria-label="Refresh" t-on-click="() => this.loadData()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <polyline points="1 20 1 14 7 14"/>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                        </svg>
                     </button>
                 </div>
             </div>
 
-            <!-- KPI Grid -->
-            <div class="pf-kpi-grid">
+            <!-- 4 Clean KPI Cards -->
+            <div class="pf-kpi-row mb-3">
                 <div class="pf-kpi-card" t-on-click="() => this.openPipeline('All Applications', state.data.domains.all)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Total Applications</span><i class="fa fa-address-card pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Total Applications</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <polyline points="16 11 18 13 22 9"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.total_applications"/>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.screening"/> screening · <t t-esc="state.data.kpis.shortlisted"/> shortlisted</div>
                 </div>
+
                 <div class="pf-kpi-card is-info" t-on-click="openJobs">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Open Positions</span><i class="fa fa-briefcase pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Open Vacancies</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.open_jobs"/>
+                    <div class="pf-kpi-foot">Active job openings</div>
                 </div>
-                <div class="pf-kpi-card is-warning" t-on-click="() => this.openPipeline('Screening', state.data.domains.all)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Screening</span><i class="fa fa-filter pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.screening"/>
-                </div>
-                <div class="pf-kpi-card is-info" t-on-click="openInterviews">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Interviews Scheduled</span><i class="fa fa-calendar-check-o pf-kpi-icon"/></div>
+
+                <div class="pf-kpi-card is-warning" t-on-click="openInterviews">
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Interviews Scheduled</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.interviews_scheduled"/>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.rejected"/> rejected</div>
                 </div>
-                <div class="pf-kpi-card" t-on-click="() => this.openPipeline('Shortlisted', state.data.domains.all)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Shortlisted</span><i class="fa fa-star pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.shortlisted"/>
-                </div>
+
                 <div class="pf-kpi-card is-success" t-on-click="() => this.openPipeline('Hired', state.data.domains.hired)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Successful Hires</span><i class="fa fa-user-plus pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.hired"/>
-                </div>
-                <div class="pf-kpi-card is-danger" t-on-click="() => this.openPipeline('Applications', state.data.domains.all)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Rejected</span><i class="fa fa-times-circle pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.rejected"/>
-                </div>
-                <div class="pf-kpi-card is-success">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Conversion Rate</span><i class="fa fa-line-chart pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value"><t t-esc="state.data.kpis.conversion_rate"/>%</div>
-                    <div class="pf-kpi-foot">Avg <t t-esc="state.data.kpis.avg_time_to_hire"/>d to hire</div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Successful Hires</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                                <polyline points="16 7 22 7 22 13"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="pf-kpi-value"><t t-esc="state.data.kpis.hired"/></div>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.conversion_rate"/>% conversion · Avg <t t-esc="state.data.kpis.avg_time_to_hire"/>d</div>
                 </div>
             </div>
 
@@ -93,7 +122,7 @@
                             <t t-foreach="state.data.by_job" t-as="jb" t-key="jb.name">
                                 <div class="pf-mini-row">
                                     <span t-esc="jb.name"/>
-                                    <span class="pf-badge is-success" t-esc="jb.count"/>
+                                    <span class="pf-code-chip" t-esc="jb.count"/>
                                 </div>
                             </t>
                         </div>
@@ -106,23 +135,23 @@
                             <t t-foreach="state.data.by_department" t-as="dp" t-key="dp.name">
                                 <div class="pf-mini-row">
                                     <span t-esc="dp.name"/>
-                                    <span class="pf-badge is-info" t-esc="dp.count"/>
+                                    <span class="pf-code-chip" t-esc="dp.count"/>
                                 </div>
                             </t>
                         </div>
                     </t>
                 </div>
 
-                <div class="pf-panel">
-                    <div class="pf-panel-head">
+                <div class="pf-panel pf-emp-table-panel">
+                    <div class="pf-panel-head px-3 pt-3">
                         <h2>Recent Candidate Applications</h2>
                         <button type="button" class="pf-link-btn" t-on-click="() => this.openPipeline('Applications', state.data.domains.all)">
-                            View all <i class="fa fa-arrow-right"/>
+                            View All
                         </button>
                     </div>
                     <div t-if="!state.data.recent_applications.length" class="pf-empty">No applications found.</div>
                     <div t-else="" class="pf-table-wrap">
-                        <table class="pf-table">
+                        <table class="pf-dir-table">
                             <thead>
                                 <tr>
                                     <th>Candidate</th>
@@ -135,15 +164,15 @@
                             </thead>
                             <tbody>
                                 <t t-foreach="state.data.recent_applications" t-as="app" t-key="app.id">
-                                    <tr class="pf-row-click" t-on-click="() => this.openApplicant(app.id)">
+                                    <tr class="pf-dir-row" t-on-click="() => this.openApplicant(app.id)">
                                         <td>
-                                            <div class="fw-semibold" t-esc="app.name"/>
-                                            <div class="text-muted small" t-esc="app.email"/>
+                                            <div class="pf-emp-name" t-esc="app.name"/>
+                                            <div class="pf-emp-subcode" t-esc="app.email"/>
                                         </td>
-                                        <td t-esc="app.job_name"/>
-                                        <td t-esc="app.department_name"/>
+                                        <td t-esc="app.job_name or '—'"/>
+                                        <td t-esc="app.department_name or '—'"/>
                                         <td>
-                                            <span t-attf-class="pf-badge {{ app.is_hired ? 'is-success' : 'is-info' }}" t-esc="app.stage_name"/>
+                                            <span t-attf-class="pf-status-badge {{ app.is_hired ? 'is-active' : 'is-inactive' }}" t-esc="app.stage_name"/>
                                         </td>
                                         <td><t t-if="app.score"><t t-esc="app.score"/> / 5</t><t t-else="">—</t></td>
                                         <td t-esc="app.date"/>

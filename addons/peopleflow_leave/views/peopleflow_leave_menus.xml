@@ -6,18 +6,18 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <!-- Leave Section under PeopleFlow Root Menu -->
+    <!-- Time Off Section under PeopleFlow Root Menu -->
     <menuitem
         id="menu_peopleflow_leave_root"
-        name="Leave"
+        name="Time Off"
         parent="peopleflow_employee.menu_peopleflow_root"
-        sequence="50"
+        sequence="30"
         groups="group_peopleflow_leave_employee"
     />
 
     <menuitem
         id="menu_peopleflow_leave_dashboard"
-        name="Dashboard"
+        name="Leave Overview"
         parent="menu_peopleflow_leave_root"
         action="action_peopleflow_leave_owl_dashboard"
         sequence="10"
@@ -26,7 +26,7 @@
 
     <menuitem
         id="menu_peopleflow_leave_my"
-        name="My Leave Requests"
+        name="My Requests"
         parent="menu_peopleflow_leave_root"
         action="hr_holidays.hr_leave_action_my"
         sequence="20"
@@ -35,7 +35,7 @@
 
     <menuitem
         id="menu_peopleflow_leave_all"
-        name="Team &amp; All Requests"
+        name="Leave Approvals"
         parent="menu_peopleflow_leave_root"
         action="hr_holidays.hr_leave_action_action_approve_department"
         sequence="30"

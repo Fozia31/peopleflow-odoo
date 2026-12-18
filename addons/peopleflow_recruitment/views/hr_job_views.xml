@@ -15,7 +15,7 @@
                 </header>
             </xpath>
             <xpath expr="//page[@name='recruitment_page']" position="inside">
-                <group string="PeopleFlow Vacancy Details">
+                <group string="Vacancy Details">
                     <group>
                         <field name="employment_type"/>
                         <field name="experience_years"/>

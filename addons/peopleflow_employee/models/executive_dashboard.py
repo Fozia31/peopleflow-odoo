@@ -1,4 +1,5 @@
 from datetime import datetime, time, timedelta
+from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
 
@@ -11,7 +12,7 @@ class ExecutiveDashboard(models.TransientModel):
 
     @api.model
     def get_executive_data(self):
-        """Aggregate real-time KPIs and recent activity across installed PeopleFlow modules."""
+        """Aggregate real-time KPIs, 6-month trends, approvals, and activity across modules."""
         Employee = self.env['hr.employee'].sudo()
         Department = self.env['hr.department'].sudo()
 
@@ -22,11 +23,13 @@ class ExecutiveDashboard(models.TransientModel):
 
         active_emps = Employee.search([('active', '=', True)])
         total_emps = Employee.with_context(active_test=False).search_count([])
+        active_count = len(active_emps)
+        active_pct = int(round((active_count / (total_emps or 1)) * 100))
 
-        # Department workforce distribution
+        # Department workforce distribution (up to 8 departments for 2-column grid)
         dept_dist = []
         if is_hr_officer:
-            total_active = len(active_emps) or 1
+            total_active = active_count or 1
             for dept in Department.search([], order='name asc'):
                 cnt = Employee.search_count([('active', '=', True), ('department_id', '=', dept.id)])
                 if cnt:
@@ -36,9 +39,9 @@ class ExecutiveDashboard(models.TransientModel):
                         'count': cnt,
                         'pct': int(round((cnt / total_active) * 100)),
                     })
-            dept_dist = sorted(dept_dist, key=lambda d: d['count'], reverse=True)[:6]
+            dept_dist = sorted(dept_dist, key=lambda d: d['count'], reverse=True)[:8]
 
-        # Attendance metrics (if peopleflow_attendance / hr_attendance installed)
+        # Attendance metrics & 6-month overview
         present_today = 0
         late_today = 0
         has_attendance = 'hr.attendance' in self.env
@@ -51,11 +54,13 @@ class ExecutiveDashboard(models.TransientModel):
             present_today = len(set(today_atts.mapped('employee_id').ids))
             if 'is_late' in Attendance._fields:
                 late_today = len(today_atts.filtered('is_late'))
+        present_pct = int(round((present_today / (active_count or 1)) * 100))
 
-        # Leave metrics (if peopleflow_leave / hr_holidays installed)
+        # Leave metrics & pending approvals
         on_leave_today = 0
         pending_leaves = 0
         recent_leaves = []
+        pending_approvals = []
         has_leave = 'hr.leave' in self.env
         if has_leave:
             Leave = self.env['hr.leave'].sudo()
@@ -65,7 +70,16 @@ class ExecutiveDashboard(models.TransientModel):
                 ('date_from', '<=', today_end),
                 ('date_to', '>=', today_start),
             ])
+            pending_recs = Leave.search(lv_base + [('state', 'in', ['confirm', 'validate1'])], order='create_date desc', limit=5)
             pending_leaves = Leave.search_count(lv_base + [('state', 'in', ['confirm', 'validate1'])])
+            for lv in pending_recs:
+                pending_approvals.append({
+                    'id': lv.id,
+                    'employee': lv.employee_id.name,
+                    'type': lv.holiday_status_id.name,
+                    'date': lv.request_date_from.strftime('%b %d, %Y') if lv.request_date_from else '',
+                    'days': round(lv.number_of_days or 0.0, 1),
+                })
             for lv in Leave.search(lv_base, order='create_date desc', limit=5):
                 recent_leaves.append({
                     'id': lv.id,
@@ -74,12 +88,43 @@ class ExecutiveDashboard(models.TransientModel):
                     'days': round(lv.number_of_days or 0.0, 1),
                     'state': lv.state,
                 })
+        leave_pct = min(100, int(round((on_leave_today / (active_count or 1)) * 100)))
 
-        # Recruitment metrics (if peopleflow_recruitment / hr_recruitment installed)
+        # 6-month Attendance vs Leave trend
+        monthly_chart = []
+        max_val = 1
+        raw_months = []
+        for offset in range(5, -1, -1):
+            m_date = (today.replace(day=1) - relativedelta(months=offset))
+            m_start = datetime.combine(m_date, time.min)
+            m_end = datetime.combine((m_date + relativedelta(months=1)) - timedelta(days=1), time.max)
+            att_cnt = 0
+            lv_cnt = 0
+            if has_attendance:
+                att_dom = [('check_in', '>=', m_start), ('check_in', '<=', m_end)]
+                if not is_hr_officer:
+                    att_dom.append(('employee_id.user_id', '=', self.env.uid))
+                att_cnt = self.env['hr.attendance'].sudo().search_count(att_dom)
+            if has_leave:
+                lv_dom = [('state', '=', 'validate'), ('date_from', '>=', m_start), ('date_from', '<=', m_end)]
+                if not is_hr_officer:
+                    lv_dom.append(('employee_id.user_id', '=', self.env.uid))
+                lv_cnt = self.env['hr.leave'].sudo().search_count(lv_dom)
+            max_val = max(max_val, att_cnt, lv_cnt)
+            raw_months.append({'label': m_date.strftime('%b'), 'att': att_cnt, 'lv': lv_cnt})
+        for m in raw_months:
+            monthly_chart.append({
+                'label': m['label'],
+                'att': m['att'],
+                'lv': m['lv'],
+                'att_h': int(round((m['att'] / max_val) * 100)) if m['att'] else 6,
+                'lv_h': int(round((m['lv'] / max_val) * 100)) if m['lv'] else 6,
+            })
+
+        # Recruitment metrics
         open_vacancies = 0
         active_applications = 0
         upcoming_interviews = []
-        pipeline_dist = []
         has_recruitment = 'hr.applicant' in self.env
         if has_recruitment:
             Job = self.env['hr.job'].sudo()
@@ -88,17 +133,7 @@ class ExecutiveDashboard(models.TransientModel):
                 open_vacancies = Job.search_count([('recruitment_status', '=', 'open')])
             else:
                 open_vacancies = Job.search_count([('no_of_recruitment', '>', 0)])
-            apps = Applicant.search([('active', '=', True)])
-            active_applications = len(apps)
-            stage_map = {}
-            for app in apps:
-                sname = app.stage_id.name or 'Unstaged'
-                stage_map[sname] = stage_map.get(sname, 0) + 1
-            total_apps = len(apps) or 1
-            pipeline_dist = [
-                {'name': k, 'count': v, 'pct': int(round((v / total_apps) * 100))}
-                for k, v in stage_map.items()
-            ][:6]
+            active_applications = Applicant.search_count([('active', '=', True)])
 
             if 'peopleflow.recruitment.interview' in self.env:
                 Interview = self.env['peopleflow.recruitment.interview'].sudo()
@@ -106,29 +141,31 @@ class ExecutiveDashboard(models.TransientModel):
                     ('state', '=', 'scheduled'),
                     ('interview_date', '>=', today_start),
                     ('interview_date', '<=', today_start + timedelta(days=14)),
-                ], order='interview_date asc', limit=5):
+                ], order='interview_date asc', limit=4):
                     upcoming_interviews.append({
                         'id': iv.id,
                         'title': iv.name,
                         'candidate': iv.applicant_id.partner_name or iv.applicant_id.display_name,
-                        'date': iv.interview_date.strftime('%Y-%m-%d %H:%M') if iv.interview_date else '',
+                        'date': iv.interview_date.strftime('%b %d, %H:%M') if iv.interview_date else '',
                     })
+        pipeline_pct = min(100, active_applications * 10) if active_applications else 0
 
         # Recent hires
         recent_hires = []
         if is_hr_officer:
-            for emp in Employee.search([('active', '=', True)], order='create_date desc', limit=5):
+            for emp in Employee.search([('active', '=', True)], order='create_date desc', limit=4):
                 recent_hires.append({
                     'id': emp.id,
                     'name': emp.name,
                     'code': emp.employee_code or '',
                     'department': emp.department_id.name or '-',
-                    'job': emp.job_id.name or '-',
+                    'job': emp.job_id.name or 'Team Member',
                 })
 
         return {
             'user_name': self.env.user.name,
             'company_name': self.env.company.name,
+            'current_year': today.year,
             'today_str': today.strftime('%A, %B %d, %Y'),
             'is_hr_officer': is_hr_officer,
             'modules': {
@@ -138,16 +175,21 @@ class ExecutiveDashboard(models.TransientModel):
             },
             'kpis': {
                 'total_employees': total_emps,
-                'active_employees': len(active_emps),
+                'active_employees': active_count,
+                'active_pct': active_pct,
                 'present_today': present_today,
+                'present_pct': present_pct,
                 'late_today': late_today,
                 'on_leave_today': on_leave_today,
                 'pending_leaves': pending_leaves,
+                'leave_pct': leave_pct,
                 'open_vacancies': open_vacancies,
                 'active_applications': active_applications,
+                'pipeline_pct': pipeline_pct,
             },
             'dept_distribution': dept_dist,
-            'pipeline_dist': pipeline_dist,
+            'monthly_chart': monthly_chart,
+            'pending_approvals': pending_approvals,
             'recent_hires': recent_hires,
             'recent_leaves': recent_leaves,
             'upcoming_interviews': upcoming_interviews,

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Attendance Section under PeopleFlow Root Menu -->
+    <!-- Time & Attendance Section under PeopleFlow Root Menu -->
     <menuitem
         id="menu_peopleflow_attendance_root"
-        name="Attendance"
+        name="Time &amp; Attendance"
         parent="peopleflow_employee.menu_peopleflow_root"
-        sequence="40"
+        sequence="20"
         groups="group_peopleflow_attendance_employee"
     />
 
     <menuitem
         id="menu_peopleflow_attendance_dashboard"
-        name="Dashboard"
+        name="Attendance Overview"
         parent="menu_peopleflow_attendance_root"
         action="action_peopleflow_attendance_owl_dashboard"
         sequence="10"

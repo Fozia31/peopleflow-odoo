@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="peopleflow_employee.SidebarIcon">
+        <svg class="pf-sb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <t t-if="icon === 'layout-dashboard'">
+                <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+            </t>
+            <t t-elif="icon === 'users'">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </t>
+            <t t-elif="icon === 'building'">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <path d="M9 22v-4h6v4"/>
+                <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
+            </t>
+            <t t-elif="icon === 'briefcase'">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </t>
+            <t t-elif="icon === 'clock'">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </t>
+            <t t-elif="icon === 'list-checks'">
+                <path d="m3 17 2 2 4-4"/>
+                <path d="m3 7 2 2 4-4"/>
+                <path d="M13 6h8M13 12h8M13 18h8"/>
+            </t>
+            <t t-elif="icon === 'bar-chart'">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+            </t>
+            <t t-elif="icon === 'calendar'">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </t>
+            <t t-elif="icon === 'send'">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </t>
+            <t t-elif="icon === 'check-circle'">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+            </t>
+            <t t-elif="icon === 'calendar-days'">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+            </t>
+            <t t-elif="icon === 'sliders'">
+                <line x1="4" y1="21" x2="4" y2="14"/>
+                <line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/>
+                <line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/>
+                <line x1="9" y1="8" x2="15" y2="8"/>
+                <line x1="17" y1="16" x2="23" y2="16"/>
+            </t>
+            <t t-elif="icon === 'trending-up'">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+            </t>
+            <t t-elif="icon === 'megaphone'">
+                <path d="m3 11 18-5v12L3 14v-3z"/>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+            </t>
+            <t t-elif="icon === 'user-check'">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <polyline points="16 11 18 13 22 9"/>
+            </t>
+            <t t-elif="icon === 'message-square'">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </t>
+            <t t-elif="icon === 'star'">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </t>
+            <t t-else="">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </t>
+        </svg>
+    </t>
+
+    <t t-name="peopleflow_employee.Sidebar">
+        <!-- Mobile Trigger -->
+        <button type="button"
+            class="pf-sb-mobile-trigger"
+            aria-label="Open PeopleFlow Menu"
+            t-on-click="toggleMobile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+
+        <!-- Mobile Backdrop -->
+        <div t-if="state.mobileOpen" class="pf-sb-backdrop" t-on-click="closeMobile"/>
+
+        <aside t-attf-class="pf-sidebar {{ state.collapsed ? 'is-collapsed' : '' }} {{ state.mobileOpen ? 'is-mobile-open' : '' }}"
+            aria-label="PeopleFlow Navigation">
+            <div class="pf-sb-head">
+                <div class="pf-sb-brand" t-if="!state.collapsed">
+                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="32" height="32" rx="8" fill="#172321"/>
+                        <path d="M9.5 22V10H15.5C18.2614 10 20.5 12.2386 20.5 15C20.5 17.7614 18.2614 20 15.5 20H12.75V22H9.5Z" fill="#FFFFFF"/>
+                        <circle cx="22.5" cy="20.5" r="3" fill="#2AB2A7"/>
+                    </svg>
+                    <span>PeopleFlow</span>
+                </div>
+                <button type="button"
+                    class="pf-sb-collapse"
+                    t-att-title="state.collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+                    aria-label="Toggle Sidebar"
+                    t-on-click="toggleCollapse">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <t t-if="state.collapsed">
+                            <polyline points="13 17 18 12 13 7"/>
+                            <polyline points="6 17 11 12 6 7"/>
+                        </t>
+                        <t t-else="">
+                            <polyline points="11 17 6 12 11 7"/>
+                            <polyline points="18 17 13 12 18 7"/>
+                        </t>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="pf-sb-nav">
+                <t t-foreach="state.sections" t-as="section" t-key="section.key">
+                    <div class="pf-sb-group">
+                        <div t-if="!state.collapsed" class="pf-sb-group-label" t-esc="section.name"/>
+                        <t t-foreach="section.items" t-as="item" t-key="item.key">
+                            <button type="button"
+                                t-attf-class="pf-sb-link {{ isActive(item) ? 'is-active' : '' }}"
+                                t-att-title="state.collapsed ? item.name : ''"
+                                t-on-click="() => this.onSelectMenu(item)">
+                                <t t-call="peopleflow_employee.SidebarIcon">
+                                    <t t-set="icon" t-value="item.icon"/>
+                                </t>
+                                <span t-if="!state.collapsed" class="pf-sb-text" t-esc="item.name"/>
+                            </button>
+                        </t>
+                    </div>
+                </t>
+            </nav>
+        </aside>
+    </t>
+
+    <t t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//ActionContainer" position="replace">
+            <div t-attf-class="pf-wc-shell {{ isPeopleFlowApp ? 'is-pf-app' : '' }}">
+                <PeopleFlowSidebar t-if="isPeopleFlowApp"/>
+                <div class="pf-wc-main">
+                    <ActionContainer/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

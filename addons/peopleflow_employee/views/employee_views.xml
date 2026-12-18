@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Employees Directory OWL Client Action -->
+    <record id="action_peopleflow_employees_directory" model="ir.actions.client">
+        <field name="name">Employees</field>
+        <field name="tag">peopleflow_employee.employees_directory</field>
+    </record>
+
+    <!-- Departments Directory OWL Client Action -->
+    <record id="action_peopleflow_departments_directory" model="ir.actions.client">
+        <field name="name">Departments</field>
+        <field name="tag">peopleflow_employee.departments_directory</field>
+    </record>
+
+    <!-- Job Positions Directory OWL Client Action -->
+    <record id="action_peopleflow_jobs_directory" model="ir.actions.client">
+        <field name="name">Job Positions</field>
+        <field name="tag">peopleflow_employee.jobs_directory</field>
+    </record>
+
     <!-- Inherit Employee Form View -->
     <record id="view_employee_form_inherit_peopleflow" model="ir.ui.view">
         <field name="name">hr.employee.form.inherit.peopleflow</field>
@@ -15,6 +33,12 @@
                     <span class="badge rounded-pill text-bg-success" invisible="not active">Active</span>
                     <span class="badge rounded-pill text-bg-secondary" invisible="active">Archived</span>
                 </div>
+            </xpath>
+            <xpath expr="//page[@name='work_information']//group[.//field[@name='department_id']]" position="attributes">
+                <attribute name="string">Employment Information</attribute>
+            </xpath>
+            <xpath expr="//page[@name='work_information']//group[.//field[@name='address_id']]" position="attributes">
+                <attribute name="string">Work Information</attribute>
             </xpath>
             <xpath expr="//field[@name='parent_id']" position="after">
                 <field name="joining_date"/>
@@ -50,6 +74,9 @@
             <xpath expr="//list/field[@name='work_email']" position="attributes">
                 <attribute name="optional">show</attribute>
             </xpath>
+            <xpath expr="//list/field[@name='work_email']" position="after">
+                <field name="joining_date" optional="show"/>
+            </xpath>
             <xpath expr="//list/field[@name='active']" position="attributes">
                 <attribute name="column_invisible">False</attribute>
                 <attribute name="optional">show</attribute>
@@ -66,6 +93,7 @@
         <field name="arch" type="xml">
             <xpath expr="//search/field[@name='name']" position="after">
                 <field name="employee_code"/>
+                <field name="joining_date"/>
             </xpath>
             <xpath expr="//search/filter[@name='inactive']" position="before">
                 <filter string="Active" name="active_employees" domain="[('active', '=', True)]"/>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="peopleflow_employee.DepartmentsDirectory">
+        <div class="pf-shell o_action">
+            <!-- Header -->
+            <div class="pf-topbar">
+                <div>
+                    <h1 class="pf-topbar-title">Departments</h1>
+                    <p class="pf-topbar-sub">Organize teams, reporting lines, and department managers.</p>
+                </div>
+                <div class="pf-topbar-actions">
+                    <button type="button"
+                            class="pf-btn pf-btn-ghost"
+                            t-on-click="() => this.openNativeView()">
+                        Native View
+                    </button>
+                    <button t-if="state.data.permissions.can_create"
+                            type="button"
+                            class="pf-btn pf-btn-primary"
+                            t-on-click="() => this.addDepartment()">
+                        + Add Department
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="pf-kpi-row mb-3">
+                <div class="pf-kpi-card" t-on-click="() => { state.status = 'all'; onFilterChange(); }">
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Total Departments</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                <path d="M9 22v-4h6v4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.stats.total"/>
+                </div>
+
+                <div class="pf-kpi-card is-success" t-on-click="() => { state.status = 'active'; onFilterChange(); }">
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Active Departments</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.stats.active"/>
+                </div>
+
+                <div class="pf-kpi-card is-warning" t-on-click="() => { state.status = 'inactive'; onFilterChange(); }">
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Archived Departments</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.stats.inactive"/>
+                </div>
+
+                <div class="pf-kpi-card is-info">
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Assigned Employees</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.stats.assigned_employees"/>
+                </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="pf-panel mb-3">
+                <div class="pf-emp-toolbar">
+                    <div class="pf-search-box pf-emp-search">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text"
+                               placeholder="Search by department or manager..."
+                               t-model="state.search"
+                               t-on-keyup="onSearchKeyup"/>
+                    </div>
+
+                    <select class="pf-select" t-model="state.status" t-on-change="onFilterChange" aria-label="Filter by Status">
+                        <option value="active">Active Only</option>
+                        <option value="inactive">Archived / Inactive</option>
+                        <option value="all">All Statuses</option>
+                    </select>
+
+                    <button t-if="hasActiveFilters"
+                            type="button"
+                            class="pf-btn pf-btn-ghost pf-btn-sm"
+                            t-on-click="clearFilters">
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Directory Table -->
+            <div class="pf-panel pf-emp-table-panel">
+                <div t-if="!state.data.departments.length and !state.loading" class="pf-empty">
+                    No departments match your current filters.
+                </div>
+
+                <div t-else="" class="pf-table-wrap">
+                    <table class="pf-dir-table">
+                        <thead>
+                            <tr>
+                                <th>Department</th>
+                                <th>Parent Department</th>
+                                <th>Manager</th>
+                                <th>Employees</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.data.departments" t-as="dept" t-key="dept.id">
+                                <tr class="pf-dir-row" t-on-click="() => this.openDepartment(dept.id)">
+                                    <td>
+                                        <div class="pf-emp-name" t-esc="dept.name"/>
+                                        <div t-if="dept.parent_name" class="pf-emp-subcode" t-esc="dept.complete_name"/>
+                                    </td>
+                                    <td t-esc="dept.parent_name or '—'"/>
+                                    <td t-esc="dept.manager_name or '—'"/>
+                                    <td>
+                                        <span class="pf-code-chip"><t t-esc="dept.employee_count"/></span>
+                                    </td>
+                                    <td>
+                                        <span t-if="dept.active" class="pf-status-badge is-active">Active</span>
+                                        <span t-else="" class="pf-status-badge is-inactive">Archived</span>
+                                    </td>
+                                    <td class="text-end" t-on-click.stop="">
+                                        <div class="pf-row-actions">
+                                            <button type="button"
+                                                    class="pf-btn pf-btn-ghost pf-btn-sm"
+                                                    t-on-click="(ev) => this.openDepartmentEmployees(dept, ev)">
+                                                Employees
+                                            </button>
+                                            <button type="button"
+                                                    class="pf-btn pf-btn-ghost pf-btn-sm"
+                                                    t-on-click="() => this.openDepartment(dept.id)">
+                                                View
+                                            </button>
+                                            <button t-if="state.data.permissions.can_write"
+                                                    type="button"
+                                                    class="pf-btn pf-btn-ghost pf-btn-sm"
+                                                    t-on-click="(ev) => this.toggleArchive(dept, ev)">
+                                                <t t-if="dept.active">Archive</t>
+                                                <t t-else="">Restore</t>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div t-if="state.data.total_filtered > 0" class="pf-pagination">
+                    <span class="pf-page-info">
+                        Showing <strong t-esc="pageStart"/>–<strong t-esc="pageEnd"/> of <strong t-esc="state.data.total_filtered"/> departments
+                    </span>
+                    <div class="pf-page-controls">
+                        <button type="button"
+                                class="pf-btn pf-btn-ghost pf-btn-sm"
+                                t-att-disabled="state.page &lt;= 1"
+                                t-on-click="prevPage">
+                            Previous
+                        </button>
+                        <span class="pf-page-num">Page <t t-esc="state.page"/> of <t t-esc="totalPages"/></span>
+                        <button type="button"
+                                class="pf-btn pf-btn-ghost pf-btn-sm"
+                                t-att-disabled="state.page &gt;= totalPages"
+                                t-on-click="nextPage">
+                            Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

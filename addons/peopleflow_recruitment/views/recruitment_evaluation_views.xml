@@ -9,8 +9,29 @@
                 <field name="interview_id"/>
                 <field name="evaluator_id"/>
                 <field name="overall_score"/>
-                <field name="recommendation" widget="badge"/>
+                <field name="recommendation" widget="badge"
+                       decoration-success="recommendation in ('strong_yes', 'yes')"
+                       decoration-warning="recommendation == 'neutral'"
+                       decoration-danger="recommendation == 'no'"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_peopleflow_evaluation_search" model="ir.ui.view">
+        <field name="name">peopleflow.recruitment.evaluation.search</field>
+        <field name="model">peopleflow.recruitment.evaluation</field>
+        <field name="arch" type="xml">
+            <search string="Search Evaluations">
+                <field name="applicant_id"/>
+                <field name="evaluator_id"/>
+                <filter string="Recommended" name="recommended" domain="[('recommendation', 'in', ['strong_yes', 'yes'])]"/>
+                <filter string="Neutral" name="neutral" domain="[('recommendation', '=', 'neutral')]"/>
+                <filter string="Not Recommended" name="not_recommended" domain="[('recommendation', '=', 'no')]"/>
+                <group>
+                    <filter string="Recommendation" name="group_rec" context="{'group_by': 'recommendation'}"/>
+                    <filter string="Evaluator" name="group_eval" context="{'group_by': 'evaluator_id'}"/>
+                </group>
+            </search>
         </field>
     </record>
 

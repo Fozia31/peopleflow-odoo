@@ -4,21 +4,25 @@
 // ============================================================================
 
 :root {
-    --pf-navy: #14243a;
-    --pf-navy-2: #1d3553;
-    --pf-emerald: #176b50;
-    --pf-emerald-hover: #12553f;
-    --pf-bg: #f7f9fc;
+    --pf-turq: #2ab2a7;
+    --pf-turq-dark: #218f87;
+    --pf-turq-soft: #e9f7f5;
+    --pf-charcoal: #101817;
+    --pf-navy: #101817;
+    --pf-navy-2: #1c2826;
+    --pf-emerald: #2ab2a7;
+    --pf-emerald-hover: #218f87;
+    --pf-bg: #f7faf9;
     --pf-card: #ffffff;
-    --pf-text: #172033;
-    --pf-text-muted: #64748b;
-    --pf-border: #e7edf3;
+    --pf-text: #172321;
+    --pf-text-muted: #71817f;
+    --pf-border: #e5ecea;
     --pf-success: #16845b;
     --pf-warning: #d99a27;
     --pf-danger: #d84c4c;
-    --pf-info: #3578c7;
-    --pf-radius: 8px;
-    --pf-radius-lg: 10px;
+    --pf-info: #2ab2a7;
+    --pf-radius: 6px;
+    --pf-radius-lg: 8px;
 }
 
 .pf-shell {
@@ -34,33 +38,51 @@
         padding: 1rem;
     }
 
-    // Top Header Bar
+    // Minimalist Topbar (Flex-inspired)
     .pf-topbar {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
         gap: 1rem;
-        background-color: var(--pf-navy);
-        color: #ffffff;
-        padding: 1.25rem 1.5rem;
-        border-radius: var(--pf-radius-lg);
         margin-bottom: 1.25rem;
-        border-bottom: 3px solid var(--pf-emerald);
     }
 
     .pf-topbar-title {
         margin: 0;
-        font-size: 1.35rem;
+        font-size: 1.45rem;
         font-weight: 700;
         letter-spacing: -0.02em;
-        color: #ffffff;
+        color: var(--pf-text);
     }
 
     .pf-topbar-sub {
-        margin: 0.2rem 0 0;
-        font-size: 0.82rem;
-        color: #cbd5e1;
+        margin: 0.15rem 0 0;
+        font-size: 0.8rem;
+        color: var(--pf-text-muted);
+    }
+
+    .pf-search-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--pf-card);
+        border: 1px solid var(--pf-border);
+        border-radius: 8px;
+        padding: 0.42rem 0.85rem;
+        min-width: 260px;
+
+        i { color: var(--pf-text-muted); font-size: 0.85rem; }
+        input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 0.84rem;
+            color: var(--pf-text);
+            width: 100%;
+        }
+
+        @media (max-width: 640px) { min-width: 100%; }
     }
 
     .pf-topbar-actions {
@@ -75,22 +97,22 @@
         padding: 0.42rem 0.75rem;
         font-size: 0.82rem;
         border-radius: var(--pf-radius);
-        border: 1px solid #334e6f;
-        background-color: var(--pf-navy-2);
-        color: #ffffff;
+        border: 1px solid var(--pf-border);
+        background-color: var(--pf-card);
+        color: var(--pf-text);
 
         &:focus-visible {
-            outline: 2px solid var(--pf-emerald);
+            outline: 2px solid var(--pf-turq);
             outline-offset: 2px;
         }
     }
 
     .pf-seg-group {
         display: inline-flex;
-        background: var(--pf-navy-2);
+        background: var(--pf-bg);
         padding: 3px;
         border-radius: var(--pf-radius);
-        border: 1px solid #2b4668;
+        border: 1px solid var(--pf-border);
     }
 
     .pf-seg-btn {
@@ -99,12 +121,12 @@
         padding: 0.32rem 0.7rem;
         font-size: 0.8rem;
         font-weight: 600;
-        color: #cbd5e1;
-        border-radius: 6px;
+        color: var(--pf-text-muted);
+        border-radius: 4px;
         cursor: pointer;
 
         &.is-active {
-            background: var(--pf-emerald);
+            background: var(--pf-turq);
             color: #ffffff;
         }
     }
@@ -147,10 +169,13 @@
     }
 
     .pf-btn-ghost {
-        background-color: transparent;
-        border-color: #3a5577;
-        color: #e2e8f0;
-        &:hover:not(:disabled) { background-color: var(--pf-navy-2); }
+        background-color: var(--pf-card);
+        border-color: var(--pf-border);
+        color: var(--pf-text);
+        &:hover:not(:disabled) {
+            background-color: var(--pf-turq-soft);
+            border-color: var(--pf-turq);
+        }
     }
 
     .pf-btn-outline {
@@ -434,5 +459,468 @@
         text-align: center;
         color: var(--pf-text-muted);
         font-size: 0.84rem;
+    }
+
+    // Flex-inspired KPI Ring & Vertical Chart & 2-Col Dept Grid
+    .pf-kpi-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+        @media (max-width: 1100px) { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 576px) { grid-template-columns: 1fr; }
+    }
+
+    .pf-kpi-flex {
+        background: var(--pf-card);
+        border: 1px solid var(--pf-border);
+        border-radius: 10px;
+        padding: 1rem 1.15rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            border-color: var(--pf-turq);
+            box-shadow: 0 4px 14px rgba(16, 24, 23, 0.05);
+        }
+
+        .pf-kf-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--pf-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pf-turq-dark);
+            font-size: 0.85rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .pf-kf-lbl {
+            font-size: 0.78rem;
+            color: var(--pf-text-muted);
+            font-weight: 500;
+        }
+
+        .pf-kf-val {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--pf-text);
+            line-height: 1.15;
+            margin-top: 0.15rem;
+        }
+    }
+
+    .pf-ring-wrap {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        svg { transform: rotate(-90deg); }
+        .pf-ring-bg { fill: none; stroke: var(--pf-border); stroke-width: 5; }
+        .pf-ring-fg { fill: none; stroke: var(--pf-turq); stroke-width: 5; stroke-linecap: round; }
+        .pf-ring-fg.is-amber { stroke: #f28b3c; }
+        .pf-ring-txt {
+            position: absolute;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--pf-text);
+        }
+    }
+
+    .pf-vchart {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0.85rem;
+        align-items: end;
+        height: 185px;
+        padding-top: 1rem;
+    }
+
+    .pf-vc-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+    }
+
+    .pf-vc-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        flex: 1;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pf-vc-track {
+        width: 14px;
+        height: 100%;
+        background: #f3f7f6;
+        border-radius: 4px;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+    }
+
+    .pf-vc-fill {
+        width: 100%;
+        border-radius: 4px;
+        &.is-turq { background: var(--pf-turq); }
+        &.is-amber { background: #f28b3c; }
+    }
+
+    .pf-vc-lbl,
+    .pf-vc-label {
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--pf-text-muted);
+        font-weight: 500;
+    }
+
+    .pf-topbar-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .pf-kpi-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .pf-quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        background: var(--pf-card);
+        border: 1px solid var(--pf-border);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+    }
+
+    .pf-qa-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--pf-text-muted);
+    }
+
+    .pf-qa-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .pf-dept-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 1.35rem;
+        @media (max-width: 576px) { grid-template-columns: 1fr; }
+    }
+
+    .pf-feed-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.65rem 0;
+        border-bottom: 1px solid #f2f6f5;
+        &:last-child { border-bottom: none; }
+    }
+
+    .pf-feed-left {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 0;
+    }
+
+    .pf-feed-ico {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--pf-turq-soft);
+        color: var(--pf-turq-dark);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+}
+
+// ============================================================================
+// Consistent PeopleFlow Theme for All Internal Odoo Views (List, Form, Kanban)
+// Strictly scoped to .o_web_client:has(.pf-sidebar)
+// ============================================================================
+.o_web_client:has(.pf-sidebar) {
+    .o_action_manager {
+        background-color: #f7faf9;
+    }
+
+    // Control Panel (Breadcrumbs, Page Title, Search, Primary Actions)
+    .o_control_panel {
+        background-color: #ffffff !important;
+        border-bottom: 1px solid #e5ecea !important;
+        padding: 0.75rem 1.5rem !important;
+
+        .breadcrumb-item,
+        .o_breadcrumb .active {
+            color: #172321;
+            font-weight: 600;
+        }
+
+        .breadcrumb-item a {
+            color: #71817f;
+            &:hover { color: #218f87; }
+        }
+
+        .o_searchview {
+            border: 1px solid #e5ecea !important;
+            border-radius: 8px !important;
+            background-color: #f7faf9 !important;
+            padding: 0.25rem 0.6rem;
+
+            &:focus-within {
+                border-color: #2ab2a7 !important;
+                background-color: #ffffff !important;
+            }
+        }
+    }
+
+    // Primary & Secondary Action Buttons
+    .btn-primary,
+    .o_form_button_save,
+    .o_list_button_add,
+    .o-kanban-button-new {
+        background-color: #2ab2a7 !important;
+        border-color: #2ab2a7 !important;
+        color: #ffffff !important;
+        border-radius: 6px !important;
+        font-weight: 500;
+
+        &:hover,
+        &:focus {
+            background-color: #218f87 !important;
+            border-color: #218f87 !important;
+        }
+    }
+
+    .btn-secondary,
+    .o_form_button_cancel {
+        background-color: #ffffff !important;
+        border: 1px solid #e5ecea !important;
+        color: #172321 !important;
+        border-radius: 6px !important;
+
+        &:hover {
+            background-color: #f7faf9 !important;
+            border-color: #2ab2a7 !important;
+            color: #218f87 !important;
+        }
+    }
+
+    .btn-link,
+    a:not(.btn):not(.nav-link):not(.dropdown-item) {
+        color: #218f87;
+    }
+
+    // List / Table Views
+    .o_list_view {
+        background-color: #f7faf9;
+
+        .o_list_renderer {
+            padding: 1rem 1.5rem;
+        }
+
+        .o_list_table {
+            background-color: #ffffff;
+            border: 1px solid #e5ecea;
+            border-radius: 8px;
+            overflow: hidden;
+
+            thead th {
+                background-color: #f7faf9 !important;
+                color: #71817f !important;
+                font-size: 0.74rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                border-bottom: 1px solid #e5ecea !important;
+                padding-top: 0.7rem;
+                padding-bottom: 0.7rem;
+            }
+
+            tbody tr.o_data_row {
+                border-bottom: 1px solid #f0f5f4;
+                transition: background-color 0.12s ease;
+
+                &:hover {
+                    background-color: #e9f7f5 !important;
+                }
+            }
+        }
+    }
+
+    // Kanban Views
+    .o_kanban_view {
+        background-color: #f7faf9 !important;
+
+        .o_kanban_record {
+            background-color: #ffffff !important;
+            border: 1px solid #e5ecea !important;
+            border-radius: 8px !important;
+            box-shadow: none !important;
+            transition: border-color 0.15s ease;
+
+            &:hover {
+                border-color: #2ab2a7 !important;
+            }
+        }
+    }
+
+    // Form Views
+    .o_form_view {
+        background-color: #f7faf9 !important;
+
+        .o_form_statusbar {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e5ecea !important;
+            padding: 0.5rem 1.5rem !important;
+
+            .o_statusbar_status .btn.o_arrow_button_current {
+                background-color: #e9f7f5 !important;
+                color: #218f87 !important;
+                border-color: #2ab2a7 !important;
+                font-weight: 600;
+            }
+        }
+
+        .o_form_sheet_bg {
+            background-color: #f7faf9 !important;
+            padding: 1.25rem 1.5rem !important;
+        }
+
+        .o_form_sheet {
+            background-color: #ffffff !important;
+            border: 1px solid #e5ecea !important;
+            border-radius: 10px !important;
+            box-shadow: 0 1px 3px rgba(16, 24, 23, 0.04) !important;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #218f87 !important;
+            border-bottom: 2px solid #2ab2a7 !important;
+            font-weight: 600;
+        }
+    }
+
+    // Badges & Pills
+    .text-bg-primary,
+    .badge.bg-primary {
+        background-color: #2ab2a7 !important;
+        color: #ffffff !important;
+    }
+
+    // Calendar, Pivot, and Graph Views (Leave Calendar, Attendance/Leave Reports)
+    .o_calendar_view,
+    .o_pivot_view,
+    .o_graph_view {
+        background-color: #f7faf9 !important;
+    }
+
+    .o_calendar_container,
+    .o_pivot,
+    .o_graph_renderer {
+        background-color: #ffffff !important;
+        border: 1px solid #e5ecea !important;
+        border-radius: 10px !important;
+        margin: 1.25rem 1.5rem !important;
+        padding: 1rem !important;
+        box-shadow: 0 1px 3px rgba(16, 24, 23, 0.04);
+    }
+
+    .o_calendar_renderer {
+        .fc-day-today {
+            background-color: #e9f7f5 !important;
+        }
+
+        .fc-col-header-cell-cushion,
+        .fc-daygrid-day-number {
+            color: #172321;
+            font-weight: 600;
+        }
+
+        .fc-button-primary {
+            background-color: #ffffff !important;
+            border-color: #e5ecea !important;
+            color: #172321 !important;
+
+            &.fc-button-active,
+            &:hover {
+                background-color: #e9f7f5 !important;
+                border-color: #2ab2a7 !important;
+                color: #218f87 !important;
+            }
+        }
+    }
+
+    .o_pivot table {
+        th {
+            background-color: #f7faf9 !important;
+            color: #172321 !important;
+            border-color: #e5ecea !important;
+        }
+
+        td {
+            border-color: #f0f5f4 !important;
+        }
+    }
+
+    // Control Panel View Switcher & Kanban Column Polish
+    .o_control_panel .o_cp_switch_buttons .btn.active {
+        background-color: #e9f7f5 !important;
+        color: #218f87 !important;
+        border-color: #2ab2a7 !important;
+    }
+
+    .o_kanban_view {
+        padding: 1rem 1.25rem !important;
+
+        .o_kanban_group {
+            background-color: #ffffff;
+            border: 1px solid #e5ecea;
+            border-radius: 10px;
+            padding: 0.5rem 0.65rem;
+            margin-right: 0.75rem;
+
+            .o_kanban_header {
+                border-bottom: 2px solid #e9f7f5;
+                padding-bottom: 0.5rem;
+                margin-bottom: 0.65rem;
+            }
+        }
+
+        .o_kanban_record {
+            border-radius: 8px !important;
+            padding: 0.8rem 0.9rem !important;
+            box-shadow: 0 1px 2px rgba(16, 24, 23, 0.03) !important;
+        }
     }
 }

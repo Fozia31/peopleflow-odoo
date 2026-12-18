@@ -95,6 +95,10 @@ export class PeopleFlowLeaveDashboard extends Component {
             views: [[false, "form"]],
         });
     }
+
+    openCalendar() {
+        this.action.doAction("peopleflow_leave.action_peopleflow_leave_upcoming_report");
+    }
 }
 
 registry.category("actions").add("peopleflow_leave.dashboard", PeopleFlowLeaveDashboard);

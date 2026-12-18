@@ -5,8 +5,8 @@
             <!-- Topbar -->
             <div class="pf-topbar">
                 <div>
-                    <h1 class="pf-topbar-title">Attendance</h1>
-                    <p class="pf-topbar-sub">Daily presence and schedule compliance</p>
+                    <h1 class="pf-topbar-title">Attendance Overview</h1>
+                    <p class="pf-topbar-sub">Daily presence, worked hours, and schedule compliance.</p>
                 </div>
                 <div class="pf-topbar-actions">
                     <div class="pf-seg-group" role="group" aria-label="Date Range">
@@ -30,13 +30,22 @@
                             <option t-att-value="dept.id" t-esc="dept.name"/>
                         </t>
                     </select>
-                    <button type="button" class="pf-btn pf-btn-ghost" t-on-click="() => this.loadData()">
-                        <i class="fa fa-refresh"/> Refresh
+                    <button type="button"
+                        class="pf-btn pf-btn-ghost"
+                        t-on-click="() => this.openAttendanceList('Attendance Records', state.data.domains.all)">
+                        Records
+                    </button>
+                    <button type="button" class="pf-btn pf-btn-ghost" title="Refresh" aria-label="Refresh" t-on-click="() => this.loadData()">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <polyline points="1 20 1 14 7 14"/>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                        </svg>
                     </button>
                 </div>
             </div>
 
-            <!-- Self-Service Check-In / Check-Out Hero -->
+            <!-- Self-Service Check-In / Check-Out -->
             <div t-if="state.data.my_employee" class="pf-hero">
                 <div class="pf-hero-info">
                     <div t-attf-class="pf-dot {{ state.data.my_employee.attendance_state === 'checked_in' ? 'is-success' : 'is-muted' }}"/>
@@ -64,54 +73,82 @@
                         class="pf-btn pf-btn-primary"
                         t-att-disabled="state.busyCheckInOut"
                         t-on-click="onCheckIn">
-                        <i class="fa fa-sign-in"/> Check In
+                        Check In
                     </button>
                     <button t-else=""
                         type="button"
                         class="pf-btn pf-btn-danger"
                         t-att-disabled="state.busyCheckInOut"
                         t-on-click="onCheckOut">
-                        <i class="fa fa-sign-out"/> Check Out
+                        Check Out
                     </button>
                     <button type="button"
-                        class="pf-btn pf-btn-outline"
+                        class="pf-btn pf-btn-ghost"
                         t-on-click="() => this.openAttendanceList('My Attendance', state.data.domains.all)">
-                        <i class="fa fa-history"/> My History
+                        My History
                     </button>
                 </div>
             </div>
 
-            <!-- KPI Grid -->
-            <div class="pf-kpi-grid">
-                <div class="pf-kpi-card" t-on-click="openEmployees">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Total Employees</span><i class="fa fa-users pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.total_employees"/>
-                    <div class="pf-kpi-foot">Active workforce</div>
-                </div>
+            <!-- 4 Clean KPI Cards -->
+            <div class="pf-kpi-row mb-3">
                 <div class="pf-kpi-card is-success" t-on-click="() => this.openAttendanceList('Currently Checked In', state.data.domains.checked_in)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Checked In Now</span><i class="fa fa-sign-in pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Checked In Now</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.checked_in"/>
-                    <div class="pf-kpi-foot">Live on shift</div>
+                    <div class="pf-kpi-foot">Of <t t-esc="state.data.kpis.total_employees"/> active employees</div>
                 </div>
+
                 <div class="pf-kpi-card is-info" t-on-click="() => this.openAttendanceList('Present Attendances', state.data.domains.all)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Present</span><i class="fa fa-check-circle pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Present</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.present"/>
-                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.total_worked_hours"/>h worked</div>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.total_worked_hours"/>h worked total</div>
                 </div>
+
+                <div class="pf-kpi-card is-warning" t-on-click="() => this.openAttendanceList('Late Arrivals', state.data.domains.late)">
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Late Arrivals</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="pf-kpi-value" t-esc="state.data.kpis.late_arrivals"/>
+                    <div class="pf-kpi-foot"><t t-esc="state.data.kpis.incomplete"/> incomplete shift(s)</div>
+                </div>
+
                 <div class="pf-kpi-card" t-on-click="openEmployees">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Absent</span><i class="fa fa-user-times pf-kpi-icon"/></div>
+                    <div class="pf-kpi-head">
+                        <span class="pf-kpi-label">Absent</span>
+                        <span class="pf-kpi-icon-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <line x1="17" y1="8" x2="22" y2="13"/>
+                                <line x1="22" y1="8" x2="17" y2="13"/>
+                            </svg>
+                        </span>
+                    </div>
                     <div class="pf-kpi-value" t-esc="state.data.kpis.absent"/>
                     <div class="pf-kpi-foot">No check-in in range</div>
-                </div>
-                <div class="pf-kpi-card is-warning" t-on-click="() => this.openAttendanceList('Late Arrivals', state.data.domains.late)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Late Arrivals</span><i class="fa fa-clock-o pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.late_arrivals"/>
-                    <div class="pf-kpi-foot">Beyond grace period</div>
-                </div>
-                <div class="pf-kpi-card is-danger" t-on-click="() => this.openAttendanceList('Incomplete Attendances', state.data.domains.incomplete)">
-                    <div class="pf-kpi-top"><span class="pf-kpi-label">Incomplete</span><i class="fa fa-exclamation-triangle pf-kpi-icon"/></div>
-                    <div class="pf-kpi-value" t-esc="state.data.kpis.incomplete"/>
-                    <div class="pf-kpi-foot">Missing check-out</div>
                 </div>
             </div>
 
@@ -140,18 +177,18 @@
                     </div>
                 </div>
 
-                <div t-attf-class="pf-panel {{ state.data.is_officer ? '' : 'pf-span-all' }}">
-                    <div class="pf-panel-head">
+                <div t-attf-class="pf-panel pf-emp-table-panel {{ state.data.is_officer ? '' : 'pf-span-all' }}">
+                    <div class="pf-panel-head px-3 pt-3">
                         <h2>Recent Attendance Activity</h2>
                         <button type="button" class="pf-link-btn" t-on-click="() => this.openAttendanceList('Attendance Records', state.data.domains.all)">
-                            View all <i class="fa fa-arrow-right"/>
+                            View All
                         </button>
                     </div>
                     <div t-if="!state.data.recent_attendances.length" class="pf-empty">
                         No attendance records found for the selected filter.
                     </div>
                     <div t-else="" class="pf-table-wrap">
-                        <table class="pf-table">
+                        <table class="pf-dir-table">
                             <thead>
                                 <tr>
                                     <th>Employee</th>
@@ -164,19 +201,19 @@
                             </thead>
                             <tbody>
                                 <t t-foreach="state.data.recent_attendances" t-as="att" t-key="att.id">
-                                    <tr class="pf-row-click" t-on-click="() => this.openAttendanceRecord(att.id)">
+                                    <tr class="pf-dir-row" t-on-click="() => this.openAttendanceRecord(att.id)">
                                         <td>
-                                            <span class="fw-semibold" t-esc="att.employee_name"/>
-                                            <span t-if="att.employee_code" class="pf-code-chip ms-1" t-esc="att.employee_code"/>
+                                            <div class="pf-emp-name" t-esc="att.employee_name"/>
+                                            <div t-if="att.employee_code" class="pf-emp-subcode" t-esc="att.employee_code"/>
                                         </td>
-                                        <td t-esc="att.department_name"/>
+                                        <td t-esc="att.department_name or '—'"/>
                                         <td t-esc="att.check_in"/>
                                         <td t-esc="att.check_out or '—'"/>
                                         <td><t t-esc="att.worked_hours"/>h</td>
                                         <td>
-                                            <span t-if="att.status === 'checked_in'" class="pf-badge is-info">Checked In</span>
+                                            <span t-if="att.status === 'checked_in'" class="pf-status-badge is-active">Checked In</span>
                                             <span t-elif="att.status === 'incomplete'" class="pf-badge is-warning">Incomplete</span>
-                                            <span t-else="" class="pf-badge is-success">Checked Out</span>
+                                            <span t-else="" class="pf-status-badge is-inactive">Checked Out</span>
                                             <span t-if="att.is_late" class="pf-badge is-danger ms-1">Late <t t-esc="att.late_minutes"/>m</span>
                                         </td>
                                     </tr>

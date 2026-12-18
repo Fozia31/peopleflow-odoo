@@ -12,18 +12,18 @@
         <field name="view_mode">kanban,list,form,calendar,pivot,graph</field>
     </record>
 
-    <!-- Recruitment Section under PeopleFlow Root Menu -->
+    <!-- Talent Acquisition Section under PeopleFlow Root Menu -->
     <menuitem
         id="menu_peopleflow_recruitment_root"
-        name="Recruitment"
+        name="Talent Acquisition"
         parent="peopleflow_employee.menu_peopleflow_root"
-        sequence="60"
+        sequence="40"
         groups="group_peopleflow_recruitment_interviewer,group_peopleflow_recruitment_hr_manager"
     />
 
     <menuitem
         id="menu_peopleflow_recruitment_dashboard"
-        name="Dashboard"
+        name="Recruitment Overview"
         parent="menu_peopleflow_recruitment_root"
         action="action_peopleflow_recruitment_owl_dashboard"
         sequence="10"
@@ -40,7 +40,7 @@
 
     <menuitem
         id="menu_peopleflow_recruitment_applicants"
-        name="Applications"
+        name="Candidates &amp; Pipeline"
         parent="menu_peopleflow_recruitment_root"
         action="action_pf_recruitment_applicants"
         sequence="30"

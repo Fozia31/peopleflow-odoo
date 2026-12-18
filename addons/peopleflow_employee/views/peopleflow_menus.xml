@@ -20,7 +20,7 @@
 
     <menuitem
         id="menu_peopleflow_executive_dashboard"
-        name="Executive Dashboard"
+        name="HR Dashboard"
         parent="menu_peopleflow_overview"
         action="action_peopleflow_executive_dashboard"
         sequence="10"
@@ -29,10 +29,18 @@
 
     <!-- PEOPLE -->
     <menuitem
+        id="menu_peopleflow_people"
+        name="People"
+        parent="menu_peopleflow_root"
+        sequence="10"
+        groups="group_peopleflow_employee"
+    />
+
+    <menuitem
         id="menu_peopleflow_employees"
         name="Employees"
-        parent="menu_peopleflow_root"
-        action="hr.open_view_employee_list_my"
+        parent="menu_peopleflow_people"
+        action="action_peopleflow_employees_directory"
         sequence="10"
         groups="group_peopleflow_employee"
     />
@@ -40,8 +48,8 @@
     <menuitem
         id="menu_peopleflow_departments"
         name="Departments"
-        parent="menu_peopleflow_root"
-        action="hr.hr_department_tree_action"
+        parent="menu_peopleflow_people"
+        action="action_peopleflow_departments_directory"
         sequence="20"
         groups="group_peopleflow_employee"
     />
@@ -49,8 +57,8 @@
     <menuitem
         id="menu_peopleflow_jobs"
         name="Job Positions"
-        parent="menu_peopleflow_root"
-        action="hr.action_hr_job"
+        parent="menu_peopleflow_people"
+        action="action_peopleflow_jobs_directory"
         sequence="30"
         groups="group_peopleflow_employee"
     />

@@ -11,9 +11,36 @@
                 <field name="interview_type"/>
                 <field name="interview_date"/>
                 <field name="interviewer_ids" widget="many2many_tags"/>
-                <field name="state" widget="badge"/>
-                <field name="result" widget="badge"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'scheduled'"
+                       decoration-success="state == 'completed'"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="result" widget="badge"
+                       decoration-success="result == 'pass'"
+                       decoration-warning="result == 'hold'"
+                       decoration-danger="result == 'fail'"
+                       decoration-muted="result == 'pending'"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_peopleflow_interview_search" model="ir.ui.view">
+        <field name="name">peopleflow.recruitment.interview.search</field>
+        <field name="model">peopleflow.recruitment.interview</field>
+        <field name="arch" type="xml">
+            <search string="Search Interviews">
+                <field name="name"/>
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <filter string="Scheduled" name="scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Interview Type" name="group_type" context="{'group_by': 'interview_type'}"/>
+                    <filter string="Job Position" name="group_job" context="{'group_by': 'job_id'}"/>
+                </group>
+            </search>
         </field>
     </record>
 

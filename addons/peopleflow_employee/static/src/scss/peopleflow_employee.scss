@@ -1,4 +1,4 @@
-// Scoped PeopleFlow Employee UI enhancements using PeopleFlow Design System tokens
+// Scoped PeopleFlow Employee UI enhancements using Turquoise Design System tokens
 .pf-emp-code-badge {
     display: inline-flex;
     align-items: center;
@@ -7,9 +7,9 @@
     font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--pf-navy, #14243a);
-    background-color: #eef2f7;
-    border: 1px solid var(--pf-border, #e7edf3);
+    color: var(--pf-turq-dark, #218f87);
+    background-color: var(--pf-turq-soft, #e9f7f5);
+    border: 1px solid #bfeae6;
     border-radius: 999px;
 }
 
@@ -19,8 +19,171 @@
     padding: 0.1rem 0.45rem;
     font-size: 0.72rem;
     font-weight: 600;
-    color: var(--pf-emerald, #176b50);
-    background-color: #e8f5ef;
-    border: 1px solid #cce7db;
+    color: var(--pf-turq-dark, #218f87);
+    background-color: var(--pf-turq-soft, #e9f7f5);
+    border: 1px solid #bfeae6;
     border-radius: 4px;
+}
+
+// Employees Directory Workspace
+.pf-shell {
+    .pf-emp-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    .pf-emp-search {
+        flex: 1 1 240px;
+        min-width: 220px;
+    }
+
+    .pf-emp-table-panel {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .pf-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .pf-dir-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+        color: var(--pf-text, #172321);
+
+        thead th {
+            background-color: #f7faf9;
+            color: var(--pf-text-muted, #71817f);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--pf-border, #e5ecea);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 0.78rem 1rem;
+            border-bottom: 1px solid #f0f5f4;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        tbody tr.pf-dir-row {
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+
+            &:hover {
+                background-color: #e9f7f5;
+            }
+
+            &:last-child td {
+                border-bottom: none;
+            }
+        }
+    }
+
+    .pf-emp-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .pf-emp-avatar,
+    .pf-emp-initials {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        object-fit: cover;
+    }
+
+    .pf-emp-initials {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #e9f7f5;
+        color: #218f87;
+        font-weight: 700;
+        font-size: 0.78rem;
+        border: 1px solid #bfeae6;
+    }
+
+    .pf-emp-name {
+        font-weight: 600;
+        color: #172321;
+        line-height: 1.25;
+    }
+
+    .pf-emp-subcode {
+        font-size: 0.74rem;
+        color: #71817f;
+        margin-top: 0.1rem;
+    }
+
+    .pf-code-chip {
+        display: inline-block;
+        padding: 0.18rem 0.55rem;
+        border-radius: 6px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        background: #f7faf9;
+        color: #172321;
+        border: 1px solid #e5ecea;
+    }
+
+    .pf-status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+
+        &.is-active {
+            background-color: #e9f7f5;
+            color: #16845b;
+            border: 1px solid #bfeae6;
+        }
+
+        &.is-inactive {
+            background-color: #f3f4f6;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+        }
+    }
+
+    .pf-row-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .pf-pagination {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+        border-top: 1px solid var(--pf-border, #e5ecea);
+        background-color: #ffffff;
+    }
+
+    .pf-page-info,
+    .pf-page-num {
+        font-size: 0.8rem;
+        color: var(--pf-text-muted, #71817f);
+    }
+
+    .pf-page-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
 }
