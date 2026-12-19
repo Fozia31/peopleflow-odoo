@@ -702,9 +702,34 @@
                 background-color: #ffffff !important;
             }
         }
+
+        .o_searchview_dropdown_toggler,
+        .o_cp_action_menus .btn {
+            border-color: #e5ecea !important;
+            color: #71817f !important;
+
+            &:hover {
+                border-color: #2ab2a7 !important;
+                color: #218f87 !important;
+                background-color: #e9f7f5 !important;
+            }
+        }
+
+        .oe_stat_button,
+        .o_cp_buttons .oe_stat_button {
+            border: 1px solid #e5ecea !important;
+            background-color: #ffffff !important;
+            border-radius: 8px !important;
+
+            .o_button_icon,
+            .o_stat_value,
+            .text-primary {
+                color: #218f87 !important;
+            }
+        }
     }
 
-    // Primary & Secondary Action Buttons
+    // Primary & Secondary Action Buttons (including btn-outline-primary -> turquoise)
     .btn-primary,
     .o_form_button_save,
     .o_list_button_add,
@@ -712,8 +737,8 @@
         background-color: #2ab2a7 !important;
         border-color: #2ab2a7 !important;
         color: #ffffff !important;
-        border-radius: 6px !important;
-        font-weight: 500;
+        border-radius: 7px !important;
+        font-weight: 600;
 
         &:hover,
         &:focus {
@@ -722,17 +747,72 @@
         }
     }
 
+    .btn-outline-primary {
+        background-color: #ffffff !important;
+        border: 1px solid #2ab2a7 !important;
+        color: #218f87 !important;
+        border-radius: 7px !important;
+        font-weight: 600;
+
+        &:hover,
+        &:focus {
+            background-color: #e9f7f5 !important;
+            border-color: #218f87 !important;
+            color: #218f87 !important;
+        }
+    }
+
     .btn-secondary,
+    .btn-outline-secondary,
     .o_form_button_cancel {
         background-color: #ffffff !important;
         border: 1px solid #e5ecea !important;
         color: #172321 !important;
-        border-radius: 6px !important;
+        border-radius: 7px !important;
 
         &:hover {
-            background-color: #f7faf9 !important;
+            background-color: #f6f9f8 !important;
             border-color: #2ab2a7 !important;
             color: #218f87 !important;
+        }
+    }
+
+    // Search Panel (left filter sidebar in Job Vacancies / Employees / Candidates)
+    .o_search_panel {
+        background-color: #ffffff !important;
+        border-right: 1px solid #e5ecea !important;
+        padding: 1rem 0.85rem !important;
+
+        .o_search_panel_section_header {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #71817f !important;
+            gap: 0.4rem;
+            overflow: hidden;
+
+            i,
+            .fa {
+                color: #2ab2a7 !important;
+            }
+        }
+
+        .o_search_panel_category_value,
+        .o_search_panel_filter_value {
+            border-radius: 7px !important;
+            margin-bottom: 0.15rem;
+
+            .o_search_panel_label_title {
+                color: #172321;
+                font-size: 0.84rem;
+            }
+
+            &.active,
+            .active {
+                background-color: #e9f7f5 !important;
+                color: #218f87 !important;
+                font-weight: 600;
+            }
         }
     }
 
@@ -1036,6 +1116,16 @@
         .o_required_modifier input.o_input,
         .o_required_modifier select.o_input {
             border-left: 3px solid #2ab2a7 !important;
+        }
+
+        // Ensure invalid/missing required fields clearly show red border
+        .o_field_invalid .o_input,
+        .o_field_invalid input.o_input,
+        .o_field_invalid select.o_input,
+        .o_field_invalid textarea.o_input,
+        .o_field_invalid .o_input_dropdown input {
+            border-color: #d84c4c !important;
+            box-shadow: 0 0 0 3px rgba(216, 76, 76, 0.14) !important;
         }
 
         // Clean Editorial Detail Values (no heavy boxed clutter on every readonly field)

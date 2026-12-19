@@ -47,3 +47,8 @@ class HrJob(models.Model):
 
     def action_set_cancelled(self):
         self.write({'recruitment_status': 'cancelled'})
+
+    def action_save_vacancy(self):
+        """Explicit Save button action; Odoo saves dirty fields before invoking this method."""
+        self.ensure_one()
+        return True

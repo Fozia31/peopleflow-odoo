@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="before">
                 <header>
+                    <button name="action_save_vacancy" string="Save" type="object" class="btn-primary"/>
                     <button name="action_set_open" string="Open Vacancy" type="object" class="btn-primary" invisible="recruitment_status == 'open'"/>
                     <button name="action_set_closed" string="Close Vacancy" type="object" invisible="recruitment_status == 'closed'"/>
                     <button name="action_set_cancelled" string="Cancel" type="object" invisible="recruitment_status == 'cancelled'"/>

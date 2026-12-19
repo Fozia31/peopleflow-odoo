@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit web.login_layout for PeopleFlow Branded Two-Column Auth Experience -->
+    <template id="peopleflow_login_layout" inherit_id="web.login_layout" name="PeopleFlow Login Layout" priority="99">
+        <xpath expr="//div[hasclass('oe_website_login_container')]" position="replace">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <div class="pf-auth-page">
+                <!-- Left: Brand Presentation -->
+                <div class="pf-auth-left">
+                    <div class="pf-auth-left-inner">
+                        <a href="/" class="pf-auth-brand" aria-label="PeopleFlow Home">
+                            <svg width="34" height="34" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="#101817"/>
+                                <path d="M9.5 22V10H15.5C18.2614 10 20.5 12.2386 20.5 15C20.5 17.7614 18.2614 20 15.5 20H12.75V22H9.5Z" fill="#FFFFFF"/>
+                                <circle cx="22.5" cy="20.5" r="3" fill="#2AB2A7"/>
+                            </svg>
+                            <span>PeopleFlow</span>
+                        </a>
+
+                        <div class="pf-auth-hero">
+                            <h1 class="pf-auth-h1">Welcome Back.</h1>
+                            <p class="pf-auth-sub">Your people. Your workspace. Everything connected.</p>
+                            <p class="pf-auth-desc">
+                                PeopleFlow brings employee records, attendance tracking, leave management, and recruitment together in one unified HR workspace.
+                            </p>
+                        </div>
+
+                        <!-- Subtle Abstract Collaboration Graphic -->
+                        <div class="pf-auth-graphic" aria-hidden="true">
+                            <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="1" y="1" width="358" height="138" rx="12" fill="#FFFFFF" stroke="#DCEBE8"/>
+                                <circle cx="52" cy="52" r="18" fill="#E9F7F5" stroke="#2AB2A7" stroke-width="1.5"/>
+                                <circle cx="52" cy="48" r="5" fill="#218F87"/>
+                                <path d="M41 63C41 58.5 45.5 55.5 52 55.5C58.5 55.5 63 58.5 63 63" stroke="#218F87" stroke-width="1.5" stroke-linecap="round"/>
+                                <rect x="86" y="40" width="110" height="10" rx="5" fill="#172321" fill-opacity="0.12"/>
+                                <rect x="86" y="57" width="76" height="8" rx="4" fill="#2AB2A7" fill-opacity="0.35"/>
+                                <rect x="24" y="92" width="96" height="24" rx="6" fill="#F7FAF9" stroke="#E5ECEA"/>
+                                <rect x="132" y="92" width="96" height="24" rx="6" fill="#E9F7F5" stroke="#BFEAE6"/>
+                                <rect x="240" y="92" width="96" height="24" rx="6" fill="#F7FAF9" stroke="#E5ECEA"/>
+                                <circle cx="298" cy="50" r="16" fill="#F7FAF9" stroke="#E5ECEA"/>
+                                <path d="M292 50L296.5 54.5L305 46" stroke="#2AB2A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="pf-auth-tagline">Simplifying People. Empowering Organizations.</div>
+                    </div>
+                </div>
+
+                <!-- Right: Authentication Card -->
+                <div class="pf-auth-right">
+                    <div class="pf-auth-card">
+                        <div class="pf-auth-card-brand">
+                            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="#101817"/>
+                                <path d="M9.5 22V10H15.5C18.2614 10 20.5 12.2386 20.5 15C20.5 17.7614 18.2614 20 15.5 20H12.75V22H9.5Z" fill="#FFFFFF"/>
+                                <circle cx="22.5" cy="20.5" r="3" fill="#2AB2A7"/>
+                            </svg>
+                            <span>PeopleFlow</span>
+                        </div>
+                        <div class="pf-auth-card-head">
+                            <h2>Sign in to PeopleFlow</h2>
+                            <p>Enter your credentials to access your workspace.</p>
+                        </div>
+
+                        <t t-out="0"/>
+                    </div>
+
+                    <div class="pf-auth-foot-links">
+                        <a href="/">← Back to Home</a>
+                        <a href="/jobs">Careers</a>
+                    </div>
+                </div>
+            </div>
+            <script>
+                (function () {
+                    var form = document.querySelector(".pf-auth-card form.oe_login_form");
+                    if (!form) return;
+                    form.addEventListener("submit", function () {
+                        var btn = form.querySelector("button[type='submit'].btn-primary");
+                        if (btn) {
+                            btn.disabled = true;
+                            btn.textContent = "Signing in...";
+                        }
+                    });
+                })();
+            </script>
+        </xpath>
+    </template>
+
+    <!-- Refine submit button label on web.login while preserving all native auth/signup/passkey behavior -->
+    <template id="peopleflow_login_form" inherit_id="web.login" name="PeopleFlow Login Form">
+        <xpath expr="//div[hasclass('oe_login_buttons')]//button[@type='submit' and hasclass('btn-primary')]" position="replace">
+            <button type="submit" class="btn btn-primary">Sign In</button>
+        </xpath>
+    </template>
+</odoo>

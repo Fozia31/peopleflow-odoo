@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reusable PeopleFlow Careers Page Wrapper (Clean Header + Footer) -->
+    <template id="careers_layout" name="PeopleFlow Careers Layout">
+        <t t-set="no_header" t-value="True"/>
+        <t t-set="no_footer" t-value="True"/>
+        <t t-call="website.layout">
+            <div id="wrap" class="pf-site pf-careers">
+                <header class="pf-nav" id="pf-nav">
+                    <div class="pf-wrap pf-nav-row">
+                        <a href="/" class="pf-brand" aria-label="PeopleFlow Home">
+                            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="#101817"/>
+                                <path d="M9.5 22V10H15.5C18.2614 10 20.5 12.2386 20.5 15C20.5 17.7614 18.2614 20 15.5 20H12.75V22H9.5Z" fill="#FFFFFF"/>
+                                <circle cx="22.5" cy="20.5" r="3" fill="#2AB2A7"/>
+                            </svg>
+                            <span class="pf-brand-name">PeopleFlow</span>
+                        </a>
+
+                        <nav class="pf-nav-center" aria-label="Careers Navigation">
+                            <a href="/">Home</a>
+                            <a href="/jobs" class="is-active">Careers</a>
+                            <a href="/#pf-about">About</a>
+                        </nav>
+
+                        <div class="pf-nav-right">
+                            <a href="/web/login" class="pf-link-signin">Sign In</a>
+                            <a href="/peopleflow/start" class="pf-btn pf-btn-turq">Get Started</a>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="pf-careers-main">
+                    <t t-out="0"/>
+                </main>
+
+                <footer class="pf-footer">
+                    <div class="pf-wrap pf-footer-row">
+                        <div class="pf-footer-brand">
+                            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="32" height="32" rx="8" fill="#101817"/>
+                                <path d="M9.5 22V10H15.5C18.2614 10 20.5 12.2386 20.5 15C20.5 17.7614 18.2614 20 15.5 20H12.75V22H9.5Z" fill="#FFFFFF"/>
+                                <circle cx="22.5" cy="20.5" r="3" fill="#2AB2A7"/>
+                            </svg>
+                            <span>PeopleFlow</span>
+                            <span class="pf-footer-sep">·</span>
+                            <span class="pf-footer-tag">Simplifying People. Empowering Organizations.</span>
+                        </div>
+                        <div class="pf-footer-links">
+                            <a href="/">Home</a>
+                            <a href="/jobs">Careers</a>
+                            <a href="/web/login">Sign In</a>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </t>
+    </template>
+
+    <!-- 1. Careers Landing & Job Listings (/jobs) -->
+    <template id="careers_list_page" name="PeopleFlow Careers List">
+        <t t-set="title" t-value="'Careers — PeopleFlow'"/>
+        <t t-call="peopleflow_recruitment.careers_layout">
+            <!-- Hero -->
+            <section class="pf-careers-hero">
+                <div class="pf-wrap">
+                    <div class="pf-careers-hero-inner">
+                        <div class="pf-eyebrow">CAREERS AT PEOPLEFLOW</div>
+                        <h1 class="pf-careers-h1">Find Your Next <span class="pf-accent">Opportunity.</span></h1>
+                        <p class="pf-careers-lead">
+                            Explore opportunities, discover teams, and take the next step in your professional journey.
+                        </p>
+
+                        <form action="/jobs" method="get" class="pf-careers-searchbar">
+                            <div class="pf-cs-field pf-cs-grow">
+                                <i class="fa fa-search"/>
+                                <input type="text" name="search" placeholder="Search by job title, skill, or keyword..." t-att-value="filters['search']"/>
+                            </div>
+                            <div class="pf-cs-field" t-if="locations">
+                                <i class="fa fa-map-marker"/>
+                                <select name="location" aria-label="Location">
+                                    <option value="">All Locations</option>
+                                    <t t-foreach="locations" t-as="loc">
+                                        <option t-att-value="loc" t-att-selected="filters['location'] == loc" t-esc="loc"/>
+                                    </t>
+                                </select>
+                            </div>
+                            <button type="submit" class="pf-btn pf-btn-turq">Search Jobs</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Job Discovery Section -->
+            <section class="pf-careers-list-sec">
+                <div class="pf-wrap">
+                    <div class="pf-careers-bar">
+                        <div>
+                            <h2 class="pf-careers-h2">Explore Open Positions</h2>
+                            <p class="pf-careers-count">
+                                Showing <strong t-esc="filtered_count"/> of <strong t-esc="total_open"/> published <t t-if="total_open == 1">vacancy</t><t t-else="">vacancies</t>
+                            </p>
+                        </div>
+
+                        <form action="/jobs" method="get" class="pf-careers-filters">
+                            <input type="hidden" name="search" t-att-value="filters['search']"/>
+                            <input type="hidden" name="location" t-att-value="filters['location']"/>
+
+                            <select name="department" class="pf-c-select" onchange="this.form.submit()" aria-label="Department">
+                                <option value="">All Departments</option>
+                                <t t-foreach="departments" t-as="d">
+                                    <option t-att-value="d['id']" t-att-selected="filters['department'] == str(d['id'])" t-esc="d['name']"/>
+                                </t>
+                            </select>
+
+                            <select name="employment_type" class="pf-c-select" onchange="this.form.submit()" aria-label="Employment Type">
+                                <option value="">All Types</option>
+                                <t t-foreach="employment_types" t-as="et">
+                                    <option t-att-value="et[0]" t-att-selected="filters['employment_type'] == et[0]" t-esc="et[1]"/>
+                                </t>
+                            </select>
+
+                            <select name="sort" class="pf-c-select" onchange="this.form.submit()" aria-label="Sort">
+                                <option value="newest" t-att-selected="filters['sort'] == 'newest'">Newest First</option>
+                                <option value="title" t-att-selected="filters['sort'] == 'title'">Title (A–Z)</option>
+                            </select>
+
+                            <a t-if="has_filters" href="/jobs" class="pf-btn pf-btn-outline pf-c-clear">Clear</a>
+                        </form>
+                    </div>
+
+                    <!-- Empty States -->
+                    <div t-if="total_open == 0" class="pf-careers-empty">
+                        <h3>No open positions right now</h3>
+                        <p>There are currently no published vacancies. Please check back soon for new opportunities.</p>
+                        <a href="/" class="pf-btn pf-btn-outline">Return Home</a>
+                    </div>
+
+                    <div t-elif="not jobs" class="pf-careers-empty">
+                        <h3>No matching vacancies found</h3>
+                        <p>Try adjusting your search keywords or clearing your active filters.</p>
+                        <a href="/jobs" class="pf-btn pf-btn-turq">View All Open Positions</a>
+                    </div>
+
+                    <!-- Job Cards -->
+                    <div t-else="" class="pf-job-grid">
+                        <t t-foreach="jobs" t-as="j">
+                            <article class="pf-job-card">
+                                <div class="pf-jc-top">
+                                    <div>
+                                        <div class="pf-jc-badges">
+                                            <span t-if="j['department']" class="pf-jc-dept" t-esc="j['department']"/>
+                                            <span t-if="j['employment_type']" class="pf-jc-pill" t-esc="j['employment_type']"/>
+                                            <span t-if="j['is_expired']" class="pf-jc-pill is-closed">Closed</span>
+                                        </div>
+                                        <h3 class="pf-jc-title">
+                                            <a t-att-href="j['detail_url']" t-esc="j['name']"/>
+                                        </h3>
+                                    </div>
+                                    <span t-if="j['published_date']" class="pf-jc-date">Posted <t t-esc="j['published_date']"/></span>
+                                </div>
+
+                                <p t-if="j['short_desc']" class="pf-jc-desc" t-esc="j['short_desc']"/>
+
+                                <div t-if="j['skills']" class="pf-jc-skills">
+                                    <t t-foreach="j['skills']" t-as="sk">
+                                        <span class="pf-skill-tag" t-esc="sk"/>
+                                    </t>
+                                </div>
+
+                                <div class="pf-jc-foot">
+                                    <div class="pf-jc-meta">
+                                        <span t-if="j['location']"><i class="fa fa-map-marker"/> <t t-esc="j['location']"/></span>
+                                        <span t-if="j['experience_years']"><i class="fa fa-briefcase"/> <t t-esc="j['experience_years']"/>+ yrs exp</span>
+                                        <span t-if="j['deadline']"><i class="fa fa-calendar-o"/> Apply by <t t-esc="j['deadline']"/></span>
+                                    </div>
+                                    <div class="pf-jc-actions">
+                                        <a t-att-href="j['detail_url']" class="pf-btn pf-btn-outline">View Details</a>
+                                        <a t-if="not j['is_expired']" t-att-href="j['apply_url']" class="pf-btn pf-btn-turq">Apply Now</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </t>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- 2. Job Detail Page (/jobs/detail/<id>) -->
+    <template id="careers_detail_page" name="PeopleFlow Job Detail">
+        <t t-set="title" t-value="job.name + ' — Careers'"/>
+        <t t-call="peopleflow_recruitment.careers_layout">
+            <section class="pf-careers-detail-sec">
+                <div class="pf-wrap">
+                    <a href="/jobs" class="pf-back-link">← Back to Open Positions</a>
+
+                    <div class="pf-detail-grid">
+                        <div class="pf-detail-main">
+                            <div class="pf-detail-head">
+                                <div class="pf-jc-badges mb-2">
+                                    <span t-if="job.department_id" class="pf-jc-dept" t-esc="job.department_id.name"/>
+                                    <span t-if="employment_type_label" class="pf-jc-pill" t-esc="employment_type_label"/>
+                                    <span t-if="is_expired" class="pf-jc-pill is-closed">Applications Closed</span>
+                                </div>
+                                <h1 class="pf-detail-title" t-esc="job.name"/>
+                            </div>
+
+                            <div class="pf-detail-body" t-if="job.description">
+                                <h2 class="pf-detail-sub">About the Role</h2>
+                                <div class="pf-prose" t-out="job.description"/>
+                            </div>
+
+                            <div class="pf-detail-body" t-if="skills_list">
+                                <h2 class="pf-detail-sub">Required Skills</h2>
+                                <div class="pf-jc-skills">
+                                    <t t-foreach="skills_list" t-as="sk">
+                                        <span class="pf-skill-tag" t-esc="sk"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="pf-detail-side">
+                            <div class="pf-side-card">
+                                <h3>Role Summary</h3>
+                                <dl class="pf-side-dl">
+                                    <div t-if="job.department_id">
+                                        <dt>Department</dt>
+                                        <dd t-esc="job.department_id.name"/>
+                                    </div>
+                                    <div t-if="employment_type_label">
+                                        <dt>Employment Type</dt>
+                                        <dd t-esc="employment_type_label"/>
+                                    </div>
+                                    <div t-if="location_label">
+                                        <dt>Location</dt>
+                                        <dd t-esc="location_label"/>
+                                    </div>
+                                    <div t-if="job.experience_years">
+                                        <dt>Experience Required</dt>
+                                        <dd><t t-esc="job.experience_years"/>+ years</dd>
+                                    </div>
+                                    <div t-if="deadline_str">
+                                        <dt>Application Deadline</dt>
+                                        <dd t-esc="deadline_str"/>
+                                    </div>
+                                    <div t-if="published_str">
+                                        <dt>Published</dt>
+                                        <dd t-esc="published_str"/>
+                                    </div>
+                                </dl>
+
+                                <a t-if="not is_expired" t-attf-href="/jobs/apply/{{ job.id }}" class="pf-btn pf-btn-turq pf-btn-block">
+                                    Apply Now
+                                </a>
+                                <div t-else="" class="pf-expired-note">
+                                    The application deadline for this position has passed.
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- 3. Job Application Form (/jobs/apply/<id>) -->
+    <template id="careers_apply_page" name="PeopleFlow Job Application">
+        <t t-set="title" t-value="'Apply for ' + job.name + ' — PeopleFlow'"/>
+        <t t-call="peopleflow_recruitment.careers_layout">
+            <section class="pf-careers-detail-sec">
+                <div class="pf-wrap pf-apply-wrap">
+                    <a t-attf-href="/jobs/detail/{{ job.id }}" class="pf-back-link">← Back to <t t-esc="job.name"/></a>
+
+                    <div class="pf-apply-card">
+                        <div class="pf-apply-head">
+                            <div class="pf-eyebrow">APPLICATION</div>
+                            <h1>Apply for <span t-esc="job.name"/></h1>
+                            <p class="pf-apply-meta">
+                                <t t-if="job.department_id"><span t-esc="job.department_id.name"/></t>
+                                <t t-if="employment_type_label"> · <span t-esc="employment_type_label"/></t>
+                                <t t-if="location_label"> · <span t-esc="location_label"/></t>
+                            </p>
+                        </div>
+
+                        <div t-if="is_expired" class="pf-careers-empty">
+                            <h3>Applications Closed</h3>
+                            <p>The deadline for this position has passed.</p>
+                            <a href="/jobs" class="pf-btn pf-btn-turq">Explore Open Positions</a>
+                        </div>
+
+                        <form t-else=""
+                              t-attf-action="/jobs/submit/{{ job.id }}"
+                              method="post"
+                              enctype="multipart/form-data"
+                              class="pf-apply-form"
+                              id="pf-apply-form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                            <div t-if="error_msg" class="pf-alert-error" role="alert">
+                                <i class="fa fa-exclamation-circle"/> <span t-esc="error_msg"/>
+                            </div>
+
+                            <!-- A. Personal Information -->
+                            <div class="pf-form-sec">
+                                <h2 class="pf-form-sec-title">Personal Information</h2>
+                                <div class="pf-form-grid-2">
+                                    <div class="pf-fg">
+                                        <label for="partner_name">Full Name <span class="pf-req">*</span></label>
+                                        <input id="partner_name" type="text" name="partner_name" required="required"
+                                               placeholder="e.g. Abel Tadesse"
+                                               t-att-value="form_vals.get('partner_name', '')"/>
+                                    </div>
+                                    <div class="pf-fg">
+                                        <label for="email_from">Email Address <span class="pf-req">*</span></label>
+                                        <input id="email_from" type="email" name="email_from" required="required"
+                                               placeholder="e.g. abel.tadesse@example.com"
+                                               t-att-value="form_vals.get('email_from', '')"/>
+                                    </div>
+                                    <div class="pf-fg">
+                                        <label for="partner_phone">Phone Number <span class="pf-req">*</span></label>
+                                        <input id="partner_phone" type="tel" name="partner_phone" required="required"
+                                               placeholder="e.g. +251911234567"
+                                               t-att-value="form_vals.get('partner_phone', '')"/>
+                                    </div>
+                                    <div class="pf-fg">
+                                        <label for="linkedin_profile">LinkedIn or Portfolio URL</label>
+                                        <input id="linkedin_profile" type="url" name="linkedin_profile"
+                                               placeholder="https://www.linkedin.com/in/..."
+                                               t-att-value="form_vals.get('linkedin_profile', '')"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- B. Professional Information -->
+                            <div class="pf-form-sec">
+                                <h2 class="pf-form-sec-title">Professional Information</h2>
+                                <div class="pf-form-grid-2">
+                                    <div class="pf-fg">
+                                        <label for="work_experience">Relevant Experience</label>
+                                        <input id="work_experience" type="text" name="work_experience"
+                                               placeholder="e.g. 2 years building React &amp; Python web apps"
+                                               t-att-value="form_vals.get('work_experience', '')"/>
+                                    </div>
+                                    <div class="pf-fg">
+                                        <label for="education">Education</label>
+                                        <input id="education" type="text" name="education"
+                                               placeholder="e.g. BSc in Computer Science"
+                                               t-att-value="form_vals.get('education', '')"/>
+                                    </div>
+                                </div>
+                                <div class="pf-fg mt-3">
+                                    <label for="skills">Skills</label>
+                                    <input id="skills" type="text" name="skills"
+                                           placeholder="e.g. JavaScript, React, Node.js, Python, PostgreSQL"
+                                           t-att-value="form_vals.get('skills', '')"/>
+                                </div>
+                            </div>
+
+                            <!-- C. Application Details -->
+                            <div class="pf-form-sec">
+                                <h2 class="pf-form-sec-title">Application Details</h2>
+                                <div class="pf-fg">
+                                    <label for="cover_letter">Cover Letter / Short Introduction</label>
+                                    <textarea id="cover_letter" name="cover_letter" rows="5"
+                                              placeholder="Tell us about your interest in this role and relevant experience..."><t t-esc="form_vals.get('cover_letter', '')"/></textarea>
+                                </div>
+                                <div class="pf-fg mt-3">
+                                    <label for="resume">CV / Resume (PDF, DOC, DOCX — max 5 MB)</label>
+                                    <input id="resume" type="file" name="resume" accept=".pdf,.doc,.docx"/>
+                                </div>
+                            </div>
+
+                            <!-- D. Final Submission -->
+                            <div class="pf-form-submit-bar">
+                                <label class="pf-consent">
+                                    <input type="checkbox" name="consent" value="1" required="required"/>
+                                    <span>I confirm that the information provided is accurate and consent to its processing for recruitment purposes.</span>
+                                </label>
+                                <button type="submit" class="pf-btn pf-btn-turq pf-btn-lg" id="pf-submit-app-btn">
+                                    Submit Application
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <script>
+                (function () {
+                    var form = document.getElementById("pf-apply-form");
+                    var btn = document.getElementById("pf-submit-app-btn");
+                    var fileInput = document.getElementById("resume");
+                    if (!form || !btn) return;
+                    form.addEventListener("submit", function (ev) {
+                        if (fileInput &amp;&amp; fileInput.files &amp;&amp; fileInput.files.length) {
+                            var f = fileInput.files[0];
+                            if (f.size &gt; 5 * 1024 * 1024) {
+                                ev.preventDefault();
+                                alert("Resume file must be 5 MB or smaller.");
+                                return;
+                            }
+                        }
+                        btn.disabled = true;
+                        btn.textContent = "Submitting...";
+                    });
+                })();
+            </script>
+        </t>
+    </template>
+
+    <!-- 4. Application Success Page -->
+    <template id="careers_success_page" name="PeopleFlow Application Submitted">
+        <t t-set="title" t-value="'Application Submitted — PeopleFlow'"/>
+        <t t-call="peopleflow_recruitment.careers_layout">
+            <section class="pf-careers-detail-sec">
+                <div class="pf-wrap pf-apply-wrap">
+                    <div class="pf-success-card">
+                        <div class="pf-success-ico">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <h1>Your Application Has Been Submitted!</h1>
+                        <p class="pf-success-sub">
+                            Thank you for your interest. Your application for <strong t-esc="job.name"/> has been received successfully.
+                        </p>
+                        <div class="pf-success-meta">
+                            <div><span>Candidate</span><strong t-esc="applicant.partner_name"/></div>
+                            <div><span>Email</span><strong t-esc="applicant.email_from"/></div>
+                            <div><span>Position</span><strong t-esc="job.name"/></div>
+                        </div>
+                        <div class="pf-success-actions">
+                            <a href="/jobs" class="pf-btn pf-btn-turq">Explore More Positions</a>
+                            <a href="/" class="pf-btn pf-btn-outline">Return Home</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- 5. Not Found / Unavailable Vacancy -->
+    <template id="careers_not_found" name="PeopleFlow Vacancy Unavailable">
+        <t t-set="title" t-value="'Position Unavailable — PeopleFlow'"/>
+        <t t-call="peopleflow_recruitment.careers_layout">
+            <section class="pf-careers-detail-sec">
+                <div class="pf-wrap pf-apply-wrap">
+                    <div class="pf-careers-empty">
+                        <h3>This position is no longer available</h3>
+                        <p>The vacancy you are looking for may have been closed or unpublished.</p>
+                        <a href="/jobs" class="pf-btn pf-btn-turq">Browse Open Positions</a>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

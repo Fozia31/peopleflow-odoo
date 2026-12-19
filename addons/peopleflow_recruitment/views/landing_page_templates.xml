@@ -22,6 +22,7 @@
                             <a href="#pf-home" class="is-active">Home</a>
                             <a href="#pf-solutions">Solutions</a>
                             <a href="#pf-about">About</a>
+                            <a href="/jobs">Careers</a>
                         </nav>
 
                         <div class="pf-nav-right">
@@ -37,6 +38,7 @@
                         <a href="#pf-home">Home</a>
                         <a href="#pf-solutions">Solutions</a>
                         <a href="#pf-about">About</a>
+                        <a href="/jobs">Careers</a>
                         <div class="pf-drawer-cta">
                             <a href="/web/login" class="pf-btn pf-btn-outline">Sign In</a>
                             <a href="/peopleflow/start" class="pf-btn pf-btn-turq">Get Started</a>
@@ -57,6 +59,7 @@
                             </p>
                             <div class="pf-hero-cta">
                                 <a href="#pf-showcase" class="pf-btn pf-btn-turq pf-btn-lg">Explore PeopleFlow</a>
+                                <a href="/jobs" class="pf-btn pf-btn-outline pf-btn-lg">Explore Opportunities</a>
                                 <a href="/web/login" class="pf-btn pf-btn-outline pf-btn-lg">Sign In</a>
                             </div>
                         </div>
@@ -196,6 +199,20 @@
                     </div>
                 </section>
 
+                <!-- Careers Section -->
+                <section id="pf-careers" class="pf-sec pf-careers-band">
+                    <div class="pf-wrap pf-careers-band-inner pf-reveal">
+                        <div class="pf-careers-band-copy">
+                            <div class="pf-eyebrow">CAREERS</div>
+                            <h2 class="pf-h2">Explore Career Opportunities</h2>
+                            <p class="pf-careers-band-desc">
+                                Discover exciting opportunities, explore open positions, and take the next step in your career with organizations using PeopleFlow.
+                            </p>
+                        </div>
+                        <a href="/jobs" class="pf-btn pf-btn-turq pf-btn-lg">Browse Available Jobs</a>
+                    </div>
+                </section>
+
                 <!-- Final CTA -->
                 <section class="pf-closing">
                     <div class="pf-wrap pf-closing-inner pf-reveal">
@@ -216,6 +233,7 @@
                             <a href="#pf-home">Home</a>
                             <a href="#pf-solutions">Solutions</a>
                             <a href="#pf-about">About</a>
+                            <a href="/jobs">Careers</a>
                             <a href="/web/login">Sign In</a>
                         </nav>
                     </div>

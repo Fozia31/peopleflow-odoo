@@ -34,6 +34,8 @@
         'views/recruitment_reports.xml',
         'views/peopleflow_recruitment_menus.xml',
         'views/landing_page_templates.xml',
+        'views/careers_templates.xml',
+        'views/login_templates.xml',
     ],
     'assets': {
         'web.assets_backend': [
